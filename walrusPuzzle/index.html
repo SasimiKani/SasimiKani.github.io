@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#bfe1ec">
+<title>すやすやセイウチ - 一意解パズル</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{
+  background:#bcdce8;color:#20323a;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  overflow:hidden;
+  height:100vh;height:100dvh;
+}
+
+#app{
+  position:relative;
+  display:flex;flex-direction:column;
+  width:100%;height:100vh;height:100dvh;
+  max-width:900px;margin:0 auto;
+  background:linear-gradient(180deg,#eaf8fd,#cfe9f2);
+}
+
+/* ---------- header ---------- */
+#topbar{
+  flex:0 0 auto;
+  display:flex;align-items:center;gap:clamp(6px,2vmin,12px);
+  padding:calc(env(safe-area-inset-top) + clamp(6px,1.6vmin,12px)) clamp(8px,2.4vmin,18px) clamp(6px,1.4vmin,10px);
+}
+#brand{display:flex;align-items:center;gap:.4em;min-width:0;flex:0 1 auto}
+#brand .icon{font-size:clamp(18px,4.6vmin,24px);line-height:1}
+#brand .txt{font-weight:800;font-size:clamp(13px,3.4vmin,18px);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stageNavGroup{
+  margin-left:auto;display:flex;align-items:center;gap:clamp(4px,1.2vmin,8px);
+  background:rgba(255,255,255,.55);border:1px solid #cfe1e9;border-radius:999px;
+  padding:3px;flex:0 0 auto;
+}
+.navBtn,#helpBtn{
+  border:0;background:transparent;color:#356b85;font-weight:800;cursor:pointer;
+  width:clamp(26px,7vmin,32px);height:clamp(26px,7vmin,32px);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:clamp(14px,3.6vmin,18px);
+  flex:0 0 auto;
+}
+.navBtn:active,#helpBtn:active,#stageIndicatorBtn:active{transform:scale(.92)}
+#stageIndicatorBtn{
+  border:0;background:#fff;color:#2b4a5a;font-weight:800;cursor:pointer;
+  border-radius:999px;padding:5px clamp(10px,2.6vmin,16px);font-size:clamp(11px,2.9vmin,13px);
+  white-space:nowrap;box-shadow:0 1px 3px rgba(38,74,90,.12);flex:0 0 auto;
+}
+#helpBtn{
+  margin-left:clamp(2px,1vmin,6px);background:#356b85;color:#fff;font-size:clamp(14px,3.6vmin,17px);
+  box-shadow:0 3px 10px rgba(53,107,133,.35);
+}
+
+/* ---------- board ---------- */
+#boardWrap{
+  flex:1 1 auto;min-height:0;position:relative;overflow:hidden;
+  margin:0 clamp(8px,2.4vmin,18px);
+  background:#dff2f8;border:1px solid #bfd2db;border-radius:clamp(12px,2.6vmin,20px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);
+}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+
+#msgToast{
+  position:absolute;top:clamp(6px,1.8vmin,12px);left:50%;transform:translateX(-50%);
+  max-width:88%;pointer-events:none;
+  background:rgba(255,255,255,.92);border:1px solid #d7e9f0;color:#33505c;
+  padding:6px 14px;border-radius:999px;font-size:clamp(11px,2.8vmin,13px);font-weight:600;
+  text-align:center;box-shadow:0 6px 16px rgba(38,74,90,.14);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+#overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(219,241,249,.78);backdrop-filter:blur(5px)}
+#overlay.show{display:flex}
+#clearCard{background:#fff;border:1px solid #c9dce4;border-radius:24px;padding:clamp(18px,4vmin,27px);text-align:center;width:min(360px,86%);box-shadow:0 18px 50px rgba(42,79,96,.18)}
+#clearCard .zzz{font-size:clamp(36px,9vmin,52px);line-height:1}
+#clearCard h2{font-size:clamp(20px,5vmin,28px);margin:8px 0}
+#clearCard p{color:#607781;font-size:clamp(12px,3vmin,14px)}
+#clearCard button{min-width:150px;margin-top:6px}
+
+/* ---------- bottom bar ---------- */
+#bottombar{
+  flex:0 0 auto;display:flex;flex-direction:column;gap:clamp(6px,1.6vmin,10px);
+  padding:clamp(8px,1.8vmin,12px) clamp(8px,2.4vmin,18px) calc(env(safe-area-inset-bottom) + clamp(8px,1.8vmin,12px));
+}
+#inventory{display:flex;gap:clamp(5px,1.4vmin,8px);overflow-x:auto;padding-bottom:1px}
+.tool{
+  border:2px solid transparent;border-radius:12px;background:#e9f3f7;color:#32566a;
+  padding:6px 4px;min-width:58px;flex:1 1 0;font-weight:800;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+}
+.tool .arr{font-size:clamp(18px,5.2vmin,24px);line-height:1}
+.tool .cnt{font-size:clamp(9px,2.4vmin,11px)}
+.tool.active{border-color:#3d728e;background:#d7ecf5}
+.tool:disabled{opacity:.35;cursor:default}
+
+#statusRow{display:flex;align-items:center;gap:clamp(6px,1.6vmin,10px)}
+#statusText{
+  flex:1 1 auto;min-width:0;font-size:clamp(11px,2.8vmin,13px);color:#4c6672;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+button{border:0;border-radius:12px;background:#356b85;color:#fff;padding:10px 14px;font-weight:800;cursor:pointer;font-size:clamp(12px,3vmin,14px)}
+button.secondary{background:#e5eff3;color:#365969}
+button:disabled{opacity:.4;cursor:default}
+button:active{transform:scale(.97)}
+#startBtn{flex:1 1 auto}
+#resetBtn{flex:0 0 auto;width:clamp(40px,10vmin,48px);padding:10px 0}
+
+/* ---------- modals ---------- */
+.modalOverlay{
+  position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+  background:rgba(30,55,66,.42);backdrop-filter:blur(2px);z-index:50;
+  padding:clamp(12px,4vmin,24px);
+}
+.modalOverlay.show{display:flex}
+.modalCard{
+  background:#fff;border-radius:22px;width:min(420px,100%);max-height:min(82dvh,82vh);
+  display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(30,55,66,.28);
+  overflow:hidden;
+}
+.modalHead{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding:clamp(12px,3vmin,18px) clamp(14px,3.4vmin,20px) clamp(8px,2vmin,12px);
+  border-bottom:1px solid #eef3f5;
+}
+.modalHead h2{margin:0;font-size:clamp(16px,4vmin,20px);letter-spacing:.02em}
+.closeBtn{
+  border:0;background:#f1f5f7;color:#4c6672;width:30px;height:30px;border-radius:50%;
+  font-size:14px;font-weight:800;cursor:pointer;flex:0 0 auto;
+}
+.modalBody{flex:1 1 auto;overflow-y:auto;padding:clamp(12px,3vmin,18px) clamp(14px,3.4vmin,20px) clamp(16px,4vmin,22px);-webkit-overflow-scrolling:touch}
+.helpSection{margin-bottom:clamp(14px,3.4vmin,20px)}
+.helpSection h3{margin:0 0 8px;font-size:clamp(13px,3.2vmin,15px)}
+.ruleList{margin:0;padding-left:1.3em;font-size:clamp(12px,3vmin,14px);line-height:1.7;color:#3c5763}
+.helpText{font-size:clamp(12px,3vmin,14px);line-height:1.7;color:#536b77;margin:0}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+.legend span{font-size:clamp(11px,2.8vmin,12px);background:#f4fafc;border:1px solid #e3eef2;border-radius:8px;padding:6px 8px}
+#stageDesc{font-size:clamp(12px,3vmin,14px);line-height:1.6;color:#536b77;margin:0 0 12px}
+.difficultyTabs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px;
+}
+.difficultyBtn{
+  border:1px solid #d9e7ed;background:#f3f8fa;color:#58717c;
+  padding:8px 5px;border-radius:10px;font-size:clamp(11px,2.8vmin,12px);font-weight:800;
+}
+.difficultyBtn.active{background:#356b85;color:#fff;border-color:#356b85}
+#stageIndicatorBtn[data-difficulty="中級"]{background:#fff6dc;color:#795d19}
+#stageIndicatorBtn[data-difficulty="上級"]{background:#f8e9ed;color:#7f4050}
+.badge{display:inline-flex;align-items:center;gap:5px;background:#e7f6ec;color:#27673e;border:1px solid #b9dfc4;border-radius:999px;padding:5px 10px;font-size:clamp(11px,2.8vmin,12px);font-weight:800}
+
+.devDetails{border-top:1px dashed #dde8ec;padding-top:clamp(10px,2.6vmin,14px)}
+.devDetails summary{cursor:pointer;font-weight:800;font-size:clamp(12px,3vmin,13px);color:#6a7f88}
+#solverDetails{margin-top:8px;line-height:1.65;color:#536b77;font-size:clamp(11px,2.8vmin,13px)}
+.fullWidth{width:100%;margin-top:8px}
+#solutionText{display:none;margin-top:7px;padding:8px;background:#edf3f6;border-radius:9px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:11px;max-height:160px;overflow-y:auto}
+
+@media(min-width:760px){
+  body{display:flex;align-items:center;justify-content:center}
+  #app{
+    height:min(880px,94vh);width:min(900px,94vw);
+    border-radius:26px;border:1px solid #bfd2db;box-shadow:0 24px 70px rgba(38,74,90,.18);
+  }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span class="icon">🦭</span><span class="txt">すやすやセイウチ</span></div>
+    <div id="stageNavGroup">
+      <button id="prevStage" class="navBtn" aria-label="前のステージ">‹</button>
+      <button id="stageIndicatorBtn" aria-label="ステージ情報を見る"><span id="stageIndicatorText">初級 1 / 8</span></button>
+      <button id="nextStageSmall" class="navBtn" aria-label="次のステージ">›</button>
+    </div>
+    <button id="helpBtn" aria-label="遊び方を見る">?</button>
+  </header>
+
+  <main id="boardWrap">
+    <canvas id="game"></canvas>
+    <div id="msgToast">○の床に矢印を置こう</div>
+    <div id="overlay">
+      <div id="clearCard">
+        <div class="zzz">🦭💤</div>
+        <h2>すやすや成功</h2>
+        <p id="clearText"></p>
+        <button id="nextStage">次のステージ</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="bottombar">
+    <div id="inventory"></div>
+    <div id="statusRow">
+      <span id="statusText"></span>
+      <button id="resetBtn" class="secondary" aria-label="配置をリセット">↻</button>
+      <button id="startBtn">▶ 出発</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ステージ情報 -->
+<div id="stageModal" class="modalOverlay">
+  <div class="modalCard" role="dialog" aria-modal="true">
+    <div class="modalHead">
+      <h2 id="stageTitle"></h2>
+      <button class="closeBtn" data-close="stageModal">✕</button>
+    </div>
+    <div class="modalBody">
+      <div class="difficultyTabs" aria-label="難易度を選ぶ">
+        <button class="difficultyBtn" data-difficulty-jump="初級">初級</button>
+        <button class="difficultyBtn" data-difficulty-jump="中級">中級</button>
+        <button class="difficultyBtn" data-difficulty-jump="上級">上級</button>
+      </div>
+      <p id="stageDesc"></p>
+      <span class="badge" id="uniqueBadge">検証中</span>
+    </div>
+  </div>
+</div>
+
+<!-- 遊び方 -->
+<div id="helpModal" class="modalOverlay">
+  <div class="modalCard" role="dialog" aria-modal="true">
+    <div class="modalHead">
+      <h2>あそびかた</h2>
+      <button class="closeBtn" data-close="helpModal">✕</button>
+    </div>
+    <div class="modalBody">
+      <section class="helpSection">
+        <h3>🧭 セイウチの規則</h3>
+        <ol class="ruleList">
+          <li>基本はまっすぐ進む</li>
+          <li>壁・閉じた扉なら右へ向きを変える</li>
+          <li>矢印を踏むとその方向へ向く</li>
+          <li>全矢印が実際に向きを変え、寝床に着けば成功</li>
+        </ol>
+      </section>
+      <section class="helpSection">
+        <h3>👆 矢印の置き方</h3>
+        <p class="helpText">
+          セイウチは直接操作できない。○の設置床をクリック（スマホはタップ）して矢印を配置しよう。<br>
+          撤去するときは右クリック（スマホは少し長押し）。<br>
+          配られた矢印は全部置いてから出発しよう。
+        </p>
+      </section>
+      <section class="helpSection">
+        <h3>🗺️ ギミック一覧</h3>
+        <div class="legend">
+          <span>○ 設置床</span><span>🛏 寝床</span>
+          <span>🧊 氷＝設置不可</span><span>● スイッチ</span>
+          <span>▥ 扉</span><span>🌀 ワープ</span>
+        </div>
+      </section>
+      <details class="helpSection devDetails">
+        <summary>開発用・一意解チェック</summary>
+        <div id="solverDetails">全探索中</div>
+        <button id="showSolution" class="secondary fullWidth">答えを表示</button>
+        <div id="solutionText"></div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const STAGES = [{"name":"1. はじめての誘導","desc":"設置床は2つ。↑を1枚だけ使って寝床へ","grid":["########","#####..#","#####.##","#####.##","#####.##","#..P.P##","########"],"walrus":{"x":1,"y":5,"dir":"right"},"bed":{"x":6,"y":1},"tools":{"up":1},"difficulty":"初級","tierIndex":1},{"name":"2. 二段階の曲がり角","desc":"↑と←を両方ちゃんと効かせる","grid":["#########","##....P##","######.##","######P##","######.##","#..P..P##","#########"],"walrus":{"x":1,"y":5,"dir":"right"},"bed":{"x":2,"y":1},"tools":{"up":1,"left":1},"difficulty":"初級","tierIndex":2},{"name":"3. 壁は右へ","desc":"壁にぶつかると右を向く性質もルートの一部","grid":["###########","#..P.P..P##","#.###.##.##","#.###.##.##","#.###.##.##","#.######.##","###########"],"walrus":{"x":1,"y":5,"dir":"up"},"bed":{"x":5,"y":4},"tools":{"down":1},"difficulty":"初級","tierIndex":3},{"name":"4. おやすみスイッチ","desc":"黄色いスイッチを踏んでから扉の向こうへ戻る","grid":["###########","######P.P##","######.#.##","######S#.##","#..D.....##","####..P####","###########"],"walrus":{"x":4,"y":5,"dir":"right"},"bed":{"x":1,"y":4},"tools":{"up":1},"difficulty":"初級","tierIndex":4},{"name":"5. つるつる通路","desc":"氷床には矢印を置けない。設置場所そのものが制約になる","grid":["##########","#####I####","##...P####","#####I####","#####I####","#.IIIP.P##","##########"],"walrus":{"x":1,"y":5,"dir":"right"},"bed":{"x":2,"y":2},"tools":{"up":1,"left":1},"difficulty":"初級","tierIndex":5},{"name":"6. ぽよんワープ","desc":"紫のワープは対になっていて、向きを保ったまま移動する","grid":["###########","##A.P.P.P##","######.####","######.####","######.####","#....A.####","###########"],"walrus":{"x":1,"y":5,"dir":"right"},"bed":{"x":6,"y":4},"tools":{"down":1},"difficulty":"初級","tierIndex":6},{"name":"7. 罠の矢印","desc":"置ける場所は多いが、2枚とも意味のある位置は1組だけ","grid":["###########","####.######","####P######","####P....##","####.######","#.P.P.P####","###########"],"walrus":{"x":1,"y":5,"dir":"right"},"bed":{"x":8,"y":3},"tools":{"up":1,"right":1},"difficulty":"初級","tierIndex":7},{"name":"8. すやすや総合問題","desc":"氷・スイッチ・扉・ワープを通して3枚すべてを効かせる","grid":["#############","##AII..PP####","########.####","#####P.P.A###","#####.##.####","#####S##.####","#####.##D####","#..P.P##.####","#############"],"walrus":{"x":1,"y":7,"dir":"right"},"bed":{"x":8,"y":7},"tools":{"up":1,"right":1,"down":1},"difficulty":"初級","tierIndex":8},{"name":"1. 迷い道の入口","desc":"候補床が増えた。3枚の矢印を全部効かせて長い経路を組み立てる","grid":["###########","#.P...PPP.#","#.###.#...#","#.#.#.#.#.#","#.#.#P#.P.#","#.#.#.....#","#.#.#.#####","#...#P..P.#","###########"],"walrus":{"x":3,"y":5,"dir":"left"},"bed":{"x":9,"y":7},"tools":{"right":1,"down":2},"difficulty":"中級","tierIndex":1},{"name":"2. 開かずの扉","desc":"スイッチを踏む順番と、扉が開いたあとの進行方向を読む","grid":["#############","#...P..P...P#","#.#.###P#.#P#","#.#.#...#P#.#","###.#####P#S#","#..P#.....#.#","#.#.#.#D#.#.#","#P....#.....#","#############"],"walrus":{"x":2,"y":1,"dir":"left"},"bed":{"x":9,"y":6},"tools":{"up":2,"down":1},"difficulty":"中級","tierIndex":2},{"name":"3. ワープ遠回り","desc":"ワープ後も向きはそのまま。入口と出口をひとつの経路として考える","grid":["#############","#.P.#..P..#.#","#P#.#...#.#P#","#...#.#.#...#","#.#.#P#...P.#","#.#P..#.#AP.#","#######.#.#.#","#.P..A..#...#","#############"],"walrus":{"x":5,"y":2,"dir":"up"},"bed":{"x":11,"y":4},"tools":{"up":2,"down":1},"difficulty":"中級","tierIndex":3},{"name":"4. 氷の分岐","desc":"氷には矢印を置けない。限られた設置床から正しい3か所を選ぶ","grid":["#############","#..I#.....PP#","#...###P###P#","#I#...P.#...#","#.#####.#.#.#","#P....PP#.#I#","#.#####.###.#","#.....#.I...#","#############"],"walrus":{"x":2,"y":7,"dir":"left"},"bed":{"x":11,"y":6},"tools":{"right":1,"down":1,"left":1},"difficulty":"中級","tierIndex":4},{"name":"5. ぐるり道","desc":"遠回りする経路が正解。寝床へ近づくことが必ずしも正解ではない","grid":["###########","#P#...#.P.#","#.#.#.#...#","#.#.#P#.#.#","#.#.#####.#","#P#P....#P#","#.#####.#.#","#.PP......#","###########"],"walrus":{"x":7,"y":3,"dir":"right"},"bed":{"x":1,"y":3},"tools":{"up":1,"down":2},"difficulty":"中級","tierIndex":5},{"name":"6. スイッチバック","desc":"スイッチと扉をまたぐ長い経路。3枚の矢印の順番が重要","grid":["###########","#.........#","#.#####.#.#","#.DS....#.#","#.#.#P###P#","#.P.#P..P.#","#P#########","#..P..PP..#","###########"],"walrus":{"x":9,"y":3,"dir":"left"},"bed":{"x":2,"y":1},"tools":{"up":1,"right":1,"down":1},"difficulty":"中級","tierIndex":6},{"name":"7. ワープの向こう","desc":"ワープ前後の向きを利用して、離れた通路をひとつにつなぐ","grid":["###########","#..P#A.P..#","#.#.#.###P#","#.#P#.#...#","#.#P#.#P#.#","#.#....P#.#","#.#######.#","#P......A.#","###########"],"walrus":{"x":9,"y":3,"dir":"up"},"bed":{"x":1,"y":1},"tools":{"up":1,"right":1,"left":1},"difficulty":"中級","tierIndex":7},{"name":"8. つるつる迷路","desc":"氷で設置場所が制限された迷路。見た目より長い正解ルートを探す","grid":["###########","#.P...IP..#","#I##I#.#.##","#..I.P...P#","#.#.#####.#","#.#.PI#...#","#P###.#P#.#","#.....#.#P#","###########"],"walrus":{"x":7,"y":5,"dir":"right"},"bed":{"x":5,"y":1},"tools":{"right":1,"down":1,"left":1},"difficulty":"中級","tierIndex":8},{"name":"1. 迷路のセイウチ","desc":"設置候補は12か所。正しい3か所と向きの組み合わせは1通りだけ","grid":["#########","#....P..#","#.#####P#","#.....#.#","#######.#","#PP.P...#","#P#.###P#","#.#....P#","#P#.P#.P#","#.#...P.#","#########"],"walrus":{"x":3,"y":3,"dir":"up"},"bed":{"x":1,"y":9},"tools":{"down":1,"left":2},"difficulty":"上級","tierIndex":1},{"name":"2. 十二の候補","desc":"大量の候補床に惑わされず、扉を開く正しい経路を組み立てる","grid":["#############","#.....#.P..P#","#.#.#D#P#.#.#","#.#..P..#P..#","#S#P#####.###","#.#P#...#.#.#","#P#.#P###.#.#","#P...P..P...#","#############"],"walrus":{"x":10,"y":7,"dir":"right"},"bed":{"x":3,"y":2},"tools":{"down":2,"up":1},"difficulty":"上級","tierIndex":2},{"name":"3. 紫の迷宮","desc":"候補床12か所とワープ。出口から先の向きまで逆算する","grid":["#########","#.P.....#","###.PP#.#","#....A..#","#.##.####","#PPP...P#","#..####.#","#...P.#A#","#####.#.#","#....P#.#","#P#.###P#","#.P...#.#","#########"],"walrus":{"x":2,"y":7,"dir":"left"},"bed":{"x":4,"y":1},"tools":{"left":2,"right":1},"difficulty":"上級","tierIndex":3},{"name":"4. 氷原の見せかけ","desc":"氷と大量の候補床が混在。置ける場所の多さそのものが罠になる","grid":["#########","#..P.I..#","#.#.##..#","#.#.#..I#","#.#P#.###","#.#.#.#.#","###P#P#P#","#..P..P.#","#I#####.#","#.#P.P#.#","#.###.#P#","#..I..PP#","#########"],"walrus":{"x":1,"y":2,"dir":"up"},"bed":{"x":2,"y":11},"tools":{"down":1,"left":1,"up":1},"difficulty":"上級","tierIndex":4},{"name":"5. ぐるぐる遠征","desc":"候補床13か所。セイウチの自動右折を何手も先まで読む","grid":["###########","#......PP.#","#.#P#####.#","#P#....P#P#","#.#####.#.#","#P#.#P#.#.#","#...#.#P#.#","#.P.#.PP#P#","###########"],"walrus":{"x":3,"y":5,"dir":"left"},"bed":{"x":9,"y":5},"tools":{"down":1,"up":2},"difficulty":"上級","tierIndex":5},{"name":"6. 門前の大混乱","desc":"スイッチ・扉・13個の候補床。開門前後で盤面の意味が変わる","grid":["#########","#...P.#.#","#.###P#.#","#...#.#P#","#.#.#.#P#","#.#PPP#P#","#.#.###.#","#P#SP.#P#","#.#D#P#.#","#.....P.#","#########"],"walrus":{"x":3,"y":1,"dir":"down"},"bed":{"x":1,"y":8},"tools":{"left":1,"up":1,"right":1},"difficulty":"上級","tierIndex":6},{"name":"7. ワープの罠","desc":"ワープと13個の候補床。近道に見える配置ほど外れやすい","grid":["#########","#P.P....#","#.#####.#","#.#PPPPP#","#P#.#####","#.#....A#","#P#.###.#","#.#PP.#P#","#A###.#.#","#.....P.#","#########"],"walrus":{"x":5,"y":9,"dir":"right"},"bed":{"x":7,"y":1},"tools":{"right":1,"down":1,"up":1},"difficulty":"上級","tierIndex":7},{"name":"8. 最後のすやすや","desc":"13個の候補から正しい3か所を選ぶ最終問題。全ルールを使ってすやすやへ","grid":["###########","#P#.#.....#","#.#P#.###P#","#...#IP.#P#","#.#####.#P#","#P...P.I..#","##.#P#I##I#","#.PPI..PP.#","###########"],"walrus":{"x":3,"y":3,"dir":"left"},"bed":{"x":5,"y":7},"tools":{"left":1,"up":1,"right":1},"difficulty":"上級","tierIndex":8}];
+
+const DIRS = {
+  up:[0,-1],
+  right:[1,0],
+  down:[0,1],
+  left:[-1,0]
+};
+const RIGHT = {up:"right",right:"down",down:"left",left:"up"};
+const ARROW = {up:"↑",right:"→",down:"↓",left:"←"};
+const DIR_JA = {up:"↑",right:"→",down:"↓",left:"←"};
+const DIFFICULTIES=["初級","中級","上級"];
+
+function stagesInDifficulty(diff){
+  return STAGES.map((s,i)=>({s,i})).filter(v=>v.s.difficulty===diff);
+}
+
+function firstStageOfDifficulty(diff){
+  return STAGES.findIndex(s=>s.difficulty===diff);
+}
+
+function difficultyPosition(index){
+  const diff=STAGES[index].difficulty;
+  const same=stagesInDifficulty(diff);
+  const local=same.findIndex(v=>v.i===index)+1;
+  return {diff,local,total:same.length};
+}
+
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const wrap=document.getElementById("boardWrap");
+
+const stageIndicatorText=document.getElementById("stageIndicatorText");
+const stageTitle=document.getElementById("stageTitle");
+const stageDesc=document.getElementById("stageDesc");
+const uniqueBadge=document.getElementById("uniqueBadge");
+const invEl=document.getElementById("inventory");
+const statusText=document.getElementById("statusText");
+const message=document.getElementById("msgToast");
+const startBtn=document.getElementById("startBtn");
+const resetBtn=document.getElementById("resetBtn");
+const prevStage=document.getElementById("prevStage");
+const nextStageSmall=document.getElementById("nextStageSmall");
+const overlay=document.getElementById("overlay");
+const clearText=document.getElementById("clearText");
+const nextStage=document.getElementById("nextStage");
+const solverDetails=document.getElementById("solverDetails");
+const showSolution=document.getElementById("showSolution");
+const solutionText=document.getElementById("solutionText");
+
+let stageIndex=0;
+let stage=null;
+let placements={};
+let inventory={};
+let selected="up";
+let walrus=null;
+let doorOpen=false;
+let effectiveUsed=new Set();
+let steps=0;
+let running=false;
+let finished=false;
+let lastMoveAt=0;
+let moveDelay=340;
+let tile=48,ox=0,oy=0;
+let loopStates=new Set();
+let particles=[];
+let currentSolver=null;
+
+function k(x,y){return x+","+y}
+function totalTools(s=stage){
+  return Object.values(s.tools).reduce((a,b)=>a+b,0);
+}
+function remainingTools(){
+  return Object.values(inventory).reduce((a,b)=>a+b,0);
+}
+function placeCells(s=stage){
+  const out=[];
+  s.grid.forEach((row,y)=>{
+    [...row].forEach((c,x)=>{if(c==="P")out.push([x,y])});
+  });
+  return out;
+}
+function charAt(s,x,y){
+  if(y<0||y>=s.grid.length||x<0||x>=s.grid[0].length)return "#";
+  return s.grid[y][x];
+}
+function portalsOf(s){
+  const out=[];
+  s.grid.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==="A")out.push([x,y])}));
+  return out;
+}
+function isBlocked(s,x,y,door){
+  const c=charAt(s,x,y);
+  return c==="#" || (c==="D"&&!door);
+}
+
+function setMsg(t){message.textContent=t}
+
+function resetRun(keepPlacement=true){
+  walrus={...stage.walrus};
+  doorOpen=false;
+  effectiveUsed=new Set();
+  steps=0;
+  running=false;
+  finished=false;
+  lastMoveAt=0;
+  loopStates=new Set();
+  particles=[];
+  if(!keepPlacement){
+    placements={};
+    inventory={up:0,right:0,down:0,left:0,...stage.tools};
+    selected=["up","right","down","left"].find(d=>inventory[d]>0)||"up";
+    renderInventory();
+  }
+  overlay.classList.remove("show");
+  startBtn.textContent="▶ 出発";
+  updateUI();
+}
+
+function loadStage(i){
+  stageIndex=(i+STAGES.length)%STAGES.length;
+  stage=STAGES[stageIndex];
+  placements={};
+  inventory={up:0,right:0,down:0,left:0,...stage.tools};
+  selected=["up","right","down","left"].find(d=>inventory[d]>0)||"up";
+  resetRun(true);
+  renderInventory();
+  const pos=difficultyPosition(stageIndex);
+  stageIndicatorText.textContent=pos.diff+" "+pos.local+" / "+pos.total;
+  document.getElementById("stageIndicatorBtn").dataset.difficulty=pos.diff;
+  stageTitle.textContent=pos.diff+" "+stage.name;
+  stageDesc.textContent=stage.desc;
+  document.querySelectorAll(".difficultyBtn").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.difficultyJump===pos.diff);
+  });
+  solutionText.style.display="none";
+  showSolution.textContent="答えを表示";
+  currentSolver=solveStage(stage);
+  renderSolver(currentSolver);
+  resize();
+  setMsg("○の床に矢印を置こう");
+}
+
+function updateUI(){
+  const placed=totalTools()-remainingTools();
+  statusText.textContent=placed+"/"+totalTools()+"枚　"+steps+"歩";
+}
+
+function renderInventory(){
+  invEl.innerHTML="";
+  ["up","right","down","left"].forEach(dir=>{
+    const n=inventory[dir]||0;
+    const b=document.createElement("button");
+    b.className="tool"+(selected===dir?" active":"");
+    b.disabled=n<=0;
+    b.innerHTML='<span class="arr">'+ARROW[dir]+'</span><span class="cnt">'+n+'枚</span>';
+    b.onclick=()=>{selected=dir;renderInventory()};
+    invEl.appendChild(b);
+  });
+  updateUI();
+}
+
+function stateSignature(){
+  return [walrus.x,walrus.y,walrus.dir,doorOpen?1:0,[...effectiveUsed].sort().join("|")].join("/");
+}
+
+function advance(){
+  if(!running||finished)return;
+
+  const sig=stateSignature();
+  if(loopStates.has(sig)){
+    running=false;
+    startBtn.textContent="▶ 再挑戦";
+    setMsg("同じ動きを繰り返している　配置を変えよう");
+    return;
+  }
+  loopStates.add(sig);
+
+  const p=placements[k(walrus.x,walrus.y)];
+  if(p){
+    if(p!==walrus.dir){
+      effectiveUsed.add(k(walrus.x,walrus.y));
+      pop(walrus.x,walrus.y,"arrow");
+    }
+    walrus.dir=p;
+  }
+
+  let moved=false;
+  for(let turn=0;turn<4;turn++){
+    const [dx,dy]=DIRS[walrus.dir];
+    const nx=walrus.x+dx, ny=walrus.y+dy;
+    if(!isBlocked(stage,nx,ny,doorOpen)){
+      walrus.x=nx; walrus.y=ny; moved=true; break;
+    }
+    walrus.dir=RIGHT[walrus.dir];
+  }
+
+  steps++;
+  updateUI();
+
+  if(!moved){
+    running=false;
+    startBtn.textContent="▶ 再挑戦";
+    setMsg("完全な行き止まりになった");
+    return;
+  }
+
+  const c=charAt(stage,walrus.x,walrus.y);
+  if(c==="S"&&!doorOpen){
+    doorOpen=true;
+    pop(walrus.x,walrus.y,"switch");
+    setMsg("カチッ　扉が開いた");
+  }
+
+  if(c==="A"){
+    const portals=portalsOf(stage);
+    if(portals.length===2){
+      const other=(portals[0][0]===walrus.x&&portals[0][1]===walrus.y)?portals[1]:portals[0];
+      pop(walrus.x,walrus.y,"portal");
+      walrus.x=other[0];walrus.y=other[1];
+      pop(walrus.x,walrus.y,"portal");
+      setMsg("ぽよん　向きを保ったままワープ");
+    }
+  }
+
+  if(walrus.x===stage.bed.x&&walrus.y===stage.bed.y){
+    if(effectiveUsed.size===totalTools()){
+      clearStage();
+    }else{
+      running=false;
+      startBtn.textContent="▶ 再挑戦";
+      const n=totalTools()-effectiveUsed.size;
+      setMsg("寝床には着いたけど、効いていない矢印が"+n+"枚ある");
+    }
+  }
+
+  if(steps>220){
+    running=false;
+    startBtn.textContent="▶ 再挑戦";
+    setMsg("歩きすぎたのでいったん終了");
+  }
+}
+
+function clearStage(){
+  running=false;
+  finished=true;
+  pop(walrus.x,walrus.y,"sleep");
+  clearText.textContent=steps+"歩で到着　使った矢印 "+effectiveUsed.size+"/"+totalTools();
+  nextStage.textContent=stageIndex===STAGES.length-1?"最初のステージへ":"次のステージ";
+  overlay.classList.add("show");
+}
+
+startBtn.onclick=()=>{
+  if(running){
+    running=false;
+    startBtn.textContent="▶ 再開";
+    setMsg("セイウチ待機中");
+    return;
+  }
+  if(remainingTools()>0){
+    setMsg("配られた矢印を全部置いてから出発");
+    return;
+  }
+  if(steps>0||finished) resetRun(true);
+  running=true;
+  startBtn.textContent="Ⅱ 一時停止";
+  setMsg("すやすや場所へ向かって歩き始めた");
+};
+
+resetBtn.onclick=()=>{
+  resetRun(false);
+  setMsg("配置を全部戻した");
+};
+prevStage.onclick=()=>loadStage(stageIndex-1);
+nextStageSmall.onclick=()=>loadStage(stageIndex+1);
+nextStage.onclick=()=>loadStage(stageIndex+1);
+
+function cellFromClient(clientX,clientY){
+  const r=canvas.getBoundingClientRect();
+  return {
+    x:Math.floor((clientX-r.left-ox)/tile),
+    y:Math.floor((clientY-r.top-oy)/tile)
+  };
+}
+function removeArrowAt(key){
+  const old=placements[key];
+  if(old){
+    inventory[old]++;
+    delete placements[key];
+    renderInventory();
+    setMsg("矢印を撤去した");
+  }
+}
+function placeArrowAt(key){
+  const old=placements[key];
+  if(old){
+    inventory[old]++;
+    delete placements[key];
+  }
+  if((inventory[selected]||0)<=0){
+    if(old)renderInventory();
+    setMsg("選んだ向きの矢印はもう残っていない");
+    return;
+  }
+  placements[key]=selected;
+  inventory[selected]--;
+  renderInventory();
+  setMsg(remainingTools()===0?"全部配置した　出発できる":"次の矢印を置こう");
+}
+
+let touchHold=null;
+canvas.addEventListener("contextmenu",e=>e.preventDefault());
+canvas.addEventListener("pointerdown",e=>{
+  if(running||finished)return;
+  const {x,y}=cellFromClient(e.clientX,e.clientY);
+  if(charAt(stage,x,y)!=="P")return;
+  const key=k(x,y);
+
+  if(e.pointerType==="touch"){
+    touchHold={key,cx:e.clientX,cy:e.clientY,fired:false,
+      timer:setTimeout(()=>{
+        if(touchHold){touchHold.fired=true;removeArrowAt(key);}
+      },480)
+    };
+    return;
+  }
+  if(e.button===2){removeArrowAt(key);return;}
+  placeArrowAt(key);
+});
+canvas.addEventListener("pointermove",e=>{
+  if(touchHold&&!touchHold.fired){
+    const dx=e.clientX-touchHold.cx, dy=e.clientY-touchHold.cy;
+    if(Math.hypot(dx,dy)>14){clearTimeout(touchHold.timer);touchHold=null;}
+  }
+});
+canvas.addEventListener("pointerup",()=>{
+  if(!touchHold)return;
+  clearTimeout(touchHold.timer);
+  if(!touchHold.fired)placeArrowAt(touchHold.key);
+  touchHold=null;
+});
+canvas.addEventListener("pointercancel",()=>{
+  if(touchHold){clearTimeout(touchHold.timer);touchHold=null;}
+});
+
+function uniquePermutations(items){
+  const counts={};
+  items.forEach(v=>counts[v]=(counts[v]||0)+1);
+  const keys=Object.keys(counts);
+  const out=[];
+  const cur=[];
+  function rec(){
+    if(cur.length===items.length){out.push(cur.slice());return}
+    keys.forEach(v=>{
+      if(counts[v]>0){
+        counts[v]--;cur.push(v);rec();cur.pop();counts[v]++;
+      }
+    });
+  }
+  rec();
+  return out;
+}
+function combinations(arr,n){
+  const out=[];
+  function rec(start,cur){
+    if(cur.length===n){out.push(cur.slice());return}
+    for(let i=start;i<=arr.length-(n-cur.length);i++){
+      cur.push(arr[i]);rec(i+1,cur);cur.pop();
+    }
+  }
+  rec(0,[]);
+  return out;
+}
+
+function simulateForSolver(s,pl,maxSteps=220){
+  let w={...s.walrus};
+  let door=false;
+  const used=new Set();
+  const seen=new Set();
+  const portals=portalsOf(s);
+
+  for(let step=0;step<maxSteps;step++){
+    const sig=[w.x,w.y,w.dir,door?1:0,[...used].sort().join("|")].join("/");
+    if(seen.has(sig))return null;
+    seen.add(sig);
+
+    const a=pl[k(w.x,w.y)];
+    if(a){
+      if(a!==w.dir)used.add(k(w.x,w.y));
+      w.dir=a;
+    }
+
+    let moved=false;
+    for(let turn=0;turn<4;turn++){
+      const [dx,dy]=DIRS[w.dir];
+      const nx=w.x+dx,ny=w.y+dy;
+      if(!isBlocked(s,nx,ny,door)){
+        w.x=nx;w.y=ny;moved=true;break;
+      }
+      w.dir=RIGHT[w.dir];
+    }
+    if(!moved)return null;
+
+    const c=charAt(s,w.x,w.y);
+    if(c==="S")door=true;
+    if(c==="A"&&portals.length===2){
+      const other=(portals[0][0]===w.x&&portals[0][1]===w.y)?portals[1]:portals[0];
+      w.x=other[0];w.y=other[1];
+    }
+
+    if(w.x===s.bed.x&&w.y===s.bed.y){
+      if(used.size===Object.keys(pl).length)return step+1;
+      return null;
+    }
+  }
+  return null;
+}
+
+function solveStage(s){
+  const tools=[];
+  ["up","right","down","left"].forEach(d=>{
+    for(let i=0;i<(s.tools[d]||0);i++)tools.push(d);
+  });
+  const cells=placeCells(s);
+  const cellSets=combinations(cells,tools.length);
+  const dirSets=uniquePermutations(tools);
+  const solutions=[];
+
+  cellSets.forEach(cs=>{
+    dirSets.forEach(ds=>{
+      const pl={};
+      cs.forEach((cell,i)=>pl[k(cell[0],cell[1])]=ds[i]);
+      const steps=simulateForSolver(s,pl);
+      if(steps!==null)solutions.push({placement:pl,steps});
+    });
+  });
+  solutions.sort((a,b)=>a.steps-b.steps);
+  return {count:solutions.length,solutions};
+}
+
+function renderSolver(result){
+  if(result.count===1){
+    uniqueBadge.textContent="✓ 一意解";
+    uniqueBadge.style.background="#e7f6ec";
+    uniqueBadge.style.color="#27673e";
+    const pCount=placeCells(stage).length;
+    const arrowCount=totalTools(stage);
+    solverDetails.textContent="全配置を総当たりして、クリア配置は1通りだけ　最短 "+result.solutions[0].steps+"歩　候補床 "+pCount+" / 矢印 "+arrowCount;
+  }else{
+    uniqueBadge.textContent="解法 "+result.count+"通り";
+    uniqueBadge.style.background="#fff0dc";
+    uniqueBadge.style.color="#8a5618";
+    solverDetails.textContent="全探索結果: "+result.count+"通り";
+  }
+}
+
+showSolution.onclick=()=>{
+  if(!currentSolver||currentSolver.count===0)return;
+  if(solutionText.style.display==="block"){
+    solutionText.style.display="none";
+    showSolution.textContent="答えを表示";
+    return;
+  }
+  const s=currentSolver.solutions[0];
+  const lines=Object.entries(s.placement)
+    .map(([pos,dir])=>pos+" に "+DIR_JA[dir])
+    .join("\n");
+  solutionText.textContent=lines+"\n\n"+s.steps+"歩";
+  solutionText.style.display="block";
+  showSolution.textContent="答えを隠す";
+};
+
+/* ---------- modals ---------- */
+function openModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+document.getElementById("helpBtn").onclick=()=>openModal("helpModal");
+document.getElementById("stageIndicatorBtn").onclick=()=>openModal("stageModal");
+document.querySelectorAll(".difficultyBtn").forEach(btn=>{
+  btn.onclick=()=>{
+    const idx=firstStageOfDifficulty(btn.dataset.difficultyJump);
+    if(idx>=0){
+      closeModal("stageModal");
+      loadStage(idx);
+    }
+  };
+});
+document.querySelectorAll("[data-close]").forEach(btn=>{
+  btn.onclick=()=>closeModal(btn.dataset.close);
+});
+document.querySelectorAll(".modalOverlay").forEach(ov=>{
+  ov.addEventListener("mousedown",e=>{if(e.target===ov)closeModal(ov.id)});
+});
+
+function roundedRect(x,y,w,h,r){
+  w=Math.max(0,w);h=Math.max(0,h);
+  r=Math.max(0,Math.min(r,w/2,h/2));
+  ctx.beginPath();
+  if(w===0||h===0){ctx.rect(x,y,w,h);ctx.closePath();return}
+  if(r===0){ctx.rect(x,y,w,h);ctx.closePath();return}
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function drawBoard(){
+  const r=wrap.getBoundingClientRect();
+  const bg=ctx.createLinearGradient(0,0,0,r.height);
+  bg.addColorStop(0,"#e9f8fd");
+  bg.addColorStop(1,"#cce7f0");
+  ctx.fillStyle=bg;
+  ctx.fillRect(0,0,r.width,r.height);
+
+  for(let y=0;y<stage.grid.length;y++){
+    for(let x=0;x<stage.grid[0].length;x++){
+      drawCell(x,y,charAt(stage,x,y));
+    }
+  }
+
+  drawBed();
+  Object.entries(placements).forEach(([pos,dir])=>{
+    const [x,y]=pos.split(",").map(Number);
+    drawArrow(x,y,dir,effectiveUsed.has(pos));
+  });
+  drawWalrus();
+  drawParticles();
+}
+
+function drawCell(x,y,c){
+  const px=ox+x*tile,py=oy+y*tile;
+  if(c==="#"){
+    ctx.fillStyle="#708c99";
+    roundedRect(px+2,py+2,tile-4,tile-4,Math.min(9,tile*.18));ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.13)";
+    ctx.beginPath();ctx.arc(px+tile*.34,py+tile*.35,Math.max(1,tile*.05),0,Math.PI*2);ctx.fill();
+    return;
+  }
+
+  ctx.fillStyle="#f9fdff";
+  roundedRect(px+2,py+2,tile-4,tile-4,Math.min(9,tile*.18));ctx.fill();
+  ctx.strokeStyle="rgba(57,100,120,.08)";ctx.lineWidth=1;ctx.stroke();
+
+  if(c==="P"){
+    ctx.strokeStyle="#7c9eae";ctx.lineWidth=Math.max(1.5,tile*.035);
+    ctx.setLineDash([Math.max(2,tile*.09),Math.max(2,tile*.07)]);
+    ctx.beginPath();ctx.arc(px+tile/2,py+tile/2,tile*.27,0,Math.PI*2);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle="#809eac";ctx.font=`${Math.max(9,tile*.15)}px system-ui`;ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("SET",px+tile/2,py+tile/2);
+  }
+  if(c==="I"){
+    ctx.fillStyle="#c8f1fb";
+    roundedRect(px+5,py+5,tile-10,tile-10,Math.min(8,tile*.15));ctx.fill();
+    ctx.strokeStyle="#80cfe7";ctx.lineWidth=Math.max(1,tile*.025);
+    ctx.beginPath();ctx.moveTo(px+tile*.2,py+tile*.68);ctx.lineTo(px+tile*.43,py+tile*.42);ctx.lineTo(px+tile*.57,py+tile*.57);ctx.lineTo(px+tile*.8,py+tile*.29);ctx.stroke();
+  }
+  if(c==="S"){
+    ctx.fillStyle=doorOpen?"#77d39b":"#f4cf55";
+    ctx.beginPath();ctx.arc(px+tile/2,py+tile/2,tile*.23,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=doorOpen?"#469667":"#c29c26";ctx.lineWidth=Math.max(2,tile*.04);ctx.stroke();
+  }
+  if(c==="D"){
+    if(doorOpen){
+      ctx.strokeStyle="#74be91";ctx.lineWidth=Math.max(2,tile*.04);
+      roundedRect(px+tile*.16,py+tile*.12,tile*.68,tile*.76,5);ctx.stroke();
+    }else{
+      ctx.fillStyle="#b58962";roundedRect(px+tile*.13,py+tile*.08,tile*.74,tile*.84,5);ctx.fill();
+      ctx.fillStyle="#e8c49e";
+      ctx.fillRect(px+tile*.27,py+tile*.12,tile*.09,tile*.76);
+      ctx.fillRect(px+tile*.63,py+tile*.12,tile*.09,tile*.76);
+    }
+  }
+  if(c==="A"){
+    ctx.save();ctx.translate(px+tile/2,py+tile/2);
+    ctx.strokeStyle="#8c77de";ctx.lineWidth=Math.max(2,tile*.055);
+    ctx.beginPath();
+    for(let a=0;a<=Math.PI*4;a+=.18){
+      const rad=tile*(.025+.25*a/(Math.PI*4));
+      const xx=Math.cos(a)*rad,yy=Math.sin(a)*rad;
+      if(a===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);
+    }
+    ctx.stroke();ctx.restore();
+  }
+}
+
+function drawArrow(x,y,dir,used){
+  const px=ox+x*tile,py=oy+y*tile;
+  ctx.fillStyle=used?"#d9edda":"#dbeaf0";
+  roundedRect(px+tile*.13,py+tile*.13,tile*.74,tile*.74,Math.min(10,tile*.18));ctx.fill();
+  ctx.strokeStyle=used?"#6fa879":"#7fa1b1";ctx.lineWidth=Math.max(1,tile*.025);ctx.stroke();
+  ctx.fillStyle="#315e73";
+  ctx.font=`900 ${Math.max(17,tile*.48)}px system-ui`;
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(ARROW[dir],px+tile/2,py+tile*.49);
+}
+
+function drawBed(){
+  const x=stage.bed.x,y=stage.bed.y,px=ox+x*tile,py=oy+y*tile;
+  ctx.fillStyle="#83c8e8";roundedRect(px+tile*.1,py+tile*.42,tile*.8,tile*.36,Math.min(8,tile*.15));ctx.fill();
+  ctx.fillStyle="#fff";roundedRect(px+tile*.15,py+tile*.32,tile*.3,tile*.2,Math.min(7,tile*.14));ctx.fill();
+  ctx.fillStyle="#55798a";ctx.font=`800 ${Math.max(9,tile*.16)}px system-ui`;ctx.textAlign="center";
+  ctx.fillText("ZZZ",px+tile*.68,py+tile*.27);
+}
+
+function drawWalrus(){
+  const px=ox+(walrus.x+.5)*tile,py=oy+(walrus.y+.53)*tile;
+  ctx.save();ctx.translate(px,py);
+  if(walrus.dir==="left")ctx.scale(-1,1);
+  else if(walrus.dir==="up")ctx.rotate(-Math.PI/2);
+  else if(walrus.dir==="down")ctx.rotate(Math.PI/2);
+
+  ctx.fillStyle="#876956";
+  ctx.beginPath();ctx.ellipse(-tile*.02,0,tile*.34,tile*.25,0,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(tile*.19,-tile*.08,tile*.20,tile*.18,0,0,Math.PI*2);ctx.fill();
+
+  ctx.fillStyle="#a78974";
+  ctx.beginPath();ctx.ellipse(tile*.29,-tile*.01,tile*.13,tile*.105,0,0,Math.PI*2);ctx.fill();
+
+  ctx.fillStyle="#20323a";
+  ctx.beginPath();ctx.arc(tile*.28,-tile*.095,Math.max(1.5,tile*.025),0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(tile*.37,-tile*.025,Math.max(1.3,tile*.018),0,Math.PI*2);ctx.fill();
+
+  ctx.strokeStyle="#f3e4d0";ctx.lineWidth=Math.max(2,tile*.035);ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(tile*.34,tile*.045);ctx.lineTo(tile*.31,tile*.17);
+  ctx.moveTo(tile*.40,tile*.04);ctx.lineTo(tile*.38,tile*.16);
+  ctx.stroke();
+
+  ctx.strokeStyle="#5f493c";ctx.lineWidth=Math.max(1,tile*.018);
+  for(let i=-1;i<=1;i++){
+    ctx.beginPath();ctx.moveTo(tile*.37,tile*(.02+i*.035));ctx.lineTo(tile*.49,tile*(i*.05));ctx.stroke();
+  }
+  ctx.restore();
+
+  if(!running&&!finished){
+    ctx.fillStyle="#315e73";
+    ctx.font=`900 ${Math.max(14,tile*.24)}px system-ui`;
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(ARROW[walrus.dir],px,py-tile*.38);
+  }
+}
+
+function pop(x,y,type){
+  const n=type==="sleep"?28:14;
+  for(let i=0;i<n;i++){
+    particles.push({
+      x:ox+(x+.5)*tile,y:oy+(y+.5)*tile,
+      vx:(Math.random()-.5)*2.8,
+      vy:(Math.random()-.5)*2.4-1,
+      life:40+Math.random()*30,
+      type
+    });
+  }
+}
+function drawParticles(){
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;
+    ctx.globalAlpha=Math.max(0,p.life/60);
+    if(p.type==="sleep"){
+      ctx.fillStyle="#315e73";ctx.font="800 17px system-ui";ctx.fillText("Z",p.x,p.y);
+    }else{
+      ctx.fillStyle=p.type==="portal"?"#8d78df":p.type==="switch"?"#e8bf3e":"#79aa83";
+      ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fill();
+    }
+  });
+  ctx.globalAlpha=1;
+  particles=particles.filter(p=>p.life>0);
+}
+
+function frame(t){
+  if(running&&t-lastMoveAt>=moveDelay){
+    lastMoveAt=t;
+    advance();
+  }
+  drawBoard();
+  requestAnimationFrame(frame);
+}
+
+function resize(){
+  const r=wrap.getBoundingClientRect();
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.max(1,Math.floor(r.width*dpr));
+  canvas.height=Math.max(1,Math.floor(r.height*dpr));
+  canvas.style.width=r.width+"px";
+  canvas.style.height=r.height+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  const gw=stage.grid[0].length,gh=stage.grid.length;
+  tile=Math.max(10,Math.floor(Math.min((r.width-16)/gw,(r.height-16)/gh)));
+  ox=(r.width-gw*tile)/2;
+  oy=(r.height-gh*tile)/2;
+}
+window.addEventListener("resize",resize);
+window.addEventListener("orientationchange",()=>setTimeout(resize,60));
+if(window.ResizeObserver){
+  new ResizeObserver(()=>resize()).observe(wrap);
+}
+
+loadStage(0);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
