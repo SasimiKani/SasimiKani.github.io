@@ -1,6 +1,14 @@
 {
   "courses": [
-    "iroha.mtmap",
-    "teine.mtmap"
+    {
+      "file": "sapporo.part0001-of-0005-225477435-3c88bd4d5c3d.mtmap",
+      "name": "札幌市",
+      "size": 215000000
+    },
+    {
+      "file": "tokyo.part0001-of-0009-414131070-79113f5e3ee2.mtmap",
+      "name": "東京都 28kmｘ15km",
+      "size": 394000000
+    }
   ]
 }
