@@ -9,6 +9,10 @@
       "file": "tokyo.part0001-of-0009-414131070-79113f5e3ee2.mtmap",
       "name": "東京都 28kmｘ15km",
       "size": 394000000
+    },
+    {
+      "file": "miura_hantou.mtmap",
+      "name": "三浦半島"
     }
   ]
 }
