@@ -2629,3 +2629,4 @@ for(let b of document.querySelectorAll('[data-garage-preset]'))b.onclick=()=>{ga
 $('garageApply').onclick=()=>{garageConfig=garageValidate(garageDraft);garagePhysics(garageConfig);try{localStorage.setItem('mtGarageV1',JSON.stringify(garageConfig));}catch{}car.throttle=0;car.brake=0;car.ax=0;car.front=tireInfo();car.rear=tireInfo();garageCurrent();showDrive();say('車両設定を適用',false,4);};
 garageCurrent();reset();syncView();syncSteerMode();syncServerCourseControls();requestAnimationFrame(frame);
 </script></body></html>
+
