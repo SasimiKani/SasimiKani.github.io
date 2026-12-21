@@ -1,23 +1,24 @@
 {
   "courses": [
     {
-      "file": "sapporo.part0001-of-0005-225477435-3c88bd4d5c3d.mtmap",
+      "file": "sapporo_course.part0001-of-0007-313940746-85950221bc6b.mtmap",
       "name": "札幌市",
       "size": 215000000
     },
     {
-      "file": "otaru_yotei.mtmap",
-      "name": "小樽・羊蹄山"
+      "file": "otaru_yotei.part0001-of-0002-63503110-8d1de106acfa.mtmap",
+      "name": "小樽・羊蹄山",
+      "size": 60500000
     },
     {
-      "file": "tokyo.part0001-of-0009-414131070-79113f5e3ee2.mtmap",
-      "name": "東京都 28kmｘ15km",
-      "size": 394000000
+      "file": "tokyo_course.part0001-of-0011-535333265-e102b73e311d.mtmap",
+      "name": "東京都",
+      "size": 510000000
     },
     {
-      "file": "kyouto_cource.part0001-of-0005-213798938-6b78befdd4c6.mtmap",
+      "file": "kyoto_course.part0001-of-0005-215800232-65dca2c61f5c.mtmap",
       "name": "京都",
-      "size": 203000000
+      "size": 205000000
     },
     {
       "file": "miura_hantou.mtmap",
