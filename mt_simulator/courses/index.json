@@ -23,6 +23,11 @@
     {
       "file": "miura_hantou.mtmap",
       "name": "三浦半島"
+    },
+    {
+      "file": "izu.part0001-of-0003-132956397-d6bf7cb75b12.mtmap",
+      "name": "伊豆半島",
+      "size": 126000000
     }
   ]
 }
