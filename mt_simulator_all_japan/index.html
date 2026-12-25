@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.27</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.40</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#10151a;--panel:#1b242c;--line:#34414a;--text:#e8eff2;--muted:#9babb5;--accent:#64d7c2;--warn:#ffb35b}body{margin:0;background:var(--bg);font:14px system-ui,sans-serif;color:var(--text);user-select:none}button,input{font:inherit}button{cursor:pointer;touch-action:none;border:1px solid var(--line);background:#29343e;color:var(--text);border-radius:7px;padding:9px 12px}button:hover{background:#354653}button.active{background:#245b53;border-color:var(--accent);color:#fff}button:focus-visible{outline:2px solid var(--accent)}header{max-width:1250px;margin:auto;padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:.12em;margin:0}header small,.muted{color:var(--muted)}.toolbar{display:flex;gap:7px;flex-wrap:wrap}main{max-width:1250px;margin:auto;padding:0 18px 20px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.scene{position:relative;min-height:410px;aspect-ratio:1.45}#world{width:100%;height:100%;display:block;background:#526954}.hud{position:absolute;left:12px;top:12px;background:#10191de8;padding:10px 13px;border:1px solid #ffffff25;border-radius:8px;pointer-events:none}.hud b{font-size:14px}.hud div{margin-top:4px;color:#c9d6d9;font-size:12px}.notice{min-height:52px;padding:11px 14px;display:flex;align-items:center;gap:10px}.notice:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.notice.warn:before{background:var(--warn)}.notice.warn{color:#ffd3a3}.instrument{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.dial{position:relative;min-width:0;text-align:center}.dial canvas{width:100%;height:auto;display:block}.readout{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:-12px;font-variant-numeric:tabular-nums}.readout strong{font-size:30px;line-height:1}.readout span{font-size:11px;color:var(--muted)}.status{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}.status>div{background:var(--panel);padding:10px;text-align:center}.status small{display:block;color:var(--muted);font-size:11px}.status strong{font-size:18px;font-variant-numeric:tabular-nums}.controls{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.section-title{font-size:11px;color:var(--muted);letter-spacing:.13em;margin:0 0 8px}.shifter{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;position:relative}.shifter button{padding:5px 3px;min-height:43px;font-weight:700;font-size:17px;line-height:1.1}.shifter small{display:block;font-size:10px;font-weight:400;color:#b5c6ce}.shifter .neutral{grid-column:1/-1;min-height:30px;font-size:14px}.shifter .neutral small{display:inline;margin-left:6px}.pedals{display:flex;gap:7px;align-items:stretch;justify-content:space-between}.pedal{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none!important}.pedal .track{width:100%;height:91px;border-radius:6px;background:#10171c;border:1px solid var(--line);position:relative;overflow:hidden}.fill{position:absolute;bottom:0;left:0;right:0;height:0;background:var(--accent);transition:height .04s linear;opacity:.8}.pedal:nth-child(2) .fill{background:#ef8a79}.pedal:nth-child(3) .fill{background:#e7c374}.pedal .track:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18px,#ffffff14 18px 19px)}.pedal small{font-size:10px;white-space:nowrap;color:var(--muted)}.pedal b{font-size:11px;white-space:nowrap}.pedal .pct{font-size:11px;font-variant-numeric:tabular-nums;line-height:16px;height:16px;white-space:nowrap}
 .pedal .holdBadge{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-size:11px;line-height:16px;font-weight:700;padding:0 6px;color:#90f6df;background:#0b242b;border-radius:4px;box-shadow:0 0 0 1px #64d7c288}.steer{display:flex;align-items:center;gap:8px;grid-column:1/-1}.steer button{flex:1;min-width:0;padding:6px 2px;line-height:1.3}.steer button small{font-size:10px;color:var(--muted)}.steer .wheel{flex:none}.wheel{width:44px;height:44px;border:5px solid #91a3ac;border-radius:50%;position:relative;transition:transform .05s linear}.wheel:before{content:'';height:4px;background:#91a3ac;position:absolute;left:0;right:0;top:14px}.wheel:after{content:'';width:4px;background:#91a3ac;position:absolute;top:14px;bottom:0;left:15px}.detail{padding:12px 14px}.detail h2{font-size:13px;margin:0 0 8px}.detail p{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.6}.detail input{width:100%;accent-color:var(--accent)}.detail label{font-size:12px}.left,.right{display:flex;flex-direction:column;gap:12px}.practice{display:flex;gap:6px;flex-wrap:wrap}.practice button{font-size:12px;padding:6px 9px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:0 12px 10px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.warntext{color:var(--warn)!important}@media(max-width:800px){main{grid-template-columns:1fr;padding:0 9px 12px}header{padding:12px 9px}.scene{min-height:290px}.controls{gap:10px}.dial canvas{max-height:160px}} 
@@ -365,7 +365,7 @@ body.drive-mode{scrollbar-gutter:stable}
 #destDialog #destList .destRegion{color:#abe5d6;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 #destDialog #destList .destRegion+small{font-size:11px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 </style></head>
-<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.27</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>このHTMLと同じ場所の courses フォルダから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [N]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [B]</button><button id="fullscreen">全画面・キー優先</button></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
+<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.40</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>このHTMLと同じ場所の courses フォルダから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [N]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [B]</button><button id="fullscreen">全画面・キー優先</button></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
 <svg class="allowedSign" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="#075eb1" stroke="#f3faff" stroke-width="1.7"/><path id="oneWayArrow" d="M16 4 27 16H19.5V27H12.5V16H5Z" fill="#fff"/></svg>
 <svg class="wrongSign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dc2632" stroke="#fff" stroke-width="1.7"/><path fill="#fff" d="M5 13H27V19H5Z"/></svg>
 <span id="oneWayLabel">一方通行</span></div><div id="speedLimitHud" hidden aria-label="現在の制限速度"><small>制限速度</small><svg viewBox="0 0 60 60" role="img" aria-label="制限速度"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c5c9cc" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="#fff" stroke="#d42c35" stroke-width="6"/><text id="speedLimitValue" x="30" y="31" dominant-baseline="central" text-anchor="middle" fill="#16438a" font-size="26" font-weight="800">--</text></svg></div></div></div><div id="chunkHud" hidden></div></div><div class="driveLayout"><div class="scene"><canvas id="world"></canvas><div id="brakeAlert" role="alert" hidden>⚠ サイドブレーキ作動中　N で解除</div></div><div id="mapStack" aria-label="走行マップ"><div class="mapCard"><div class="mapHeading"><span id="overviewTitle">全域マップ</span><button id="destOpen" type="button" aria-haspopup="dialog" title="停車中に地名・道路名・座標から移動先を検索">検索</button><button id="mapFit" type="button" title="全域倍率に戻す（走行中の追従ON時は車両中心）">全域</button><button id="mapCenter" type="button" title="車両位置を中心にする">現在地</button></div><div class="mapViewport"><canvas id="courseMap" width="480" height="352" aria-label="コース全域：ホイールで拡大縮小、ドラッグで移動"></canvas></div><div class="mapHelp"><span id="mapZoomLabel">1.0×</span><br><button id="mapFollow" type="button" aria-pressed="true" title="走行中に車両位置を自動追従する">自動追従 ON</button> <span id="mapFollowHint">ホイール：拡大縮小 / ドラッグ：移動</span></div></div><div class="mapCard"><span>現在地周辺 <small id="parkingCount">北↑</small></span><div class="mapViewport"><canvas id="localMap" width="480" height="352" aria-label="現在地周辺の拡大マップ"></canvas></div></div></div></div><div class="driveNoticeRow"><div class="notice" id="notice">ニュートラルでエンジン始動中　クラッチを踏んで1速に入れよう</div><button type="button" id="timeMode" aria-keyshortcuts="T" title="Tで昼・夕方・夜・明け方を切替"></button><button type="button" id="lamps" aria-keyshortcuts="F" title="Fで自動・ロー・ハイ・消灯を切替"></button><button type="button" id="driveGoogleMap"  disabled title="実在する道路コースで利用可能">Googleマップで実際の道路を見る ↗</button><button type="button" id="driveReset" title="現在のコースの開始地点に戻る">↻ リセット</button></div></section>
@@ -4246,7 +4246,27 @@ function drawLandmarks(cam,d,farItems=null){
  }
 }
 
+// Japanese religious architecture inferred from existing OSM building tags.
+function religiousKind(o){const t=o.tags||{},n=String(t['name:ja']||t.name||'');if(t.religion==='shinto'||t.building==='shrine'||/神社|神宮|大社|八幡宮|天満宮/.test(n))return 1;if(t.religion==='buddhist'||t.building==='temple'||/(寺|寺院|本堂|観音堂|不動堂)$/.test(n))return 2;return 0;}
+const religiousMeshCache=new WeakMap();
+function drawReligious(cam,d,o,kind){
+ let faces=religiousMeshCache.get(o);if(!faces){faces=[];const pts=o.points;if(!pts||pts.length<3)return;let edge=0,L=0,area=0;for(let i=0;i<pts.length;i++){let a=pts[i],b=pts[(i+1)%pts.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);area+=a[0]*b[1]-b[0]*a[1];if(l>L){L=l;edge=i;}}if(L<2)return;
+ let a=pts[edge],b=pts[(edge+1)%pts.length],ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L,nx=uy*Math.sign(area||1),ny=-ux*Math.sign(area||1),h=terrainHeight(o.x,o.y),H=o.height;
+ const face=(p,c)=>faces.push({p,c}),roof=kind===1?'#48504b':'#41494e',wood=kind===1?'#a9432b':'#644332';
+ // Roof follows the footprint, with broad eaves and a raised ridge.
+ let ridge=pts.map(p=>(p[0]-o.x)*ux+(p[1]-o.y)*uy),lo=Math.min(...ridge),hi=Math.max(...ridge),rh=Math.min(5,Math.max(1.2,L*.18));
+ const eaves=pts.map(p=>{let dx=p[0]-o.x,dy=p[1]-o.y,r=Math.hypot(dx,dy)||1;return v3(p[0]+dx/r*.75,p[1]+dy/r*.75,h+H+.12);});
+ const top=pts.map(p=>{let u=(p[0]-o.x)*ux+(p[1]-o.y)*uy;u=Math.max(lo*.65,Math.min(hi*.65,u));return v3(o.x+ux*u,o.y+uy*u,h+H+rh);});
+ for(let i=0;i<pts.length;i++){let j=(i+1)%pts.length;face([eaves[i],eaves[j],top[j],top[i]],shadeColor(roof,i%2?-.12:.06));face([v3(pts[i][0],pts[i][1],h+H-.2),v3(pts[j][0],pts[j][1],h+H-.2),eaves[j],eaves[i]],wood);let A=pts[i],B=pts[j],len=Math.hypot(B[0]-A[0],B[1]-A[1]);if(len<1)continue;let dx=(B[0]-A[0])/len,dy=(B[1]-A[1])/len;let p=(u,z)=>v3(A[0]+dx*u+dy*Math.sign(area||1)*.08,A[1]+dy*u-dx*Math.sign(area||1)*.08,h+z);let cols=Math.min(12,Math.max(1,Math.round(len/2)));for(let k=0;k<=cols;k++){let u=Math.max(.1,Math.min(len-.1,k*len/cols));face([p(u-.09,.2),p(u+.09,.2),p(u+.09,H-.15),p(u-.09,H-.15)],wood);} }
+ // Gate: choose a clear site outside the building, away from road carriageways.
+ if(d.grid){let best=null,score=Infinity;for(let i=0;i<pts.length;i++){let A=pts[i],B=pts[(i+1)%pts.length],l=Math.hypot(B[0]-A[0],B[1]-A[1]);if(l<3)continue;let u=(B[0]-A[0])/l,v=(B[1]-A[1])/l;for(let off of [5,8,12,18]){let x=(A[0]+B[0])/2+v*Math.sign(area||1)*off,y=(A[1]+B[1])/2-u*Math.sign(area||1)*off;let r=nearestRoadUncached(x,y,undefined,null,d);if(!r||r.z.kind==='bridge'||r.z.kind==='tunnel')continue;let gap=Math.sqrt(r.dd)-(r.z.w||8)/2;if(gap<4||gap>35||localWater(d,x,y,3).length||nearbyBuildings(d,x,y,5).some(q=>Math.hypot(q.x-x,q.y-y)<q.radius+3))continue;if(gap<score){score=gap;best={x,y,u,v};}}}
+ if(best){let {x,y,u,v}=best,z=terrainHeight(x,y),p=(a,b,c)=>v3(x+u*a-v*b,y+v*a+u*b,z+c);let box=(a,b,A,B,c,C,col)=>{let q=[[a,b,c],[A,b,c],[A,B,c],[a,B,c]],r=q.map(t=>[t[0],t[1],C]);for(let i=0;i<4;i++)face([q[i],q[(i+1)%4],r[(i+1)%4],r[i]].map(t=>p(...t)),shadeColor(col,i%2?-.15:0));face(r.map(t=>p(...t)),col);};for(let s of [-1,1]){box(s*1.65-.19,-.19,s*1.65+.19,.19,0,4,wood);box(s*1.65-.27,-.27,s*1.65+.27,.27,0,.45,'#66645c');}box(-2.1,-.19,2.1,.19,2.85,3.12,wood);box(-2.5,-.27,2.5,.27,3.85,4.12,wood);if(kind===1){box(-2.65,-.35,2.65,.35,4.12,4.27,roof);box(-.23,-.22,.23,.22,3.12,3.85,wood);}else{for(let s of [-1,1])face([p(-2.6,s*1.05,4),p(2.6,s*1.05,4),p(2.6,0,5.1),p(-2.6,0,5.1)],roof);}}}
+ religiousMeshCache.set(o,faces);}
+ for(const f of faces.slice().sort((a,b)=>b.p.reduce((s,p)=>s+Math.hypot(p.x-cam.x,p.y-cam.y),0)/b.p.length-a.p.reduce((s,p)=>s+Math.hypot(p.x-cam.x,p.y-cam.y),0)/a.p.length))perspectivePoly(f.p,f.c,cam);
+}
+
 function detailedFacade(cam,d,o){
+ const sacred=religiousKind(o);if(sacred){drawReligious(cam,d,o,sacred);return;}
  const distance=Math.hypot(o.x-cam.x,o.y-cam.y),t=o.tags||{},H=o.height,pts=o.points;
  if(distance>110||H<2.2||pts.length<3)return;
  let data=facadeDetailCache.get(o);
@@ -4878,6 +4898,38 @@ function setupAudio(){const AC=window.AudioContext||window.webkitAudioContext;if
 
  function noise(type,freq,q=.7){let src=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();src.buffer=buf;src.loop=true;filter.type=type;filter.frequency.value=freq;filter.Q.value=q;gain.gain.value=0;src.connect(filter);filter.connect(gain);gain.connect(master);src.start();return {src,filter,gain};}
  audio={ac,master,engine:voice('sawtooth','lowpass',450),bass:voice('triangle','lowpass',300),skid:noise('lowpass',480,.65),squeal:voice('sine','bandpass',2500,1.1),squealUpper:voice('sine','bandpass',3900,2.1),gear:voice('triangle','lowpass',1600),horn:voice('square','lowpass',1500),spinNoise:noise('lowpass',420,.65),lockNoise:noise('lowpass',360,.65),brakeTone:voice('sine','bandpass',2200,5),buf,prev:null,startUntil:0,startSource:null,startCar:null,effects:new Map()};
+ // Broadband transient recordings synthesized once, with irregular impact timing.
+ function impactLayer(rate,decay,lowHz,highHz,ringHz){
+  const sr=ac.sampleRate,buffer=ac.createBuffer(1,sr*6,sr),out=buffer.getChannelData(0);
+  let state=93217+ringHz,lo=0,hi=0;
+  const rnd=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
+  const count=rate*6;
+  for(let j=0;j<count;j++){
+   const start=Math.round((j/rate+(rnd()-.5)*.22/rate)*sr),amp=.55+rnd()*.65,ring=ringHz*(.8+rnd()*.4);
+   lo=hi=0;
+   for(let k=0;k<Math.ceil(decay*5*sr);k++){
+    const u=k/sr,n=rnd()*2-1;lo+=(n-lo)*(1-Math.exp(-2*Math.PI*lowHz/sr));hi+=(n-hi)*(1-Math.exp(-2*Math.PI*highHz/sr));
+    const env=Math.min(1,u/.0007)*Math.exp(-u/decay);
+    out[((start+k)%out.length+out.length)%out.length]+=amp*env*((hi-lo)*1.9+.18*Math.sin(2*Math.PI*ring*u)*Math.exp(-u/(decay*.45)));
+   }
+  }
+  for(let k=0;k<out.length;k++)out[k]=Math.tanh(out[k]);
+  const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();src.buffer=buffer;src.loop=true;filter.type='lowpass';filter.frequency.value=8000;gain.gain.value=0;src.connect(filter);filter.connect(gain);gain.connect(master);src.start();return {src,filter,gain};
+ }
+ audio.dieselPulse=impactLayer(20,.013,35,380,95);
+ audio.dieselKnock=impactLayer(20,.007,220,1250,480);
+ audio.valveTick=impactLayer(20,.004,420,1600,720);
+ audio.blockResonance=impactLayer(20,.023,18,220,65);
+ // Deep exhaust and block impulses: damped, irregular broadband bass.
+ audio.deepExhaust=impactLayer(20,.034,22,125,72);
+ audio.deepBlock=impactLayer(20,.026,38,210,105);
+ // Overlapping damped impulses add broadband body without a sustained oscillator.
+ audio.cruiseExhaust=impactLayer(20,.065,24,155,58);
+ audio.cruiseBody=impactLayer(20,.045,85,460,165);
+ audio.cruiseDrive=impactLayer(20,.032,150,780,290);
+ audio.dieselGrain=impactLayer(20,.012,120,950,340);
+ audio.turbo=impactLayer(120,.012,180,1250,460);
+ audio.mesh=impactLayer(120,.006,140,1050,380);
  // A narrow, bright stick-slip tone with a small harmonic component and fast flutter.
  audio.squeal.src.setPeriodicWave(ac.createPeriodicWave(new Float32Array([0,0,0,0]),new Float32Array([0,1,.30,.09])));
  const flutter=ac.createOscillator(),flutterDepth=ac.createGain();flutter.frequency.value=18;flutterDepth.gain.value=24;flutter.connect(flutterDepth);flutterDepth.connect(audio.squeal.src.frequency);flutter.start();audio.flutter=flutter;audio.flutterDepth=flutterDepth;return true;}
@@ -4899,28 +4951,32 @@ function shiftSound(oldGear,newGear){if(oldGear!==0){mechanical(700,350,.055,.18
 // Procedural one-shot sounds; no external assets or network requests.
 // The starter motor is loaded periodically by cylinder compression, then the
 // first combustion events accelerate the crank and settle into idle.
-function mechanicalSample(ac,kind){
- const duration=kind==='starter'?1.64:kind==='parkingOn'?.27:.29,sr=ac.sampleRate,b=ac.createBuffer(1,Math.ceil(duration*sr),sr),out=b.getChannelData(0),tau=2*Math.PI;
- let seed=kind==='starter'?90217:kind==='parkingOn'?37199:7133,low=0,slow=0,metal=0,motorPhase=0,crankPhase=0,firePhase=0;
+function mechanicalSample(ac,kind,heavy=0){
+ const duration=kind==='starter'?.76:kind==='parkingOn'?.27:.29,sr=ac.sampleRate,b=ac.createBuffer(1,Math.ceil(duration*sr),sr),out=b.getChannelData(0),tau=2*Math.PI;
+ let seed=kind==='starter'?90217:kind==='parkingOn'?37199:7133,low=0,slow=0,metal=0,motorPhase=0,crankPhase=0,firePhase=0,brush=0,body=0,previousComp=0,impact=0;
  const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1;},smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
  const ratchet=kind==='parkingOn'?[.035,.059,.083,.107,.131,.155,.179]:[.035,.117];
  for(let i=0;i<out.length;i++){
   const t=i/sr,n=rnd();low+=(n-low)*Math.min(1,1200/sr);slow+=(n-slow)*Math.min(1,240/sr);metal+=(n-metal)*Math.min(1,650/sr);let y=0;
   if(kind==='starter'){
-   const crankEnd=.67, engage=smooth(t/.032),release=1-smooth((t-crankEnd)/.045),spinup=smooth(t/.12);
-   crankPhase+=tau*(5.4+2.1*spinup)/sr;const comp=.5+.5*Math.sin(crankPhase),pulse=.20+.80*Math.pow(comp,.8);
-   const motorHz=(460+510*spinup)*(1-.16*comp)+12*Math.sin(t*48);motorPhase+=tau*motorHz/sr;
-   const whine=Math.sin(motorPhase)+.33*Math.sin(motorPhase*2+.2)+.13*Math.sin(motorPhase*3);
-   const crank=Math.sin(crankPhase*10)+.38*Math.sin(crankPhase*20)+.12*Math.sin(crankPhase*30);
-   y+=engage*release*(.16*pulse*whine+.10*pulse*crank+.085*(low-slow)*pulse+.10*low);
-   // Solenoid engagement and the first few uneven firing events.
-   y+=.16*Math.exp(-t/.018)*(Math.sin(tau*420*t)+.25*Math.sin(tau*1700*t));
-   if(t>.60){const u=t-.60,rise=smooth(u/.18),settle=clamp((u-.18)/.80,0,1),hz=24+88*rise-84*(1-Math.pow(1-settle,1.65));firePhase+=tau*hz/sr;
-    // Smooth S-shaped ignition flare (180 ms), then settle into idle.
-    const env=smooth(u/.035)*(1-.35*smooth((u-.21)/.68))*(1-smooth((u-.71)/.33));const hit=Math.pow(.5+.5*Math.sin(firePhase),5);
-    y+=env*(.23*Math.sin(firePhase)+.10*Math.sin(firePhase*2)+.072*Math.sin(firePhase*3)+.042*Math.sin(firePhase*5)+.085*hit*low+.09*slow);
-    y+=.11*Math.exp(-u/.085)*Math.sin(tau*95*u);
-   }
+   const crankEnd=.67, engage=smooth(t/.018),release=1-smooth((t-crankEnd)/.045),spinup=smooth(t/.105);
+   const catchUp=smooth((t-.46)/.17);
+   const cadence=(6.6+3.2*spinup+16*catchUp)*(1-.22*heavy);
+   crankPhase+=tau*cadence*(1+.035*Math.sin(t*39))/sr;
+   const comp=Math.pow(.5+.5*Math.cos(crankPhase),3),pulse=.32+.68*comp;
+   const motorHz=(720+420*spinup+130*catchUp)*(1-.28*heavy)*(1-.30*comp)*(1+.018*Math.sin(t*113));motorPhase+=tau*motorHz/sr;
+   brush+=(n-brush)*Math.min(1,4800/sr);body+=(n-body)*Math.min(1,420/sr);
+   if(comp>.72&&previousComp<=.72)impact=.85+.15*rnd();previousComp=comp;impact*=Math.exp(-1/(sr*.025));
+   const gear=(Math.sin(motorPhase)+.22*Math.sin(motorPhase*2+.4))*(.68+.32*Math.sin(motorPhase*.19));
+   const scrape=(brush-metal)*(.5+.5*Math.sin(motorPhase))*pulse;
+   const rumble=(body-slow)*pulse+Math.sin(crankPhase*8)*.13;
+   firePhase+=tau*cadence/sr;
+   const catchPulse=Math.pow(.5+.5*Math.cos(firePhase),5);
+   y+=engage*release*catchUp*(.28*(body-slow)+.19*low+.12*(metal-slow)+.09*Math.sin(crankPhase*3))*catchPulse;
+   y+=engage*release*(.095*gear*(.55+.45*pulse)+.29*scrape+.24*(metal-slow)*pulse+(.24+.16*heavy)*rumble+impact*(.16*low+.08*Math.sin(crankPhase*14)));
+   y+=.23*Math.exp(-t/.012)*(metal-slow+.4*Math.sin(tau*310*t));
+   const u=t-crankEnd;if(u>=0)y+=.12*Math.exp(-u/.012)*(brush-slow);
+
   }else{
    const pull=kind==='parkingOn';y+=.026*(metal-slow)*smooth(t/.035)*(1-smooth((t-(pull?.14:.13))/.09));
    for(let j=0;j<ratchet.length;j++){const u=t-ratchet[j];if(u<0||u>.10)continue;const amp=pull?(.75+j*.055):.85,ring=Math.sin(tau*760*u)+.48*Math.sin(tau*1250*u)+.24*Math.sin(tau*1900*u);
@@ -4932,25 +4988,59 @@ function mechanicalSample(ac,kind){
  return b;
 }
 function playMechanicalSample(A,kind,volume){
- if(!sound||A.ac.state!=='running')return null;let b=A.effects.get(kind);if(!b){b=mechanicalSample(A.ac,kind);A.effects.set(kind,b);}
+ if(!sound||A.ac.state!=='running')return null;const h=kind==='starter'?Math.round(clamp(Math.log(Math.max(400,garageConfig.cc)/1800)/Math.log(11000/1800),0,1)*8)/8:0,key=kind==='starter'?kind+':'+h:kind;let b=A.effects.get(key);if(!b){b=mechanicalSample(A.ac,kind,h);A.effects.set(key,b);}
  const n=A.ac.createBufferSource(),g=A.ac.createGain();n.buffer=b;g.gain.value=volume;n.connect(g);g.connect(A.master);n.onended=()=>{n.disconnect();g.disconnect();if(A.startSource===n)A.startSource=null;};n.start();return n;
 }
 function stopStarter(A){if(A.startSource){try{A.startSource.stop();}catch(e){}A.startSource=null;}A.startUntil=0;A.startCar=null;}
-function starterSound(A){if(!sound||A.ac.state!=='running')return;stopStarter(A);A.startCar=car;A.startUntil=A.ac.currentTime+1.58;A.startSource=playMechanicalSample(A,'starter',.80);}
+function starterSound(A){if(!sound||A.ac.state!=='running')return;stopStarter(A);A.startCar=car;A.startUntil=A.ac.currentTime+1.58;A.startSource=playMechanicalSample(A,'starter',1.20);}
 function parkingSound(A,engaged){playMechanicalSample(A,engaged?'parkingOn':'parkingOff',1.50);}
-function stallSound(){for(let i=0;i<3;i++){mechanical(100-i*20,40,.11,.085-i*.02,i*.09,'triangle');mechanical(350,120,.08,.04,i*.09);} }
+function stallSound(){for(let i=0;i<3;i++){mechanical(100-i*20,40,.11,(.085-i*.02)*1.5,i*.09,'triangle');mechanical(350,120,.08,.06,i*.09);} }
 function syncSound(){ $('sound').textContent='音声 '+(sound?(audio?.ac.state==='running'?'ON':'ON（操作待ち）'):'OFF'); }
 function activateSound(){if(destDialog.open||book.open||!sound)return;try{if(!audio&&!setupAudio())return;if(audio.ac.state!=='running')audio.ac.resume().then(syncSound).catch(()=>{});syncSound();}catch(e){syncSound();}}
 window.addEventListener('pointerdown',e=>{if(e.target!==$('sound'))activateSound();},{capture:true});window.addEventListener('keydown',activateSound,{capture:true});
 $('sound').onclick=()=>{sound=!sound;if(sound)activateSound();else{pendingParking=[];if(audio){stopStarter(audio);stopReverseBeep(audio);}}syncSound();$('sound').blur();};syncSound();
 function updateAudio(){if(!audio)return;const A=audio,c=car;updateReverseBeep(A,c);const t=A.ac.currentTime,r=c.omega*radToRPM,v=Math.hypot(c.v,c.u),f=Math.max(18,r/60*2),sf=surfaceAt(c.x,c.y),wet=sf.name.includes('湿潤'),snow=sf.name.includes('圧雪'),ice=sf.name.includes('凍結'),rough=sf.name.includes('未舗装');
- const set=(p,x,k=.07)=>p.setTargetAtTime(x,t,k),vol=(n,x)=>set(n.gain.gain,x),pitch=(n,x)=>set(n.src.frequency,x),cut=(n,x)=>set(n.filter.frequency,x);
- if(A.startSource&&(!c.running||A.startCar!==c))stopStarter(A);
+ const engineVoices=A.engineVoices||(A.engineVoices=new Set([A.engine,A.bass,A.dieselPulse,A.dieselKnock,A.valveTick,A.blockResonance,A.deepExhaust,A.deepBlock,A.cruiseExhaust,A.cruiseBody,A.cruiseDrive,A.dieselGrain,A.turbo,A.mesh,A.gear]));
+ const set=(p,x,k=.07)=>p.setTargetAtTime(x,t,k),vol=(n,x)=>set(n.gain.gain,x*(engineVoices.has(n)?1.5:1)),pitch=(n,x)=>set(n.src.frequency,x),cut=(n,x)=>set(n.filter.frequency,x);
+ if(A.startCar&&(!c.running||A.startCar!==c))stopStarter(A);
  const p=A.prev;if(A.ac.state==='running'){
   if(c.running&&(!p||p.car!==c||!p.running))starterSound(A);
   for(const q of pendingParking)if(q.car===c)parkingSound(A,q.engaged);pendingParking=[];
  }
- set(A.master.gain,sound?.65:0,.035);pitch(A.engine,f);pitch(A.bass,f/2);cut(A.engine,220+c.throttle*900+r*.12);const ignition=clamp((t-A.startUntil+.28)/.28,0,1);vol(A.engine,c.running?(.045+c.throttle*.075)*ignition:0);vol(A.bass,c.running?(.035+c.throttle*.025)*ignition:0);
+ const startAge=A.startCar===c&&c.running?t-(A.startUntil-1.58):Infinity;
+ const ignition=clamp((startAge-.64)/.14,0,1);
+ const flare=startAge>=.64&&startAge<1.58?Math.sin(Math.PI*Math.pow(clamp((startAge-.64)/.94,0,1),.58)):0;
+ const startHeavy=clamp(Math.log(Math.max(400,garageConfig.cc)/1800)/Math.log(11000/1800),0,1);
+ const audioRPM=r+flare*(1100-500*startHeavy),audioThrottle=clamp(c.throttle+flare*.52,0,1),audioF=Math.max(18,audioRPM/60*2);
+ set(A.master.gain,sound?.65:0,.035);pitch(A.engine,Math.min(audioF,115));pitch(A.bass,Math.min(audioF/2,75));cut(A.engine,180+audioThrottle*430+Math.min(240,audioRPM*.065));const engineLoudness=clamp(Math.pow(Math.max(400,garageConfig.cc)/1400,.32),.7,2.15);const bassLoudness=clamp(Math.pow(Math.max(400,garageConfig.cc)/1400,.40),.65,2.5);vol(A.engine,c.running?(.045+audioThrottle*.075)*ignition*engineLoudness:0);vol(A.bass,c.running?(.035+audioThrottle*.025)*ignition*bassLoudness:0);
+ // Approximate large diesel combustion, valve train, turbo and loaded gear mesh.
+ const cc=Math.max(400,garageConfig.cc),heavy=clamp(Math.log(cc/1800)/Math.log(11000/1800),0,1),run=c.running?ignition:0;
+ const lowRPMBoost=1+.65*(1-clamp((audioRPM-650)/1500,0,1));
+ const load=clamp(audioThrottle*.75+Math.abs(c.torque||0)/Math.max(100,engineTorque)*.25,0,1);
+ const crank=Math.max(8,audioRPM/60),firing=crank*(cc>=4500?3:2),texture=heavy*run;
+ // Half-density impact buffers preserve the spectrum while making the audible cadence slower.
+ const rate=(n,x)=>set(n.src.playbackRate,clamp(x,.25,6),.035);
+ vol(A.engine,(c.running?(.045+audioThrottle*.075)*ignition*engineLoudness*(1-.88*heavy):0)*lowRPMBoost);
+ vol(A.bass,(c.running?(.035+audioThrottle*.025)*ignition*bassLoudness*(1-.85*heavy):0)*lowRPMBoost);
+ rate(A.dieselPulse,firing/40);cut(A.dieselPulse,650+load*450);vol(A.dieselPulse,(texture*(.16+.19*load))*lowRPMBoost);
+ rate(A.dieselKnock,firing/40);cut(A.dieselKnock,850+load*400);vol(A.dieselKnock,(texture*(.12+.17*load)*(1-.18*clamp((audioRPM-1400)/1800,0,1)))*lowRPMBoost);
+ rate(A.valveTick,crank*2/40);cut(A.valveTick,1450);vol(A.valveTick,(texture*(.055+.055*load))*lowRPMBoost);
+ rate(A.blockResonance,firing/40);cut(A.blockResonance,320+load*150);vol(A.blockResonance,(texture*(.16+.12*load))*lowRPMBoost);
+ const bassRate=clamp(firing/40,.65,1.8);
+ rate(A.deepExhaust,bassRate);cut(A.deepExhaust,115+load*55);vol(A.deepExhaust,(texture*(.38+.42*load))*lowRPMBoost);
+ rate(A.deepBlock,bassRate);cut(A.deepBlock,180+load*65);vol(A.deepBlock,(texture*(.23+.26*load))*lowRPMBoost);
+ // Keep bass playback near its native pitch even at high crank speed.
+ const cruiseSpeed=clamp((v-10)/17,0,1),cruiseRPM=clamp((audioRPM-1000)/1600,0,1);
+ const cruise=1-(1-cruiseSpeed)*(1-cruiseRPM*.65);
+ const engaged=c.gear!==0?clamp(1-c.clutch,0,1):0;
+ rate(A.cruiseExhaust,clamp(firing/40,.75,1.25));cut(A.cruiseExhaust,145+load*45);vol(A.cruiseExhaust,texture*cruise*(.36+.28*load));
+ rate(A.cruiseBody,clamp(firing/40,.8,1.5));cut(A.cruiseBody,420+load*130);vol(A.cruiseBody,texture*cruise*(.34+.29*load));
+ rate(A.cruiseDrive,.85+cruiseSpeed*.45);cut(A.cruiseDrive,620+load*180);vol(A.cruiseDrive,texture*cruiseSpeed*engaged*(.14+.14*load));
+ rate(A.dieselGrain,firing/40);cut(A.dieselGrain,750+load*350);vol(A.dieselGrain,(texture*(.10+.14*load))*lowRPMBoost);
+ const boost=clamp((audioRPM-850)/1700,0,1)*load;
+ rate(A.turbo,.7+boost*1.7);cut(A.turbo,800+boost*450);vol(A.turbo,texture*.055*boost);
+ const meshHz=clamp(Math.abs(drivenWheel(c))*Math.abs(ratio[c.gear]||0)*finalDrive*3,80,3500);
+ rate(A.mesh,meshHz/500);cut(A.mesh,650+Math.min(650,meshHz*.25));vol(A.mesh,texture*(c.gear!==0?1-c.clutch:0)*clamp(v/3,0,1)*(.025+.055*load));
  const speed=clamp(v/32,0,1.5),slip=Math.max(...[c.front,c.rear].map(w=>w.spin||w.lock||w.side?clamp(Math.abs(w.k)*.6+Math.abs(w.angle)*2,.12,1):0)),rolling=Math.max(v,Math.abs(c.wf*radius),Math.abs(c.wr*radius));
  // Continuous road, wind and gravel noise disabled.
  // Longitudinal scrub and lateral squeal are independent sound layers.
@@ -4971,7 +5061,7 @@ function updateAudio(){if(!audio)return;const A=audio,c=car;updateReverseBeep(A,
  cut(A.skid,(ice?220:snow?280:rough?360:480)+Math.min(170,v*6));vol(A.skid,roadMotion*Math.min(side,1.3)*.13*material);
  // Do not add a separate high-pitched brake tone at low speed.
  vol(A.brakeTone,0);
- pitch(A.gear,Math.max(45,Math.abs(drivenWheel(c))* (c.gear===-1?7:3)));vol(A.gear,c.gear!==0?Math.min(.055,v*(c.gear===-1?.004:.00065))*(1-c.clutch):0);pitch(A.horn,410);vol(A.horn,held('KeyG')?.09:0);
+ pitch(A.gear,Math.min(240,Math.max(45,Math.abs(drivenWheel(c))* (c.gear===-1?7:3))));cut(A.gear,650);vol(A.gear,c.gear!==0?Math.min(.055,v*(c.gear===-1?.004:.00065))*(1-c.clutch)*(1-.65*heavy):0);pitch(A.horn,410);vol(A.horn,held('KeyG')?.09:0);
  if(p&&p.car===c){if(p.gear!==c.gear)shiftSound(p.gear,c.gear);if(p.running&&!c.running&&!c.ignitionOff)stallSound();if(p.v-v>4&&v<.3)audioHit(230,.22,.16,true);if(p.brake<.15&&c.brake>.15)audioHit(700,.07,.035,true);if(p.clutch<.8&&c.clutch>=.8)audioHit(500,.07,.035,true);}if(A.ac.state==='running')A.prev={car:c,gear:c.gear,running:c.running,v,brake:c.brake,clutch:c.clutch};}
 let osmBusy=false,wideAbort=null;const wideDownloads=new Map();
 // Read closed OSM ways and multipolygons in the same projection as osmRoads.
