@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.15</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.17</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#10151a;--panel:#1b242c;--line:#34414a;--text:#e8eff2;--muted:#9babb5;--accent:#64d7c2;--warn:#ffb35b}body{margin:0;background:var(--bg);font:14px system-ui,sans-serif;color:var(--text);user-select:none}button,input{font:inherit}button{cursor:pointer;touch-action:none;border:1px solid var(--line);background:#29343e;color:var(--text);border-radius:7px;padding:9px 12px}button:hover{background:#354653}button.active{background:#245b53;border-color:var(--accent);color:#fff}button:focus-visible{outline:2px solid var(--accent)}header{max-width:1250px;margin:auto;padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:.12em;margin:0}header small,.muted{color:var(--muted)}.toolbar{display:flex;gap:7px;flex-wrap:wrap}main{max-width:1250px;margin:auto;padding:0 18px 20px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.scene{position:relative;min-height:410px;aspect-ratio:1.45}#world{width:100%;height:100%;display:block;background:#526954}.hud{position:absolute;left:12px;top:12px;background:#10191de8;padding:10px 13px;border:1px solid #ffffff25;border-radius:8px;pointer-events:none}.hud b{font-size:14px}.hud div{margin-top:4px;color:#c9d6d9;font-size:12px}.notice{min-height:52px;padding:11px 14px;display:flex;align-items:center;gap:10px}.notice:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.notice.warn:before{background:var(--warn)}.notice.warn{color:#ffd3a3}.instrument{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.dial{position:relative;min-width:0;text-align:center}.dial canvas{width:100%;height:auto;display:block}.readout{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:-12px;font-variant-numeric:tabular-nums}.readout strong{font-size:30px;line-height:1}.readout span{font-size:11px;color:var(--muted)}.status{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}.status>div{background:var(--panel);padding:10px;text-align:center}.status small{display:block;color:var(--muted);font-size:11px}.status strong{font-size:18px;font-variant-numeric:tabular-nums}.controls{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.section-title{font-size:11px;color:var(--muted);letter-spacing:.13em;margin:0 0 8px}.shifter{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;position:relative}.shifter button{padding:5px 3px;min-height:43px;font-weight:700;font-size:17px;line-height:1.1}.shifter small{display:block;font-size:10px;font-weight:400;color:#b5c6ce}.shifter .neutral{grid-column:1/-1;min-height:30px;font-size:14px}.shifter .neutral small{display:inline;margin-left:6px}.pedals{display:flex;gap:7px;align-items:stretch;justify-content:space-between}.pedal{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none!important}.pedal .track{width:100%;height:91px;border-radius:6px;background:#10171c;border:1px solid var(--line);position:relative;overflow:hidden}.fill{position:absolute;bottom:0;left:0;right:0;height:0;background:var(--accent);transition:height .04s linear;opacity:.8}.pedal:nth-child(2) .fill{background:#ef8a79}.pedal:nth-child(3) .fill{background:#e7c374}.pedal .track:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18px,#ffffff14 18px 19px)}.pedal small{font-size:10px;white-space:nowrap;color:var(--muted)}.pedal b{font-size:11px;white-space:nowrap}.pedal .pct{font-size:11px;font-variant-numeric:tabular-nums;line-height:16px;height:16px;white-space:nowrap}
 .pedal .holdBadge{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-size:11px;line-height:16px;font-weight:700;padding:0 6px;color:#90f6df;background:#0b242b;border-radius:4px;box-shadow:0 0 0 1px #64d7c288}.steer{display:flex;align-items:center;gap:8px;grid-column:1/-1}.steer button{flex:1;min-width:0;padding:6px 2px;line-height:1.3}.steer button small{font-size:10px;color:var(--muted)}.steer .wheel{flex:none}.wheel{width:44px;height:44px;border:5px solid #91a3ac;border-radius:50%;position:relative;transition:transform .05s linear}.wheel:before{content:'';height:4px;background:#91a3ac;position:absolute;left:0;right:0;top:14px}.wheel:after{content:'';width:4px;background:#91a3ac;position:absolute;top:14px;bottom:0;left:15px}.detail{padding:12px 14px}.detail h2{font-size:13px;margin:0 0 8px}.detail p{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.6}.detail input{width:100%;accent-color:var(--accent)}.detail label{font-size:12px}.left,.right{display:flex;flex-direction:column;gap:12px}.practice{display:flex;gap:6px;flex-wrap:wrap}.practice button{font-size:12px;padding:6px 9px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:0 12px 10px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.warntext{color:var(--warn)!important}@media(max-width:800px){main{grid-template-columns:1fr;padding:0 9px 12px}header{padding:12px 9px}.scene{min-height:290px}.controls{gap:10px}.dial canvas{max-height:160px}} 
@@ -365,7 +365,7 @@ body.drive-mode{scrollbar-gutter:stable}
 #destDialog #destList .destRegion{color:#abe5d6;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 #destDialog #destList .destRegion+small{font-size:11px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 </style></head>
-<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.15</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>このHTMLと同じ場所の courses フォルダから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [N]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [B]</button><button id="fullscreen">全画面・キー優先</button></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
+<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.17</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>このHTMLと同じ場所の courses フォルダから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [N]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [B]</button><button id="fullscreen">全画面・キー優先</button></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
 <svg class="allowedSign" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="#075eb1" stroke="#f3faff" stroke-width="1.7"/><path id="oneWayArrow" d="M16 4 27 16H19.5V27H12.5V16H5Z" fill="#fff"/></svg>
 <svg class="wrongSign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dc2632" stroke="#fff" stroke-width="1.7"/><path fill="#fff" d="M5 13H27V19H5Z"/></svg>
 <span id="oneWayLabel">一方通行</span></div><div id="speedLimitHud" hidden aria-label="現在の制限速度"><small>制限速度</small><svg viewBox="0 0 60 60" role="img" aria-label="制限速度"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c5c9cc" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="#fff" stroke="#d42c35" stroke-width="6"/><text id="speedLimitValue" x="30" y="31" dominant-baseline="central" text-anchor="middle" fill="#16438a" font-size="26" font-weight="800">--</text></svg></div></div></div><div id="chunkHud" hidden></div></div><div class="driveLayout"><div class="scene"><canvas id="world"></canvas><div id="brakeAlert" role="alert" hidden>⚠ サイドブレーキ作動中　N で解除</div></div><div id="mapStack" aria-label="走行マップ"><div class="mapCard"><div class="mapHeading"><span id="overviewTitle">全域マップ</span><button id="destOpen" type="button" aria-haspopup="dialog" title="停車中に地名・道路名・座標から移動先を検索">検索</button><button id="mapFit" type="button" title="全域倍率に戻す（走行中の追従ON時は車両中心）">全域</button><button id="mapCenter" type="button" title="車両位置を中心にする">現在地</button></div><div class="mapViewport"><canvas id="courseMap" width="480" height="352" aria-label="コース全域：ホイールで拡大縮小、ドラッグで移動"></canvas></div><div class="mapHelp"><span id="mapZoomLabel">1.0×</span><br><button id="mapFollow" type="button" aria-pressed="true" title="走行中に車両位置を自動追従する">自動追従 ON</button> <span id="mapFollowHint">ホイール：拡大縮小 / ドラッグ：移動</span></div></div><div class="mapCard"><span>現在地周辺 <small id="parkingCount">北↑</small></span><div class="mapViewport"><canvas id="localMap" width="480" height="352" aria-label="現在地周辺の拡大マップ"></canvas></div></div></div></div><div class="driveNoticeRow"><div class="notice" id="notice">ニュートラルでエンジン始動中　クラッチを踏んで1速に入れよう</div><button type="button" id="timeMode" aria-keyshortcuts="T" title="Tで昼・夕方・夜・明け方を切替"></button><button type="button" id="lamps" aria-keyshortcuts="F" title="Fで自動・ロー・ハイ・消灯を切替"></button><button type="button" id="driveGoogleMap"  disabled title="実在する道路コースで利用可能">Googleマップで実際の道路を見る ↗</button><button type="button" id="driveReset" title="現在のコースの開始地点に戻る">↻ リセット</button></div></section>
@@ -4128,6 +4128,143 @@ function buildingFooting(d,o,bh){
 }
 const simpleBuildingMeshes=new WeakMap();
 function jpBuildingBatch(d,grids,key,items){let b=grids.get(key);if(!b){let pad=0,batch=[];for(let o of items){pad=Math.max(pad,o.radius);let bh=(d.ground?d.ground(o.x,o.y):0),bottom=buildingFooting(d,o,bh),base=o.points.map(p=>v3(p[0],p[1],bottom)),top=o.points.map(p=>v3(...p,bh+o.height));for(let a=0;a<base.length;a++){let k=(a+1)%base.length,dx=base[k].x-base[a].x,dy=base[k].y-base[a].y,l=Math.hypot(dx,dy)||1,col=shadeColor(Math.abs(dx)>Math.abs(dy)?o.colors[0]:o.colors[1],(-dy/l*.65+dx/l*.35)*.18);batch.push({p:[base[a],base[k],top[k],top[a]],color:col,mat:MAT.wall,base:bh});}batch.push({p:top,color:shadeColor(o.colors[2],.08),mat:MAT.roof});}b={batch,pad};grids.set(key,b);}return b}
+const facadeDetailCache=new WeakMap();
+// Approximate Japanese convenience-store fascia designs, not official logo assets.
+const convenienceProfiles=[
+ [/セブン[・ -]?イレブン|セブンイレブン|7[ -]?eleven/i,'7-ELEVEN','#fffdf3',['#ed8022','#d62d35','#17834c'],'#d52d35'],
+ [/ナチュラルローソン|natural[ -]?lawson/i,'NATURAL LAWSON','#f5eee4',['#873344','#873344'],'#873344'],
+ [/ローソンストア[ 　]?100|lawson[ -]?store[ -]?100/i,'LAWSON STORE 100','#fffdf5',['#20884b','#e34436'],'#20884b'],
+ [/ローソン|lawson/i,'LAWSON','#1765ad',['#ffffff','#1765ad'],'#ffffff'],
+ [/ファミリーマート|family[ -]?mart/i,'FamilyMart','#ffffff',['#20a34a','#ffffff','#1686cb'],'#1686cb'],
+ [/セイコーマート|seico[ -]?mart/i,'Seicomart','#fffdf6',['#ef7621','#ef7621'],'#e76c18'],
+ [/ミニストップ|mini[ -]?stop/i,'MINISTOP','#fffdf4',['#f7ce28','#1768ad'],'#1768ad'],
+ [/デイリーヤマザキ|daily[ -]?yamazaki/i,'Daily YAMAZAKI','#fff8e5',['#e73a2e','#f4c331'],'#d82d26'],
+ [/ヤマザキショップ|y[ -]?ショップ|y[ -]?shop/i,'Yショップ','#fff8e5',['#df302d','#f4cc32'],'#d82d26'],
+ [/ニューデイズ|new[ -]?days/i,'NewDays','#ffffff',['#75ad39','#267b49'],'#267b49'],
+ [/ベルマート|bell[ -]?mart/i,'Bellmart','#fffdf6',['#e98228','#23804d'],'#23804d'],
+ [/ポプラ|poplar/i,'ポプラ','#fffdf6',['#d82732','#e9b82c'],'#d82732'],
+ [/生活彩家|seikatsu[ -]?saika/i,'生活彩家','#fffdf6',['#a82d37','#e5ad42'],'#a82d37'],
+ [/くらしハウス|kurashi[ -]?house/i,'くらしハウス','#fffdf6',['#27894d','#e3bd35'],'#27894d'],
+ [/スリーエイト|three[ -]?eight/i,'スリーエイト','#fffdf6',['#e34a35','#eab936'],'#d82d26'],
+ [/ハセガワストア|hasegawa[ -]?store/i,'ハセガワストア','#fffdf6',['#e34b28','#e9ae35'],'#d83b28'],
+ [/タイエー|taie/i,'タイエー','#fffdf6',['#e34b28','#e9ae35'],'#d83b28'],
+ [/ハマナスクラブ|hamanasu[ -]?club/i,'ハマナスクラブ','#fffdf6',['#ed7824','#f2bd42'],'#d86b20'],
+ [/セーブオン|save[ -]?on/i,'SAVE ON','#fffdf6',['#d62d35','#e6bd32'],'#d62d35'],
+ [/サン[ -]?クス|サークル[ -]?k|circle[ -]?k|sunkus/i,'サークルK・サンクス','#fffdf6',['#e32e32','#f1a32b'],'#d62d35'],
+ [/リトルスター|little[ -]?star/i,'リトルスター','#fffdf6',['#e6a92d','#32834c'],'#32834c'],
+ [/アンスリー|an[ -]?three/i,'アンスリー','#fffdf6',['#258e7e','#e4bc35'],'#258e7e']
+];
+function convenienceStyle(t){const key=[t.brand,t['name:ja'],t.name].filter(Boolean).join(' ');const found=convenienceProfiles.find(v=>v[0].test(key));if(found)return found;if(t.shop==='convenience')return [null,t.brand||t['name:ja']||t.name||'CONVENIENCE STORE','#f5f4e9',['#527d70','#e0b54c'],'#36596d'];return null;}
+
+function detailedFacade(cam,d,o){
+ const distance=Math.hypot(o.x-cam.x,o.y-cam.y),t=o.tags||{},H=o.height,pts=o.points;
+ if(distance>110||H<2.2||pts.length<3)return;
+ let data=facadeDetailCache.get(o);
+ if(!data){
+ const cv=convenienceStyle(t);
+ const name=t['name:ja']||t.name||t.brand||'',kind=t.shop||t.amenity||t.building||'',station=t.railway==='station'||kind==='train_station',store=!!cv||!!t.shop||/^(retail|commercial|mall|supermarket|convenience|restaurant|cafe|fuel)$/.test(kind),publicBuilding=station||store||/^(office|school|hospital|hotel|public|civic|industrial|warehouse|university|college|church|apartments)$/.test(kind),residential=/^(house|detached|residential|semidetached_house|terrace|apartments)$/.test(kind);
+ if(!publicBuilding&&!residential){facadeDetailCache.set(o,{walls:[]});return;}
+ let area=0,front=-1,score=-Infinity;
+ for(let i=0;i<pts.length;i++){let a=pts[i],b=pts[(i+1)%pts.length];area+=a[0]*b[1]-b[0]*a[1];}
+ const winding=area>=0?1:-1;
+ for(let i=0;i<pts.length;i++){let a=pts[i],b=pts[(i+1)%pts.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<2)continue;let nx=(b[1]-a[1])/L*winding,ny=-(b[0]-a[0])/L*winding,x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;let r=d.grid?nearestRoadUncached(x+nx*2,y+ny*2,undefined,null,d):null;let s=L*.25-(r?Math.sqrt(r.dd):60);if(s>score){score=s;front=i;}}
+ const bh=terrainHeight(o.x,o.y),walls=[];
+ for(let i=0;i<pts.length;i++){
+ let a=pts[i],b=pts[(i+1)%pts.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<1.8)continue;
+ let dx=(b[0]-a[0])/L,dy=(b[1]-a[1])/L,nx=dy*winding,ny=-dx*winding,faces=[];
+ const p=(u,h,n=.035)=>v3(a[0]+dx*u+nx*n,a[1]+dy*u+ny*n,bh+h);
+ const face=(p,color,mat=0,near=false)=>faces.push({p,color,mat,near});
+ const rect=(u,v,h,k,c,n=.035,mat=0,near=false)=>{u=Math.max(.04,u);v=Math.min(L-.04,v);h=Math.max(.03,h);k=Math.min(H-.03,k);if(v>u&&k>h)face([p(u,h,n),p(v,h,n),p(v,k,n),p(u,k,n)],c,mat,near);};
+ const glass=(u,v,h,k)=>{rect(u,v,h,k,'#39464c',.045);rect(u+.07,v-.07,h+.07,k-.07,'#668b9d',.065,MAT.glass);rect((u+v)/2-.035,(u+v)/2+.035,h,k,'#c3c9c9',.08,0,true);rect(u+.08,v-.08,k-.16,k-.10,'#a6bdc7',.08,0,true);};
+ let floors=Math.max(1,Math.min(18,Number(t['building:levels'])||Math.round(H/3.3))),fh=H/floors,main=i===front,shopfront=(store||station)&&main;
+ rect(.06,L-.06,.04,.32,'#777c7d');rect(.06,L-.06,H-.23,H-.05,'#a4a8a7');
+ for(let f=0;f<floors;f++){let z=f*fh,columns=Math.min(24,Math.max(1,Math.floor(L/(shopfront&&f===0?2.1:3.0)))),step=L/columns;
+ if(f>0)rect(.08,L-.08,z-.08,z+.06,'#aeb2b0',.05,0,true);
+ for(let c=0;c<columns;c++){let u=c*step+.22,v=(c+1)*step-.22;if(v-u<.45)continue;
+ if(f===0&&main&&c===Math.floor(columns/2)){glass(u,v,.10,Math.min(2.45,fh-.18));rect((u+v)/2-.025,(u+v)/2+.025,.12,2.3,'#d7d9d5',.09,0,true);rect((u+v)/2+.08,(u+v)/2+.18,1.02,1.10,'#e1e2dc',.10,0,true);}
+ else if(!/^(warehouse|industrial|fuel)$/.test(kind)||f>0)glass(u,v,z+(shopfront&&f===0?.35:.85),z+Math.min(fh-.25,shopfront&&f===0?2.45:2.25));
+ }
+ }
+ if(cv&&L>2.5){
+ const top=Math.min(H-.06,3.95),lo=Math.max(1.65,top-.94),band=top-lo;
+ rect(.04,L-.04,lo,top,cv[2],.13);
+ const stripes=cv[3],sh=band*.27/stripes.length;
+ stripes.forEach((color,j)=>rect(.04,L-.04,lo+j*sh,lo+(j+1)*sh,color,.15));
+ if(main){
+ const text=String(cv[1]).slice(0,26),w=Math.min(L-.4,Math.max(1.4,text.length*.39)),u=(L-w)/2,th=band*.58,base=lo+band*.34;
+ for(let [x,y,X,Y] of signPixels([text],false))rect(u+x*w,u+X*w,base+(1-Y)*th,base+(1-y)*th,cv[4],.17);
+ // Projecting fascia canopy, with top, underside and front lip.
+ const a0=.12,a1=L-.12,z=lo-.035,depth=.65;
+ face([p(a0,z,.14),p(a1,z,.14),p(a1,z,depth),p(a0,z,depth)],'#c7c8c3');
+ face([p(a0,z,depth),p(a1,z,depth),p(a1,z+.13,depth),p(a0,z+.13,depth)],cv[3][0]);
+ face([p(a0,z+.13,.14),p(a1,z+.13,.14),p(a1,z+.13,depth),p(a0,z+.13,depth)],'#e2e2dc');
+ // Low kick plates and a continuous glazed storefront with mullions.
+ rect(.12,L-.12,.12,.34,'#a6a9a6',.105);
+ let bays=Math.max(1,Math.min(20,Math.floor(L/1.7))),step=L/bays;
+ for(let j=0;j<bays;j++){let u=j*step+.10,v=(j+1)*step-.10,door=j===Math.floor(bays/2);rect(u,v,door?.12:.36,Math.min(lo-.12,2.42),'#536b76',.11,MAT.glass);rect(u,u+.055,.12,Math.min(lo-.12,2.42),'#d5d8d5',.12);rect(u,v,1.05,1.10,'#b6c4c8',.12,0,true);if(door){rect((u+v)/2-.035,(u+v)/2+.035,.12,Math.min(lo-.12,2.42),'#e0e0dc',.13);rect((u+v)/2+.08,(u+v)/2+.22,1.0,1.06,'#eeeeea',.14,0,true);}}
+ }
+ }else if(shopfront&&L>3){let top=Math.min(H-.18,3.65),lo=Math.max(2.5,top-.65),col=/セブン|7-Eleven/i.test(name)?'#d66b25':/ローソン|Lawson/i.test(name)?'#1765ad':/ファミリーマート|FamilyMart/i.test(name)?'#249b50':/セイコーマート|Seicomart/i.test(name)?'#ed7824':'#36596d';rect(.1,L-.1,lo,top,col,.10);if(top>lo&&name){let text=String(name).slice(0,24),w=Math.min(L-.4,Math.max(1.5,text.length*.46)),u=(L-w)/2;for(let [x,y,X,Y] of signPixels([text],false))rect(u+x*w,u+X*w,top-Y*(top-lo),top-y*(top-lo),'#ffffff',.12,0,true);}}
+
+ walls.push({a,nx,ny,faces});
+ }
+ data={walls};facadeDetailCache.set(o,data);
+ }
+ for(let wall of data.walls){if((cam.x-wall.a[0])*wall.nx+(cam.y-wall.a[1])*wall.ny<=0)continue;for(let f of wall.faces){if(f.near&&distance>45)continue;perspectivePoly(f.p,f.color,cam,null,1,false,f.mat);}}
+}
+
+// Freestanding convenience-store pylon signs; placement inferred from road-facing frontage.
+const conveniencePylonCache=new WeakMap();
+function conveniencePylon(cam,d,o,cv){
+ let q=conveniencePylonCache.get(o);
+ if(q===undefined){
+  q=null;let best=Infinity,pts=o.points;
+  if(pts?.length>=3&&d.grid){
+   let area=0;for(let i=0;i<pts.length;i++){let a=pts[i],b=pts[(i+1)%pts.length];area+=a[0]*b[1]-b[0]*a[1];}
+   for(let i=0;i<pts.length;i++){let a=pts[i],b=pts[(i+1)%pts.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<3)continue;
+    let ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L,nx=uy*Math.sign(area),ny=-ux*Math.sign(area);
+    for(let f of [.18,.82,.5])for(let off of [3,6,10,15,22]){
+     let x=a[0]+ux*L*f+nx*off,y=a[1]+uy*L*f+ny*off,h=terrainHeight(x,y),r=nearestRoadUncached(x,y,h,null,d);
+     if(!r||r.z.kind==='bridge'||r.z.kind==='tunnel')continue;
+     let gap=Math.sqrt(r.dd)-(r.z.w||8)/2;if(gap<2.2||gap>15)continue;
+     if(nearbyBuildings(d,x,y,3).some(b=>landContains(b.points,x,y)||b.points.some((p,i)=>{let v=b.points[(i+1)%b.points.length],dx=v[0]-p[0],dy=v[1]-p[1],t=Math.max(0,Math.min(1,((x-p[0])*dx+(y-p[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-p[0]-t*dx,y-p[1]-t*dy)<1.7;})))continue;
+     if(localWater(d,x,y,2).length)continue;
+     let score=gap+off*.12+(f===.5?2:0);if(score<best){best=score;let l=r.z.l||1;q={x,y,h,ux:r.z.dy/l,uy:-r.z.dx/l};}
+    }
+   }
+  }
+  conveniencePylonCache.set(o,q);
+ }
+ if(!q)return;let distance=Math.hypot(q.x-cam.x,q.y-cam.y);if(distance>Math.min(cam.far,300))return;
+ let {x,y,h,ux,uy}=q,faces=[],p=(u,v,z)=>v3(x+ux*u-uy*v,y+uy*u+ux*v,h+z),face=(a,c)=>faces.push({p:a.map(v=>p(...v)),c});
+ let box=(u,v,U,V,z,Z,c)=>{let A=[[u,v,z],[U,v,z],[U,V,z],[u,V,z]],B=A.map(a=>[a[0],a[1],Z]);for(let i=0;i<4;i++)face([A[i],A[(i+1)%4],B[(i+1)%4],B[i]],shadeColor(c,i%2?-.14:0));face(B,c);};
+ box(-.38,-.38,.38,.38,0,.22,'#a3a5a4');box(-.14,-.14,.14,.14,.22,6.5,'#d1d4d4');
+ let W=1.25,Z=6.2,H=2.05;box(-W,-.19,W,.19,Z,Z+H,cv[2]);
+ for(let side of [-1,1]){let v=side*.205,rect=(a,b,c,e,col)=>face([[a*side,v,c],[b*side,v,c],[b*side,v,e],[a*side,v,e]],col);
+  rect(-W,W,Z,Z+H,cv[2]);let stripes=cv[3];stripes.forEach((c,i)=>rect(-W,W,Z+i*.48/stripes.length,Z+(i+1)*.48/stripes.length,c));
+  if(distance<150){let text=cv[1]==='7-ELEVEN'?['7','ELEVEN']:cv[1].length>12?[cv[1].slice(0,12),cv[1].slice(12,24)]:[cv[1]];for(let [a,b,c,e] of signPixels(text,false))rect(-1.13+a*2.26,-1.13+c*2.26,Z+.55+(1-e)*1.38,Z+.55+(1-b)*1.38,cv[4]);}
+ }
+ faces.sort((a,b)=>b.p.reduce((s,p)=>s+Math.hypot(p.x-cam.x,p.y-cam.y),0)/b.p.length-a.p.reduce((s,p)=>s+Math.hypot(p.x-cam.x,p.y-cam.y),0)/a.p.length);for(let f of faces)perspectivePoly(f.p,f.c,cam);
+}
+
+function sceneryDecor(cam,d){
+ if(!d||cam.underground)return;
+ const rad=Math.min(cam.far,180), dist=(x,y)=>Math.hypot(x-cam.x,y-cam.y);
+ if($('showBuildings').checked){let budget=0;for(const o of nearbyBuildings(d,cam.x,cam.y,110).sort((a,b)=>Math.hypot(a.x-cam.x,a.y-cam.y)-Math.hypot(b.x-cam.x,b.y-cam.y))){if(budget++>=90)break;detailedFacade(cam,d,o);}}
+ if(!d.grid||!d.buildingGrid)return;
+ if($('showBuildings').checked){let seen=new Set(),count=0;for(let o of nearbyBuildings(d,cam.x,cam.y,300)){if(seen.has(o))continue;seen.add(o);let cv=convenienceStyle(o.tags||{});if(cv){conveniencePylon(cam,d,o,cv);if(++count>=24)break;}}}
+ const zones=landNear(d,cam.x-rad,cam.y-rad,cam.x+rad,cam.y+rad);if(!zones.some(z=>z.trees))return;
+ let count=0;for(let i=Math.floor((cam.x-rad)/16);i<=Math.floor((cam.x+rad)/16);i++)for(let j=Math.floor((cam.y-rad)/16);j<=Math.floor((cam.y+rad)/16);j++){
+ let seed=(Math.imul(i,73856093)^Math.imul(j,19349663))>>>0,x=i*16+3+(seed%10),y=j*16+3+((seed>>>8)%10);if(dist(x,y)>rad)continue;
+ let z=zones.find(z=>x>=z.left&&x<=z.right&&y>=z.top&&y<=z.bottom&&landContains(z.rings[0],x,y)&&!z.rings.some((h,k)=>k&&landContains(h,x,y)));if(!z?.trees)continue;
+ let road=nearestRoadUncached(x,y,undefined,null,d);if(road&&road.dd<((road.z.w||8)/2+4)**2)continue;
+ let blocked=false;for(let a=Math.floor((x-253)/64);a<=Math.floor((x+253)/64)&&!blocked;a++)for(let b=Math.floor((y-253)/64);b<=Math.floor((y+253)/64)&&!blocked;b++)for(let o of d.buildingGrid.get(a+','+b)||[])if(Math.hypot(o.x-x,o.y-y)<o.radius+3){blocked=true;break;}if(blocked)continue;
+ if(localWater(d,x,y,2).length)continue;
+ let h=terrainHeight(x,y),H=5+seed%5,R=1.7+(seed%4)*.25;
+ for(let k=0;k<2;k++){let a=k*Math.PI/2+Math.PI/4,dx=Math.cos(a),dy=Math.sin(a),p=(u,v)=>v3(x+dx*u,y+dy*u,h+v);perspectivePoly([p(-.17,0),p(.17,0),p(.17,H*.55),p(-.17,H*.55)],'#72513b',cam);perspectivePoly([p(-R,H*.42),p(R,H*.42),p(R*.65,H*.78),p(0,H),p(-R*.65,H*.78)],k?'#416d38':'#537d42',cam);}
+ if(++count>=350)return;
+ }
+}
+
 function drawBuildings(cam,d){if(activeGPU&&ultra){if(!d?.buildingGrid||!$('showBuildings').checked)return;let grids=simpleBuildingMeshes.get(d.buildingGrid);if(!grids){grids=new Map();simpleBuildingMeshes.set(d.buildingGrid,grids);}let cell=d.buildingCell,r=cam.far+250;for(let i=Math.floor((cam.x-r)/cell);i<=Math.floor((cam.x+r)/cell);i++)for(let j=Math.floor((cam.y-r)/cell);j<=Math.floor((cam.y+r)/cell);j++){let key=i+','+j,items=d.buildingGrid.get(key);if(!items?.length)continue;let b=jpBuildingBatch(d,grids,key,items);let dx=(i+.5)*cell-cam.x,dy=(j+.5)*cell-cam.y,z=dx*cam.sin-dy*cam.cos,side=dx*cam.cos+dy*cam.sin,pad=b.pad+cell*.72;if(!cam.flight&&(z<-pad||z>cam.far+pad||Math.abs(side)>Math.max(0,z)*2.7+pad*4))continue;enqueueMesh(b.batch);}return;}let faces=[],windows=[];let dep=(x,y)=>(x-cam.x)*cam.sin-(y-cam.y)*cam.cos;
  const lerp=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,h:a.h+(b.h-a.h)*t});
  for(let o of nearbyBuildings(d,cam.x,cam.y,cam.far+35)){let z=dep(o.x,o.y),side=(o.x-cam.x)*cam.cos+(o.y-cam.y)*cam.sin;if(cam.flight?Math.hypot(z,side)>cam.radius+o.radius: (z+o.radius<cam.near||z-o.radius>cam.far||Math.abs(side)>Math.max(0,z)*1.6+o.radius*2+10))continue;
@@ -4399,7 +4536,7 @@ if(!courses[mode]?.elevation||cam.lowDetail||cam.flight){ctx.fillStyle=light.rid
   let pa=v3(gate.x-nx*gate.r,gate.y-ny*gate.r),pb=v3(gate.x+nx*gate.r,gate.y+ny*gate.r);perspectivePoly([v3(pa.x,pa.y,pa.h+.06),v3(pb.x,pb.y,pb.h+.06),v3(pb.x,pb.y-.25,pb.h+.06),v3(pa.x,pa.y-.25,pa.h+.06)],'#75efbb',cam);
  }
  for(let q of objects){let type=q.type,height=type==='cone'?.58:type==='gate'?2.4:.85,r=type==='cone'?.25:type==='gate'?.075:.055;let ring=(h,rr)=>Array.from({length:8},(_,i)=>v3(q.x+rr*Math.cos(i*Math.PI/4),q.y+rr*Math.sin(i*Math.PI/4),q.h+h));let levels=type==='cone'?[[0,r,'#343a36'],[.06,r,'#f28a35'],[.27,r*.60,'#f2ede0'],[.37,r*.42,'#f28a35'],[height,.025,'#f28a35']]:[[0,r,type==='gate'?'#75efbb':'#ebeee4'],[height-.15,r,type==='gate'?'#d9ffed':'#e7774d'],[height,r,'#e9eee8']];for(let j=1;j<levels.length;j++){let A=ring(levels[j-1][0],levels[j-1][1]),B=ring(levels[j][0],levels[j][1]);for(let i=0;i<8;i++)perspectivePoly([A[i],A[(i+1)%8],B[(i+1)%8],B[i]],shadeColor(levels[j-1][2],-.12+.18*Math.cos(i*Math.PI/4)),cam);if(j===levels.length-1)perspectivePoly(B,levels[j][2],cam);}}
- if(!cam.underground){drawStreets(d,cam);drawRailways3D(cam,d);drawBuildings(cam,d);}
+ if(!cam.underground){drawStreets(d,cam);drawRailways3D(cam,d);drawBuildings(cam,d);sceneryDecor(cam,d);}
  if(cam.showVehicle||cam.trailerOnly)drawExternalVehicle(c,cam);
  drawTolls(cam,d);
  drawRoadSigns(cam,d);
@@ -4719,12 +4856,12 @@ function buildLand(data,d){
   return rings;
  }
  const box=d.bbox||[lat-.32,lon-.5,lat+.32,lon+.5];
- function add(rings,m){
+ function add(rings,m,t={}){
   let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
   for(let p of rings[0]){left=Math.min(left,p.x);right=Math.max(right,p.x);top=Math.min(top,p.y);bottom=Math.max(bottom,p.y)}
   left=Math.max(left,(box[1]-lon)*k);right=Math.min(right,(box[3]-lon)*k);top=Math.max(top,(lat-box[2])*111320);bottom=Math.min(bottom,(lat-box[0])*111320);
   if(left>=right||top>=bottom)return;
-  zones.push({left,right,top,bottom,m,rings,size:(right-left)*(bottom-top)});
+  zones.push({left,right,top,bottom,m,rings,trees:/^(forest|orchard)$/.test(t.landuse)||t.natural==='wood'||/^(park|garden)$/.test(t.leisure),size:(right-left)*(bottom-top)});
  }
  const used=new Set();
  for(let e of data.elements){
@@ -4738,12 +4875,12 @@ function buildLand(data,d){
   }
   let holes=join(inner),shells=join(outer);
   if(shells.length)for(let a of e.members||[])if(a.role!=='inner'&&a.ref!=null)used.add(a.ref);
-  for(let p of shells)add([p,...holes.filter(h=>landContains(p,h[0].x,h[0].y))],m);
+  for(let p of shells)add([p,...holes.filter(h=>landContains(p,h[0].x,h[0].y))],m,e.tags);
  }
  for(let e of data.elements){
   if(e.type!=='way'||used.has(e.id)||used.has('rel:'+(-2*e.id))||(data.jpLand?.length&&e.tags?.amenity==='parking'))continue;
   let m=classify(e.tags);if(m==null)continue;
-  let p=path(e);if(p.length>=4&&eq(p[0],p.at(-1)))add([p],m);
+  let p=path(e);if(p.length>=4&&eq(p[0],p.at(-1)))add([p],m,e.tags);
  }
  for(let e of data.jpLand||[])add(e.rings,e.m);
  zones.sort((a,b)=>a.size-b.size);
