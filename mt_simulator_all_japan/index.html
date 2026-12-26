@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.55</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.58</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#10151a;--panel:#1b242c;--line:#34414a;--text:#e8eff2;--muted:#9babb5;--accent:#64d7c2;--warn:#ffb35b}body{margin:0;background:var(--bg);font:14px system-ui,sans-serif;color:var(--text);user-select:none}button,input{font:inherit}button{cursor:pointer;touch-action:none;border:1px solid var(--line);background:#29343e;color:var(--text);border-radius:7px;padding:9px 12px}button:hover{background:#354653}button.active{background:#245b53;border-color:var(--accent);color:#fff}button:focus-visible{outline:2px solid var(--accent)}header{max-width:1250px;margin:auto;padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:.12em;margin:0}header small,.muted{color:var(--muted)}.toolbar{display:flex;gap:7px;flex-wrap:wrap}main{max-width:1250px;margin:auto;padding:0 18px 20px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.scene{position:relative;min-height:410px;aspect-ratio:1.45}#world{width:100%;height:100%;display:block;background:#526954}.hud{position:absolute;left:12px;top:12px;background:#10191de8;padding:10px 13px;border:1px solid #ffffff25;border-radius:8px;pointer-events:none}.hud b{font-size:14px}.hud div{margin-top:4px;color:#c9d6d9;font-size:12px}.notice{min-height:52px;padding:11px 14px;display:flex;align-items:center;gap:10px}.notice:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.notice.warn:before{background:var(--warn)}.notice.warn{color:#ffd3a3}.instrument{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.dial{position:relative;min-width:0;text-align:center}.dial canvas{width:100%;height:auto;display:block}.readout{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:-12px;font-variant-numeric:tabular-nums}.readout strong{font-size:30px;line-height:1}.readout span{font-size:11px;color:var(--muted)}.status{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}.status>div{background:var(--panel);padding:10px;text-align:center}.status small{display:block;color:var(--muted);font-size:11px}.status strong{font-size:18px;font-variant-numeric:tabular-nums}.controls{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.section-title{font-size:11px;color:var(--muted);letter-spacing:.13em;margin:0 0 8px}.shifter{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;position:relative}.shifter button{padding:5px 3px;min-height:43px;font-weight:700;font-size:17px;line-height:1.1}.shifter small{display:block;font-size:10px;font-weight:400;color:#b5c6ce}.shifter .neutral{grid-column:1/-1;min-height:30px;font-size:14px}.shifter .neutral small{display:inline;margin-left:6px}.pedals{display:flex;gap:7px;align-items:stretch;justify-content:space-between}.pedal{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none!important}.pedal .track{width:100%;height:91px;border-radius:6px;background:#10171c;border:1px solid var(--line);position:relative;overflow:hidden}.fill{position:absolute;bottom:0;left:0;right:0;height:0;background:var(--accent);transition:height .04s linear;opacity:.8}.pedal:nth-child(2) .fill{background:#ef8a79}.pedal:nth-child(3) .fill{background:#e7c374}.pedal .track:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18px,#ffffff14 18px 19px)}.pedal small{font-size:10px;white-space:nowrap;color:var(--muted)}.pedal b{font-size:11px;white-space:nowrap}.pedal .pct{font-size:11px;font-variant-numeric:tabular-nums;line-height:16px;height:16px;white-space:nowrap}
 .pedal .holdBadge{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-size:11px;line-height:16px;font-weight:700;padding:0 6px;color:#90f6df;background:#0b242b;border-radius:4px;box-shadow:0 0 0 1px #64d7c288}.steer{display:flex;align-items:center;gap:8px;grid-column:1/-1}.steer button{flex:1;min-width:0;padding:6px 2px;line-height:1.3}.steer button small{font-size:10px;color:var(--muted)}.steer .wheel{flex:none}.wheel{width:44px;height:44px;border:5px solid #91a3ac;border-radius:50%;position:relative;transition:transform .05s linear}.wheel:before{content:'';height:4px;background:#91a3ac;position:absolute;left:0;right:0;top:14px}.wheel:after{content:'';width:4px;background:#91a3ac;position:absolute;top:14px;bottom:0;left:15px}.detail{padding:12px 14px}.detail h2{font-size:13px;margin:0 0 8px}.detail p{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.6}.detail input{width:100%;accent-color:var(--accent)}.detail label{font-size:12px}.left,.right{display:flex;flex-direction:column;gap:12px}.practice{display:flex;gap:6px;flex-wrap:wrap}.practice button{font-size:12px;padding:6px 9px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:0 12px 10px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.warntext{color:var(--warn)!important}@media(max-width:800px){main{grid-template-columns:1fr;padding:0 9px 12px}header{padding:12px 9px}.scene{min-height:290px}.controls{gap:10px}.dial canvas{max-height:160px}} 
@@ -364,8 +364,18 @@ body.drive-mode{scrollbar-gutter:stable}
 #destDialog #destList button>strong,#destDialog #destList button>small{grid-column:2;min-width:0}
 #destDialog #destList .destRegion{color:#abe5d6;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 #destDialog #destList .destRegion+small{font-size:11px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+#destList button.dest-place{--dest-color:#8edcc9;--dest-bg:#163d37}
+#destList button.dest-road{--dest-color:#91caff;--dest-bg:#173c57}
+#destList button.dest-facility{--dest-color:#f7ce83;--dest-bg:#4b3821}
+#destList button.dest-address{--dest-color:#ccb8ff;--dest-bg:#3c305c}
+#destList button.dest-coordinate{--dest-color:#f5a9bb;--dest-bg:#532b3d}
+#destList button[class^="dest-"]{border-left:3px solid var(--dest-color)}
+#destList button[class^="dest-"]>span{color:var(--dest-color);background:var(--dest-bg);font-weight:700;min-width:2em;text-align:center}
+#destList button[class^="dest-"][aria-pressed=true]{border-color:#6bd9bd;border-left-color:var(--dest-color)}
+
 </style><style>#guideBook{position:fixed!important;inset:0!important;margin:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;padding:0!important;box-sizing:border-box!important}#guideBook[open]{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important}#guideBook .bookGrid{min-height:0;overflow:hidden}#guideBook .bookGrid aside{width:clamp(170px,20vw,290px)}#guideBook #bookPages{padding:clamp(16px,3vw,48px);overflow:auto}#guideBook .guideCards{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}#guideBook .guideCard{cursor:help;position:relative}#guideBook .guideCard:focus-visible{outline:2px solid #88e6d4}#guideBook .guideHint{display:block;color:#a5d9e8;font-size:12px;margin-top:8px}#guideTooltip{position:fixed;z-index:10000;max-width:min(440px,calc(100vw - 24px));white-space:pre-line;overflow:visible;width:max-content;max-width:min(360px,calc(100vw - 24px));background:#203747;color:#f1f6fa;border:1px solid #88e6d4;border-radius:10px;padding:14px;box-shadow:0 8px 30px #0009;line-height:1.65;font-size:14px;pointer-events:none}#guideTooltip[hidden]{display:none!important}#guideBook .guideCard p{font-size:15px;line-height:1.65}#guideBook .guidePager{flex:none} @media(max-width:650px){#guideBook .bookGrid aside{width:135px;padding:6px}#guideBook #bookNav button{white-space:normal}}</style></head>
-<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.55</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>このHTMLと同じ場所の courses フォルダから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [N]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [B]</button><button id="fullscreen">全画面・キー優先</button></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
+<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.58</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>このHTMLと同じ場所の courses フォルダから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [N]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [B]</button><button id="fullscreen">全画面・キー優先</button></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
 <svg class="allowedSign" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="#075eb1" stroke="#f3faff" stroke-width="1.7"/><path id="oneWayArrow" d="M16 4 27 16H19.5V27H12.5V16H5Z" fill="#fff"/></svg>
 <svg class="wrongSign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dc2632" stroke="#fff" stroke-width="1.7"/><path fill="#fff" d="M5 13H27V19H5Z"/></svg>
 <span id="oneWayLabel">一方通行</span></div><div id="speedLimitHud" hidden aria-label="現在の制限速度"><small>制限速度</small><svg viewBox="0 0 60 60" role="img" aria-label="制限速度"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c5c9cc" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="#fff" stroke="#d42c35" stroke-width="6"/><text id="speedLimitValue" x="30" y="31" dominant-baseline="central" text-anchor="middle" fill="#16438a" font-size="26" font-weight="800">--</text></svg></div></div></div><div id="chunkHud" hidden></div></div><div class="driveLayout"><div class="scene"><canvas id="world"></canvas><div id="brakeAlert" role="alert" hidden>⚠ サイドブレーキ作動中　N で解除</div></div><div id="mapStack" aria-label="走行マップ"><div class="mapCard"><div class="mapHeading"><span id="overviewTitle">全域マップ</span><button id="destOpen" type="button" aria-haspopup="dialog" title="停車中に地名・道路名・座標から移動先を検索">検索</button><button id="mapFit" type="button" title="全域倍率に戻す（走行中の追従ON時は車両中心）">全域</button><button id="mapCenter" type="button" title="車両位置を中心にする">現在地</button></div><div class="mapViewport"><canvas id="courseMap" width="480" height="352" aria-label="コース全域：ホイールで拡大縮小、ドラッグで移動"></canvas></div><div class="mapHelp"><span id="mapZoomLabel">1.0×</span><br><button id="mapFollow" type="button" aria-pressed="true" title="走行中に車両位置を自動追従する">自動追従 ON</button> <span id="mapFollowHint">ホイール：拡大縮小 / ドラッグ：移動</span></div></div><div class="mapCard"><span>現在地周辺 <small id="parkingCount">北↑</small></span><div class="mapViewport"><canvas id="localMap" width="480" height="352" aria-label="現在地周辺の拡大マップ"></canvas></div></div></div></div><div class="driveNoticeRow"><div class="notice" id="notice">ニュートラルでエンジン始動中　クラッチを踏んで1速に入れよう</div><button type="button" id="timeMode" aria-keyshortcuts="T" title="Tで昼・夕方・夜・明け方を切替"></button><button type="button" id="lamps" aria-keyshortcuts="F" title="Fで自動・ロー・ハイ・消灯を切替"></button><button type="button" id="driveGoogleMap"  disabled title="実在する道路コースで利用可能">Googleマップで実際の道路を見る ↗</button><button type="button" id="driveReset" title="現在のコースの開始地点に戻る">↻ リセット</button></div></section>
@@ -408,7 +418,7 @@ body.drive-mode{scrollbar-gutter:stable}
 <h4>操舵モードを使い分ける</h4><p>角度保持はキーを離しても切れ角が残るので、長いカーブに便利　Escで中央に戻せるけどペダル操作も解除されるよ</p><p>ホールドはH・Lを離すと中央に戻る　スイッチはH・Lを一度押すとその方向へ切り続け、同じキーをもう一度押すと中央に戻るよ　直線ではJ・Kを短く使ってみてね</p></details></article><article><h3>地図とコース</h3><div class="guideCards"><div class="guideCard" data-tip="ホイールで拡大・縮小&#10;全域マップはドラッグで移動" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#304c43" height="104" rx="8" width="200" x="20" y="8"></rect><path d="M20 37H220M20 85H220M65 8V112M170 8V112" stroke="#a1adb0" stroke-width="10"></path><path d="M20 108L220 12" stroke="#d0b879" stroke-width="12"></path><path d="M120 39L103 80L120 70L137 80Z" fill="#1677ff" stroke="white" stroke-width="3"></path></svg><h4>全域・周辺マップ</h4><p>ホイール：拡大縮小　ドラッグ：移動</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="道路の種類を色で区別&#10;高速・一般・高架・地下を確認" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><path d="M30 22H210" stroke="#30e579" stroke-width="9"></path><path d="M30 48H210" stroke="#999" stroke-width="9"></path><path d="M30 74H210" stroke="#bda36a" stroke-width="9"></path><path d="M30 100H210" stroke="#7774bc" stroke-width="9"></path></svg><h4>道路の色</h4><p>上から高速・一般・高架・地下</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="停車して全域マップを開く&#10;移動先の道路を選択" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#304c43" height="104" rx="8" width="200" x="20" y="8"></rect><path d="M20 37H220M20 85H220M65 8V112M170 8V112" stroke="#a1adb0" stroke-width="10"></path><path d="M20 108L220 12" stroke="#d0b879" stroke-width="12"></path><path d="M120 39L103 80L120 70L137 80Z" fill="#1677ff" stroke="white" stroke-width="3"></path></svg><h4>移動先</h4><p>停車中に全域マップの道路を選択</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="DRIVEでサーバーのコースを選択&#10;SETTINGSで任意範囲を読み込む" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#304b60" height="16" rx="5" width="170" x="35" y="20"></rect><rect fill="#54bca8" height="16" rx="5" width="90" x="35" y="20"></rect><circle cx="125" cy="28" fill="#e5f4f5" r="8"></circle><rect fill="#304b60" height="16" rx="5" width="170" x="35" y="52"></rect><rect fill="#5c9cd0" height="16" rx="5" width="130" x="35" y="52"></rect><circle cx="165" cy="60" fill="#e5f4f5" r="8"></circle><rect fill="#304b60" height="16" rx="5" width="170" x="35" y="84"></rect><rect fill="#d4a66b" height="16" rx="5" width="55" x="35" y="84"></rect><circle cx="90" cy="92" fill="#e5f4f5" r="8"></circle></svg><h4>コース読み込み</h4><p>DRIVE：サーバーのコース　SETTINGS：任意範囲読み込み</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="地名や住所を入力&#10;候補から移動先を選択" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#304c43" height="104" rx="8" width="200" x="20" y="8"></rect><path d="M20 37H220M20 85H220M65 8V112M170 8V112" stroke="#a1adb0" stroke-width="10"></path><path d="M20 108L220 12" stroke="#d0b879" stroke-width="12"></path><path d="M120 39L103 80L120 70L137 80Z" fill="#1677ff" stroke="white" stroke-width="3"></path></svg><h4>地名検索</h4><p>地名・住所・道路名から移動先を検索</p><span class="guideHint">ⓘ 詳しい説明</span></div></div><details class="guideDetail"><summary>詳しい説明・注意事項</summary><h4>全域マップと周辺マップ</h4><p>全域はコース全体、周辺は自車付近の拡大図　矢印は車体の向き、全域の薄い枠は周辺マップの表示範囲だよ　地図の上でホイールを回すと縮尺が変わるよ</p>
 <p><i></i> 緑は高速道路・自動車専用道路とランプ　一般道は灰色、高架は黄土色、地下道は青紫　周辺マップで高さの違う道路は薄く表示されるよ</p>
 <h4>走りたい場所から始める</h4><p>全域マップはドラッグで移動できるよ　走行中に自車へ戻る場合は自動追従をOFFにする　読み込み済みの広域コースでは停車中に全域マップの道路をクリックすると、その付近から再出発できるよ</p>
-<h4>地名から移動する</h4><p>全国版か任意範囲の地図を読み込み、停車して全域マップの「検索」を開く　地名の一部、地図全域の道路名・住所・施設名、緯度と経度（例　43.06, 141.35）を入力　候補名の下にある都道府県・市区町村と、現在地からの方角・直線距離を確認して選び、「ここへ移動」で付近の道路から再出発するよ　初回は全区画を順に検索用の索引に追加するよ　サーバー版で「全域取得」を押すと地図と同程度の通信が発生することがあるよ　未収録の地点は座標で指定してね</p><p>行政区域は候補地点の座標から判定するよ　境界付近や埋立地では実際の住所と異なる場合があるよ　「付近（目安）」は近隣の地名を使った参考表示</p>
+<h4>地名から移動する</h4><p>全国版か任意範囲の地図を読み込み、停車して全域マップの「検索」を開く　地名の一部、地図全域の道路名・住所・施設名、緯度と経度（例　43.06, 141.35）を入力　全角・半角スペースで区切ると候補名・種類・所在地のAND検索　候補名の下にある都道府県・市区町村と、現在地からの方角・直線距離を確認して選び、「ここへ移動」で付近の道路から再出発するよ　コース読込後に自動で全域の検索索引を作成するよ　サーバー版は地図と同程度の通信が発生することがあるので、一時停止・再開で調整できるよ　未収録の地点は座標で指定してね</p><p>行政区域は候補地点の座標から判定するよ　境界付近や埋立地では実際の住所と異なる場合があるよ　「付近（目安）」は近隣の地名を使った参考表示</p>
 <p>行政区域の出典　国土交通省「国土数値情報（行政区域データ）2025年版」を共同通信社が加工した <a href="https://github.com/kyodo-official/japan-choropleth" rel="noopener noreferrer" target="_blank">japan-choropleth</a> の市区町村境界データを再符号化して使用（<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>）</p><h4>全国コースを走る</h4><p>SETTINGSの「地図・コース」→「全国版」から分割MTMAPの入った完成フォルダを指定するよ　全域図の点線は読み込む60km四方の範囲　ホイールで拡大、ドラッグで移動、停車中に道路をクリックするとそこで再出発　「全域」で日本全体、「現在地」で自車周辺に戻るよ　周辺の道路は走行中も自動で追加読み込みするよ</p><h4>地図ファイルを読み込む</h4><p>SETTINGSの「地図・コース」→「任意範囲読み込み」からJSONまたはMTMAPを選択　分割版は同じIDの全パーツをまとめて選ぶ　DRIVE上部の「サーバーのコース」を開くと一覧から選択したり、ファイル名を入力したりできるよ</p><p>リセットは開始位置に戻って車両を初期化する操作だよ　実在の道路も標高や規制は簡略化されているので、現実の運転案内には使わないでね</p></details></article><article><h3>歩道・電柱と平面駐車場</h3><div class="guideCards"><div class="guideCard" data-tip="橙は有料、緑は無料&#10;灰色は不明または条件付き" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#63717a" height="96" rx="8" width="170" x="35" y="12"></rect><path d="M55 20V100M95 20V100M145 20V100M185 20V100" stroke="white" stroke-width="3"></path><rect fill="#57b7a9" height="65" rx="8" width="36" x="102" y="28"></rect><text fill="white" font-size="24" text-anchor="middle" x="120" y="70">P</text></svg><h4>駐車場</h4><p>橙：有料　緑：無料　灰：不明・条件付き</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="地図データにある歩道や電柱を表示&#10;収録状況は地域によって異なる" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#304c43" height="104" rx="8" width="200" x="20" y="8"></rect><path d="M20 37H220M20 85H220M65 8V112M170 8V112" stroke="#a1adb0" stroke-width="10"></path><path d="M20 108L220 12" stroke="#d0b879" stroke-width="12"></path><path d="M120 39L103 80L120 70L137 80Z" fill="#1677ff" stroke="white" stroke-width="3"></path></svg><h4>歩道・電柱</h4><p>OSMの付帯物データを表示</p><span class="guideHint">ⓘ 詳しい説明</span></div></div><details class="guideDetail"><summary>詳しい説明・注意事項</summary><p>全域・周辺マップのPは駐車場の位置で、全域マップを縮小するとPマークは自動で隠れるよ　件数は現在読み込んでいる範囲の合計　OSMに登録された地上の歩道と電柱を表示　P看板の橙は有料、緑は無料、灰色は料金不明・条件付き　利用可否は別なので私有地や契約者専用も含むよ</p><p>駐車枠の白線は形状からの推定　点だけの駐車場は看板だけ表示　古いコースは新版の抽出ツールで付帯物を含めて再生成してね</p></details></article><article><h3>車輌選択とトレーラー</h3><div class="guideCards"><div class="guideCard" data-tip="停車中に車輌選択を開く&#10;車種によって重量や駆動力が異なる" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><path d="M12 96H228" stroke="#718899" stroke-width="3"></path><path d="M25 77L39 58L78 51L100 27H155L184 53L210 64L218 84H25Z" fill="#57b7a9"></path><path d="M87 51L105 33H151L174 51Z" fill="#183447"></path><circle cx="65" cy="85" fill="#18232d" r="15" stroke="#9bb2c3" stroke-width="4"></circle><circle cx="181" cy="85" fill="#18232d" r="15" stroke="#9bb2c3" stroke-width="4"></circle></svg><h4>車輌選択</h4><p>停車中に乗り換え　全車5速MT</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="後輪は前輪より内側を通る&#10;Pで俯瞰して軌跡を確認" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><path d="M12 96H228" stroke="#718899" stroke-width="3"></path><rect fill="#739bb2" height="58" rx="3" width="120" x="28" y="25"></rect><path d="M150 43H190L213 67V83H150Z" fill="#57b7a9"></path><path d="M166 48H187L199 65H166Z" fill="#183447"></path><circle cx="65" cy="85" fill="#18232d" r="15" stroke="#9bb2c3" stroke-width="4"></circle><circle cx="181" cy="85" fill="#18232d" r="15" stroke="#9bb2c3" stroke-width="4"></circle></svg><h4>大型車</h4><p>後輪は内側を通る　Pで俯瞰</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="荷台を左に振るには最初に右へ&#10;角度がついたら左へ切り返す" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><circle cx="120" cy="60" fill="none" r="43" stroke="#a9beca" stroke-width="12"></circle><path d="M80 49L120 65L160 49M120 65V101" stroke="#a9beca" stroke-width="10"></path><circle cx="120" cy="60" fill="#35576a" r="15"></circle><path d="M113 17h14" stroke="#54d6ba" stroke-width="7"></path></svg><h4>トレーラー後退</h4><p>荷台を左へ：右に切る → 左へ切り返す</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="carsフォルダに.mtcarを配置&#10;外部車輌として読み込む" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#304b60" height="16" rx="5" width="170" x="35" y="20"></rect><rect fill="#54bca8" height="16" rx="5" width="90" x="35" y="20"></rect><circle cx="125" cy="28" fill="#e5f4f5" r="8"></circle><rect fill="#304b60" height="16" rx="5" width="170" x="35" y="52"></rect><rect fill="#5c9cd0" height="16" rx="5" width="130" x="35" y="52"></rect><circle cx="165" cy="60" fill="#e5f4f5" r="8"></circle><rect fill="#304b60" height="16" rx="5" width="170" x="35" y="84"></rect><rect fill="#d4a66b" height="16" rx="5" width="55" x="35" y="84"></rect><circle cx="90" cy="92" fill="#e5f4f5" r="8"></circle></svg><h4>外部車輌</h4><p>cars フォルダに .mtcar を配置</p><span class="guideHint">ⓘ 詳しい説明</span></div></div><details class="guideDetail"><summary>詳しい説明・注意事項</summary><p>停車して上部の「車輌選択」から乗り換える　軽自動車・普通車・軽トラ・準中型・中型・大型・トレーラーの標準7種類と外部車輌が選べるよ　全車5速MT</p><h4>外部車輌</h4><p>同じサーバーの cars フォルダに .mtcar を置いてページを再読み込み　一覧非公開の場合は cars/index.json にファイル名を追加してね　HTMLを直接開いた場合は標準車輌のみ</p>
 <p class="tip">乗り換え直後はニュートラルでサイドブレーキON　発進前にNキーで解除してね</p>
 <h4>大型車の内輪差</h4><p>前後の車軸が離れているほど、曲がるときに後輪が内側を通るよ　Pで俯瞰にすると、後輪と道路の角の距離を確認できるよ</p>
@@ -425,7 +435,7 @@ body.drive-mode{scrollbar-gutter:stable}
 <div class="destBody">
 <div class="destBar"><h2 id="destTitle">移動先を検索</h2><button type="button" id="destClose">閉じる</button></div>
 <div class="destBar"><span id="destScope"></span><button id="atlasToggle" type="button" hidden>全域取得</button></div>
-<input type="search" aria-label="地名・道路名・住所・施設・座標を検索" id="destInput" maxlength="120" placeholder="例　札幌市、国道5号、43.06, 141.35" autocomplete="off" spellcheck="false">
+<input type="search" aria-label="地名・道路名・住所・施設・座標を検索" id="destInput" maxlength="120" placeholder="例　札幌市 東区 / 札幌 国道5号" title="全角・半角スペースでAND検索 / 緯度, 経度も指定可能" autocomplete="off" spellcheck="false">
 <div id="destStatus" role="status"></div>
 <div id="destList" aria-label="移動先の候補"></div>
 <div class="destBar destFoot"><div><strong id="destSelection"></strong><small>付近の道路に移動して車両を初期化</small></div><button type="button" id="destGo" disabled>ここへ移動</button></div>
@@ -637,7 +647,9 @@ function parseWaterMesh(data,d){
  let grid=new Map(),count=0;for(let t of m.tiles){if(!Array.isArray(t)||t.length!==3||!Number.isInteger(t[0])||!Number.isInteger(t[1])||Math.abs(t[0])>119||Math.abs(t[1])>119||!Array.isArray(t[2])||t[2].length%6)throw Error('水域メッシュの形式が不正');let [ix,iy,xy]=t,k=ix+','+iy;if(grid.has(k))throw Error('水域タイルが重複');for(let i=0;i<xy.length;i+=2){if(!Number.isFinite(xy[i])||!Number.isFinite(xy[i+1])||xy[i]<ix*256-.02||xy[i]>(ix+1)*256+.02||xy[i+1]<iy*256-.02||xy[i+1]>(iy+1)*256+.02)throw Error('水域座標が不正');}grid.set(k,{ix,iy,xy});count+=xy.length/6;}
  return {grid,count,area:Number.isFinite(m.area_km2)?m.area_km2:null,raw:m};
 }
-function localWater(d,x,y,r){let out=[];if(!d?.water)return out;for(let i=Math.floor((x-r)/256);i<=Math.floor((x+r)/256);i++)for(let j=Math.floor((y-r)/256);j<=Math.floor((y+r)/256);j++){let q=d.water.grid.get(i+','+j);if(q)out.push(q);}return out;}
+function localWater(d,x,y,r){let out=[];if(!d?.water||!Number.isFinite(x+y+r)||r<0)return out;const grid=d.water.grid,l=Math.floor((x-r)/256),h=Math.floor((x+r)/256),t=Math.floor((y-r)/256),b=Math.floor((y+r)/256);
+ if((h-l+1)*(b-t+1)>grid.size*3){for(const [key,q] of grid){const [i,j]=key.split(',').map(Number);if(i>=l&&i<=h&&j>=t&&j<=b)out.push(q);}}
+ else for(let i=l;i<=h;i++)for(let j=t;j<=b;j++){let q=grid.get(i+','+j);if(q)out.push(q);}return out;}
 function waterEnabled(){return $('showWater').checked;}
 function paintWaterMap(g,tiles,X,Y,color){g.fillStyle=color;for(let t of tiles){let a=t.xy;g.beginPath();for(let i=0;i<a.length;i+=6){g.moveTo(X(a[i]),Y(a[i+1]));g.lineTo(X(a[i+2]),Y(a[i+3]));g.lineTo(X(a[i+4]),Y(a[i+5]));g.closePath();}g.fill('nonzero');}}
 function drawWater3D(cam,d){if(!waterEnabled()||!d?.water||cam.underground)return;for(let t of localWater(d,cam.x,cam.y,cam.far+(d.jp?1050:8))){let a=t.xy;for(let i=0;i<a.length;i+=6){if(t.bounds){const b=t.bounds,k=i/6*4,r=cam.far*3+12;if(b[k]>cam.x+r||b[k+2]<cam.x-r||b[k+1]>cam.y+r||b[k+3]<cam.y-r)continue}let points=[];for(let j=0;j<6;j+=2)points.push(v3(a[i+j],a[i+j+1],terrainHeight(a[i+j],a[i+j+1])+.008));perspectivePoly(points,'#4684a0',cam,null,1,false,MAT.water);}}}
@@ -1845,7 +1857,7 @@ let miniBackground=null;
  desktop.addEventListener('change',placeMaps);
  new ResizeObserver(([entry])=>{
   const {width,height}=entry.contentRect;
-  if(!desktop.matches||width<1||height<1)return;
+  if(!desktop.matches||width<24||height<24)return;
   let ratio=Math.max(width,height)>900?1:2;
   const w=Math.round(width*ratio),h=Math.round(height*ratio);
   if(w!==cv.width||h!==cv.height){cv.width=w;cv.height=h;miniBackground=null;}
@@ -1864,8 +1876,8 @@ function mapGate(g,d,X,Y){let gate=d?.gates[progress.index];if(!gate)return;g.fi
 let overviewState=null,overviewFollow=true;
 const overviewMargin=96;
 function overviewFollowing(){if(courses[mode]?.jp&&(!overviewState||overviewState.zoom<=1))return false;return overviewFollow&&car&&Math.hypot(car.v,car.u)>.1;}
-function overviewTransform(){let d=courses[mode],cv=$('courseMap'),w=cv.width,h=cv.height,b=d?.jp?.a.bounds||d?.bounds||{minX:-60,maxX:60,minY:-1120,maxY:110},base=Math.min((w-24)/Math.max(1,b.maxX-b.minX),(h-24)/Math.max(1,b.maxY-b.minY));if(!overviewState||overviewState.mode!==mode||overviewState.data!==d)overviewState={mode,data:d,zoom:1,cx:(b.minX+b.maxX)/2,cy:(b.minY+b.maxY)/2};let o=overviewState;if(overviewFollowing()){const p=d?.jp?jpGlobal(d.jp.o,car.x,car.y):car;o.cx=p.x;o.cy=p.y;}let scale=base*o.zoom;return {d,cv,w,h,b,base,scale,o,X:x=>w/2+(x-o.cx)*scale,Y:y=>h/2+(y-o.cy)*scale};}
-function overviewPoint(e,t=overviewTransform()){let r=t.cv.getBoundingClientRect();return {x:(e.clientX-r.left)*t.w/r.width,y:(e.clientY-r.top)*t.h/r.height};}
+function overviewTransform(){let d=courses[mode],cv=$('courseMap'),w=cv.width,h=cv.height,b=d?.jp?.a.bounds||d?.bounds||{minX:-60,maxX:60,minY:-1120,maxY:110},base=Math.min(Math.max(1,w-24)/Math.max(1,b.maxX-b.minX),Math.max(1,h-24)/Math.max(1,b.maxY-b.minY));if(!overviewState||overviewState.mode!==mode||overviewState.data!==d)overviewState={mode,data:d,zoom:1,cx:(b.minX+b.maxX)/2,cy:(b.minY+b.maxY)/2};let o=overviewState;if(overviewFollowing()){const p=d?.jp?jpGlobal(d.jp.o,car.x,car.y):car;o.cx=p.x;o.cy=p.y;}if(!Number.isFinite(o.zoom)||o.zoom<1)o.zoom=1;if(!Number.isFinite(o.cx)||!Number.isFinite(o.cy)){o.cx=(b.minX+b.maxX)/2;o.cy=(b.minY+b.maxY)/2;}let scale=base*o.zoom;return {d,cv,w,h,b,base,scale,o,X:x=>w/2+(x-o.cx)*scale,Y:y=>h/2+(y-o.cy)*scale};}
+function overviewPoint(e,t=overviewTransform()){let r=t.cv.getBoundingClientRect();if(!(r.width>0&&r.height>0))return {x:t.w/2,y:t.h/2};return {x:(e.clientX-r.left)*t.w/r.width,y:(e.clientY-r.top)*t.h/r.height};}
 function clampOverview(t){let {o,b}=t;if(overviewFollowing()){let p=t.d?.jp?jpGlobal(t.d.jp.o,car.x,car.y):car;o.cx=p.x;o.cy=p.y;return;}if(o.zoom<=1){o.cx=(b.minX+b.maxX)/2;o.cy=(b.minY+b.maxY)/2;}else{o.cx=clamp(o.cx,b.minX,b.maxX);o.cy=clamp(o.cy,b.minY,b.maxY);}}
 function fitOverview(){let t=overviewTransform();t.o.zoom=1;clampOverview(t);miniBackground=null;}
 // Overview map LOD: index original road geometry once, not the 15 m physics segments.
@@ -1876,7 +1888,9 @@ function overviewRank(r){return overviewRanks[r.highway]??(r.width>=14?1:r.width
 function overviewLOD(span){return span>14000?1:span>7000?2:span>3000?3:span>1200?4:5;}
 function getOverviewIndex(d){let index=overviewIndexes.get(d);if(index)return index;index=Array.from({length:6},()=>new Map());for(let r of d.roads){let express=mapExpress(r),rank=express?0:overviewRank(r),grid=index[rank],name=r.signTags?.['name:ja']||r.signTags?.name||r.signTags?.ref||r.name;for(let i=1;i<r.points.length;i++){let a=r.points[i-1],b=r.points[i],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/overviewCell));for(let j=0;j<n;j++){let x=a[0]+dx*j/n,y=a[1]+dy*j/n,x2=a[0]+dx*(j+1)/n,y2=a[1]+dy*(j+1)/n,z={x,y,x2,y2,w:r.width,kind:r.kind,express};if(name&&name!=='街路')z.name=name;for(let ix=Math.floor(Math.min(x,x2)/overviewCell);ix<=Math.floor(Math.max(x,x2)/overviewCell);ix++)for(let iy=Math.floor(Math.min(y,y2)/overviewCell);iy<=Math.floor(Math.max(y,y2)/overviewCell);iy++){let k=ix+','+iy;if(!grid.has(k))grid.set(k,[]);grid.get(k).push(z);}}}}overviewIndexes.set(d,index);return index;}
 function drawOverviewRoads(g,d,t){let {w,h,scale,o,X,Y}=t,span=t.lodSpan??Math.max(w,h)/scale,level=overviewLOD(span),index=getOverviewIndex(d),pad=25+2/scale,left=o.cx-w/2/scale-pad,right=o.cx+w/2/scale+pad,top=o.cy-h/2/scale-pad,bottom=o.cy+h/2/scale+pad,groups=new Map(),count=0;
- for(let rank=0;rank<=level;rank++){let grid=index[rank],seen=new Set();for(let ix=Math.floor(left/overviewCell);ix<=Math.floor(right/overviewCell);ix++)for(let iy=Math.floor(top/overviewCell);iy<=Math.floor(bottom/overviewCell);iy++)for(let z of grid.get(ix+','+iy)||[]){if(seen.has(z))continue;seen.add(z);if(Math.max(z.x,z.x2)<left||Math.min(z.x,z.x2)>right||Math.max(z.y,z.y2)<top||Math.min(z.y,z.y2)>bottom)continue;let layer=z.kind==='bridge'?2:z.kind==='tunnel'?0:1,width=Math.max(z.express?2.4:rank<=1?.85:.45,Math.round(z.w*scale*4)/4),key=layer+':'+width+':'+z.express;if(!groups.has(key))groups.set(key,{layer,width,kind:z.kind,express:z.express,segments:[]});groups.get(key).segments.push(z);count++;}}
+ for(let rank=0;rank<=level;rank++){let grid=index[rank],seen=new Set();const l=Math.floor(left/overviewCell),r=Math.floor(right/overviewCell),t0=Math.floor(top/overviewCell),b=Math.floor(bottom/overviewCell);
+ function* visibleCells(){if((r-l+1)*(b-t0+1)>grid.size*3){for(const [key,items] of grid){const [i,j]=key.split(',').map(Number);if(i>=l&&i<=r&&j>=t0&&j<=b)yield items;}}else for(let i=l;i<=r;i++)for(let j=t0;j<=b;j++){const items=grid.get(i+','+j);if(items)yield items;}}
+ for(const items of visibleCells())for(let z of items){if(seen.has(z))continue;seen.add(z);if(Math.max(z.x,z.x2)<left||Math.min(z.x,z.x2)>right||Math.max(z.y,z.y2)<top||Math.min(z.y,z.y2)>bottom)continue;let layer=z.kind==='bridge'?2:z.kind==='tunnel'?0:1,width=Math.max(z.express?2.4:rank<=1?.85:.45,Math.round(z.w*scale*4)/4),key=layer+':'+width+':'+z.express;if(!groups.has(key))groups.set(key,{layer,width,kind:z.kind,express:z.express,segments:[]});groups.get(key).segments.push(z);count++;}}
  for(let group of [...groups.values()].sort((a,b)=>a.express-b.express||a.layer-b.layer||b.width-a.width)){g.strokeStyle=mapColor(group.kind,group.express);g.lineWidth=group.width;g.beginPath();for(let z of group.segments){g.moveTo(X(z.x),Y(z.y));g.lineTo(X(z.x2),Y(z.y2));}g.stroke();}return {level,count};}
 // v120. Keep the sea in course coordinates, independent of the moving MTMAP cache.
 function overviewSeaPath(rings,b){
@@ -2264,7 +2278,7 @@ window.addEventListener('keydown',e=>{
  if(!serverPanel.hidden&&e.key==='Escape'){
   e.preventDefault();setServerMenu(false);serverToggle.focus({preventScroll:true});return
  }
- if(serverPanel.contains(e.target)||e.target===serverToggle&&['Space','Enter'].includes(e.code))return;
+ if(!serverPanel.hidden&&serverPanel.contains(e.target)||e.target===serverToggle&&['Space','Enter'].includes(e.code))return;
  if((e.code==='KeyT'||e.code==='KeyF')&&(e.ctrlKey||e.altKey||e.metaKey))return; if(!controls.has(e.code)){if(shortcut(e))cancelKey(e);return;}
  if(e.target instanceof HTMLInputElement&&!['ShiftLeft','ShiftRight'].includes(e.code))e.target.blur();
  cancelKey(e);
@@ -2273,10 +2287,10 @@ window.addEventListener('keydown',e=>{
  if(!e.repeat){toggleSteer(e.code);if(e.code==='KeyM')setSteerMode(steerModes[(steerModes.indexOf(steerMode)+1)%steerModes.length]);if(e.code in gearMap)shift(gearMap[e.code]);if(e.code==='Enter')enterAction();if(e.code==='Backspace')engineToggle();if(e.code==='KeyN')toggleParking();if(e.code==='KeyT'||e.code==='KeyF')cycleLight(e.code==='KeyT');if(e.code==='KeyP')toggleView();if(e.code==='KeyB')toggleRear();}
 },{capture:true,passive:false});
 window.addEventListener('keyup',e=>{
- if(destDialog.open||book.open||mapLoading||garagePaused||settingsPaused||serverPanel.contains(e.target)||e.target===serverToggle&&['Space','Enter'].includes(e.code))return;
- if(controls.has(e.code)||shortcut(e))cancelKey(e);
  keys.delete(e.code);
  if(e.code==='Enter')pedalHold.brake=pedalHold.throttle=null;
+ if(destDialog.open||book.open||mapLoading||garagePaused||settingsPaused||serverPanel.contains(e.target)||e.target===serverToggle&&['Space','Enter'].includes(e.code))return;
+ if(controls.has(e.code)||shortcut(e))cancelKey(e);
 },{capture:true,passive:false});
 window.addEventListener('blur',clearControls);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearControls()});
@@ -5068,7 +5082,7 @@ function drawCockpit(c){let w=viewW,h=viewH;ctx.save();ctx.setTransform(dpr,0,0,
  }ctx.strokeStyle='#34434b';ctx.lineWidth=R*.16;for(let a of [0,Math.PI,Math.PI/2]){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*R*.88,Math.sin(a)*R*.88);ctx.stroke();}ctx.fillStyle='#202d34';ctx.beginPath();ctx.arc(0,0,R*.29,0,Math.PI*2);ctx.fill();ctx.fillStyle='#64d7c2';ctx.fillRect(-R*.07,-R*1.045,R*.14,R*.09);ctx.restore();
  ctx.restore();
 }
-function drawMini(){const s=courses[mode]?.osmExtras?.streets,el=$('parkingCount'),t=s?'北↑　P '+s.parking.length+'件':'北↑';if(el.textContent!==t)el.textContent=t;drawCourseMini();drawLocalMini();}
+function drawMini(){const s=courses[mode]?.osmExtras?.streets,el=$('parkingCount'),t=s?'北↑　P '+s.parking.length+'件':'北↑';if(el.textContent!==t)el.textContent=t;const now=performance.now();frameTask('overview',now,drawCourseMini,count=>{if(count===1){miniBackground=null;$('courseMap').getContext('2d')?.reset?.();}});frameTask('local-map',now,drawLocalMini,count=>{if(count===1)$('localMap').getContext('2d')?.reset?.();});}
 const flightCanvas=document.createElement('canvas');
 function drawSelectedView(){if(viewMode==='first')drawPerspective();else if(viewMode==='chase')drawChase();else drawTopWorld();}
 function drawWorld(){if(!viewFlight){drawSelectedView();return;}let now=performance.now(),f=viewFlight;if(now>=f.start+f.duration){viewFlight=null;drawSelectedView();return;}let t=flightAmount(now),c=car,cam=blendViewCamera(viewCamera(c,f.from),viewCamera(c,f.to),t,c);renderPerspective(false,false,cam);
@@ -5474,11 +5488,28 @@ $('loadLocalBuildings').onclick=async()=>{let k=mode,d=courses[k];if(osmBusy||!d
 // Runs in a separate worker. Only searchable labels and coordinates survive each block.
 function atlasWorker(){
  const decoder=new TextDecoder(),blocks=[],waiting=new Map();
- let serial=0,paused=false,wake,db,cacheKey,query,run=0,sent=0,progress={},jobs=[],missed=[];
+ const encoder=new TextEncoder();let plainBytes=0,compactAt=0;
+ let serial=0,paused=false,wake,db,cacheKey,query,run=0,sent=0,progress={},jobs=[],missed=[],prepared=false;
  function read(offset,size){
   return new Promise((resolve,reject)=>{
    const id=++serial;waiting.set(id,{resolve,reject});postMessage({id,offset,size})
   })
+ }
+ function preparedRead(url,size){return new Promise((resolve,reject)=>{const id=++serial;waiting.set(id,{resolve,reject});postMessage({id,url,size})})}
+ async function initPrepared(spec){
+  prepared=true;
+  const url=new URL(spec.url);
+  if(url.origin!==self.location.origin)throw Error('検索索引は同一オリジンに配置してね');
+  const r=await fetch(url.href,{cache:'no-cache',mode:'same-origin',redirect:'error',signal:AbortSignal.timeout(30000)});
+  if(!r.ok)throw Error('索引一覧 HTTP '+r.status);
+  const m=await r.json();
+  if(m.format!=='mt-destination-index-v1'||m.mapSize!==spec.size||m.mapIndexHash!==spec.hash||!Array.isArray(m.parts)||m.parts.length>100000)throw Error('索引形式またはコース情報が一致しない');
+  const seen=new Set();
+  jobs=m.parts.map(p=>{
+   if(!p||typeof p.file!=='string'||!/^[a-zA-Z0-9_.-]+\.mtidx$/.test(p.file)||seen.has(p.file)||!Number.isSafeInteger(p.bytes)||p.bytes<1||p.bytes>32*1024*1024||!Number.isSafeInteger(p.raw)||p.raw<1||p.raw>32*1024*1024)throw Error('索引パーツ情報が不正');
+   seen.add(p.file);return {url:new URL(p.file,url).href,size:p.bytes,raw:p.raw};
+  }).reverse();
+  progress={done:0,total:jobs.length,failed:0};report(true);build()
  }
  function openCache(){
   return new Promise(resolve=>{
@@ -5562,12 +5593,13 @@ function atlasWorker(){
   sent=now;postMessage({progress,token:query?.token,rows:query?.rows})
  }
  function match(q,block){
-  if(!q.text||!block.includes(q.terms[0]))return;
+  if(!q.terms.length||!q.terms.some(t=>block.includes(t)))return;
   for(const line of block.split('\n')){
    const cut=line.indexOf('\t'),key=line.slice(0,cut);
-   if(!q.terms.every(t=>key.includes(t)))continue;
-   const [,name,kind,lat,lon]=line.split('\t'),geo=[+lat,+lon],info=destDistance(q.from,geo);
-   const score=(key===q.text?0:key.startsWith(q.text)?1:2)*3+(kind==='地名'?0:kind==='道路'?1:2);
+   const [,name,kind,lat,lon]=line.split('\t');if(!kind)continue;
+   const geo=[+lat,+lon];if(!geo.every(Number.isFinite)||Math.abs(geo[0])>90||Math.abs(geo[1])>180)continue;const score=destMatchScore(key,kind,geo,q.terms);
+   if(!Number.isFinite(score))continue;
+   const info=destDistance(q.from,geo);
    const scale=kind==='道路'?10:2000,id=kind+key+'|'+Math.round(lat*scale)+','+Math.round(lon*scale);
    const last=q.rows[59];
    if(last&&(last.score<score||last.score===score&&last.distance<=info.distance))continue;
@@ -5578,12 +5610,24 @@ function atlasWorker(){
    if(q.rows.length>60)q.rows.pop()
   }
  }
+ async function compact(){
+  // Preserve all searchable data but bound the uncompressed in-memory history.
+  if(typeof CompressionStream!=='function')return;
+  while(plainBytes>48*1024*1024&&compactAt<blocks.length){
+   const i=compactAt++,block=blocks[i];if(typeof block!=='string')continue;
+   try{const stream=new Blob([encoder.encode(block)]).stream().pipeThrough(new CompressionStream('gzip'));
+    const blob=await new Response(stream).blob();blocks[i]=blob;plainBytes-=block.length*2;
+   }catch{break}
+  }
+ }
  async function search(q){
-  query=q;q.rows=[];const end=blocks.length;
+  query=q;q.rows=[];const end=blocks.length;let tick=performance.now();
   if(q.text)for(let i=0;i<end;i++){
    if(query!==q)return;
-   match(q,blocks[i]);
-   if(i%160===159){report();await new Promise(r=>setTimeout(r,0))}
+   const block=blocks[i],value=typeof block==='string'?block:await new Response(block.stream().pipeThrough(new DecompressionStream('gzip'))).text();
+   if(query!==q)return;
+   match(q,value);
+   if(performance.now()-tick>=12){report();await new Promise(r=>setTimeout(r,0));tick=performance.now()}
   }
   if(query===q)report(true)
  }
@@ -5595,44 +5639,59 @@ function atlasWorker(){
     if(paused)await new Promise(r=>wake=r);
     const job=jobs.pop();
     try{
-     const id=job.join('/');let block=await cached(id);
-     if(typeof block!=='string'){block=await makeBlock(job);await cached(id,block)}
-     if(block){blocks.push(block);if(query)match(query,block)}
+     if(prepared){
+      const buf=await preparedRead(job.url,job.size);
+      if(buf.byteLength!==job.size)throw Error('索引サイズ不一致');
+      const bytes=await jpInflate(buf,job.raw);
+      if(bytes.length!==job.raw)throw Error('索引展開サイズ不一致');
+      const block=decoder.decode(bytes);
+      if(query)match(query,block);
+      blocks.push(new Blob([buf]));
+     }else{
+      const id=job.join('/');let block=await cached(id);
+      if(typeof block!=='string'){block=await makeBlock(job);await cached(id,block)}
+      if(block){blocks.push(block);plainBytes+=block.length*2;if(query)match(query,block);await compact()}
+     }
      progress.done++
     }catch(e){missed.push(job);progress.failed=missed.length}
-    report()
+    report();await new Promise(r=>setTimeout(r,25));
    }
    progress.finished=true;report(true)
   }finally{run=0}
  }
  self.onmessage=async({data:m})=>{
   if(m.id){
-   const task=waiting.get(m.id);waiting.delete(m.id);
+   const task=waiting.get(m.id);waiting.delete(m.id);if(!task)return;
    if(m.error)task.reject(Error(m.error));else task.resolve(m.buf)
+  }else if(m.prepared){
+   progress={done:0,total:0,failed:0};
+   try{await initPrepared(m.prepared)}catch(e){postMessage({fatal:String(e.message||e)})}
   }else if(m.init){
-   jobs=m.init;cacheKey=m.cacheKey;progress={done:0,total:jobs.length,failed:0};
+   const c=m.center||{x:0,y:0};
+   jobs=m.init.map(j=>{const [i,k]=j[1].split(',').map(Number),cell=j[0]==='jp'?8000:1000;return {j,dist:Number.isFinite(i+k)?Math.floor(Math.hypot((i+.5)*cell-c.x,(k+.5)*cell-c.y)/cell):Infinity};}).sort((a,b)=>b.dist-a.dist||b.j[2]-a.j[2]).map(v=>v.j);
+   cacheKey=m.cacheKey;progress={done:0,total:jobs.length,failed:0};
    await openCache().catch(()=>{});build()
-  }else if(m.query)search(m.query);
+  }else if(m.query)search(m.query).catch(()=>{if(query===m.query)report(true)});
   else if(m.retry){jobs=missed;missed=[];progress.failed=0;progress.finished=false;build()}
   else {paused=m.paused;if(!paused&&wake){wake();wake=null}}
  }
 }
-let atlas=null,atlasToken=0;
+let atlas=null,atlasToken=0,atlasStartPending=null;
 function atlasDrop(){
- atlas?.worker?.terminate();atlas=null
+ atlas?.controller?.abort();atlas?.worker?.terminate();atlas=null
 }
 function atlasStatus(s){
  const a=s.atlas,p=a?.progress,btn=$('atlasToggle');
- btn.hidden=!a||!!(p?.finished&&!p.failed);
+ btn.hidden=!a||!!(!a.error&&p?.finished&&!p.failed);
  let text='地図全域の地名・道路名・住所';
  if(a){
-  if(a.error){text='検索索引の作成に失敗';btn.textContent='再試行'}
+  if(a.error){text=(a.prepared?'事前作成索引の取得失敗':'検索索引の作成に失敗')+(a.errorDetail?' / '+a.errorDetail:'');btn.textContent='再試行'}
   else if(!a.worker){text='全域の通信量は最大 '+a.size;btn.textContent='全域取得'}
   else if(p?.finished){
-   text=p.failed?'未取得 '+p.failed+' 区画':'全域検索　地名・道路名・住所・施設';
+   text=p.failed?'未取得 '+p.failed+(a.prepared?' パーツ':' 区画'):(a.prepared?'全域検索（事前作成索引）':'全域検索')+'　地名・道路名・住所・施設';
    btn.textContent='再試行'
   }else{
-   text=(a.paused?'索引停止中 ':'全域索引を作成中 ')+(p?Math.floor(100*p.done/Math.max(1,p.total)):0)+'%';
+   text=(a.paused?'索引停止中 ':a.prepared?'事前作成索引を取得中 ':'全域索引を作成中 ')+(p?Math.floor(100*p.done/Math.max(1,p.total)):0)+'%';
    btn.textContent=a.paused?'再開':'一時停止'
   }
  }
@@ -5640,27 +5699,42 @@ function atlasStatus(s){
 }
 function atlasStart(s){
  const a=s.atlas,file=a.file,pack=s.d.chunkPack,jp=s.d.jp;
- const jobs=[];
- if(jp){
+ const jobs=[];a.prepared=!!file.atlasManifest;a.errorDetail='';
+ if(a.prepared){}else if(jp){
   for(const [key,v] of Object.entries(jp.a.meta.groups))jobs.push(['jp',key,...v])
  }else{
   for(const [key,v] of Object.entries(pack.index.roadTiles||{}))jobs.push(['road',key,...v]);
   for(const [key,v] of Object.entries(pack.index.chunks||{}))jobs.push(['chunk',key,...v])
  }
- jobs.sort((x,y)=>y[2]-x[2]);
- const code=[destKey,destDistance,jpInflate,jpValid].map(f=>f.toString()).join('\n')+'\n('+atlasWorker.toString()+')()';
+ const center=jp?jpGlobal(jp.o,car.x,car.y):car;
+ // Sort once in the worker using precomputed distances, not in the driving frame.
+ const code='let destinationAreas;\n'+[destKey,destMatchScore,destinationArea,buildDestinationAreas,destDistance,jpInflate,jpValid].map(f=>f.toString()).join('\n')+'\n('+atlasWorker.toString()+')()';
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
- a.error=false;a.paused=false;a.progress=null;
+ a.error=false;a.paused=false;a.progress=null;a.controller?.abort();a.controller=new AbortController();
  try{a.worker=new Worker(url)}catch{a.error=true;atlasStatus(s);return}finally{URL.revokeObjectURL(url)}
  const currentWorker=a.worker;
- a.worker.onerror=()=>{if(a.worker!==currentWorker)return;a.error=true;a.worker.terminate();a.worker=null;if(destSession?.atlas===a)atlasStatus(destSession)};
+ const fail=reason=>{if(a.worker!==currentWorker)return;a.error=true;a.errorDetail=reason||'';a.controller.abort();a.worker.terminate();a.worker=null;if(destSession?.atlas===a)atlasStatus(destSession)};
+ a.worker.onerror=e=>fail(e.message);
  a.worker.onmessage=async({data:m})=>{
   if(atlas!==a||currentWorker!==a.worker)return;
+  if(m.fatal){fail(m.fatal);return;}
   if(m.id){
    const w=a.worker;
    try{
-    if(!jpValid(m.offset,m.size,file.size)||m.size>128e6)throw Error('索引範囲外');
-    const buf=await file.slice(m.offset,m.offset+m.size).arrayBuffer();
+    if(m.url){if(!a.prepared||new URL(m.url).origin!==location.origin||!Number.isSafeInteger(m.size)||m.size<1||m.size>32*1024*1024)throw Error('索引パーツ範囲外');}else if(a.prepared||!jpValid(m.offset,m.size,file.size)||m.size>128e6)throw Error('索引範囲外');
+    // During driving-window swaps, yield the shared file/network to physics first.
+    while(atlas===a&&w===a.worker&&(mapLoading||destBusy||courses[mode]?.jp?.a.job||courses[mode]?.chunkPack?.loading||courses[mode]?.chunkPack?.moving))await new Promise(r=>setTimeout(r,90));
+    if(atlas!==a||w!==a.worker)return;
+    let buf;
+    if(m.url){
+     const controller=new AbortController(),abort=()=>controller.abort(),timer=setTimeout(abort,90000);
+     a.controller.signal.addEventListener('abort',abort,{once:true});
+     try{const response=await fetch(m.url,{cache:'default',mode:'same-origin',redirect:'error',signal:controller.signal});if(!response.ok)throw Error('索引 HTTP '+response.status);
+      if(response.body){const reader=response.body.getReader(),out=new Uint8Array(m.size);let n=0;try{for(;;){const q=await reader.read();if(q.done)break;if(n+q.value.byteLength>out.length){await reader.cancel();throw Error('索引サイズ超過');}out.set(q.value,n);n+=q.value.byteLength;}if(n!==out.length)throw Error('索引サイズ不一致');buf=out.buffer;}finally{reader.releaseLock()}}
+      else buf=await response.arrayBuffer();
+     }
+     finally{clearTimeout(timer);a.controller.signal.removeEventListener('abort',abort)}
+    }else buf=await file.slice(m.offset,m.offset+m.size).arrayBuffer();
     if(buf.byteLength!==m.size)throw Error('データ不足');
     if(atlas===a&&w===a.worker)w.postMessage({id:m.id,buf},[buf])
    }catch(e){if(atlas===a&&w===a.worker)w.postMessage({id:m.id,error:e.message})}
@@ -5683,25 +5757,41 @@ function atlasStart(s){
   else if(cur.lastQuery&&sig)$('destStatus').textContent='候補を更新　検索欄で Enter を押して再表示'
  };
  const stamp=file.searchStamp||file.lastModified;
- a.worker.postMessage({init:jobs,cacheKey:!file.remote&&stamp?JSON.stringify([file.name,file.size,stamp]):null});
+ if(a.prepared){
+  try{const u=new URL(file.atlasManifest,serverCourseRoot);if(u.origin!==location.origin||u.hash)throw Error('検索索引のパスが不正');a.worker.postMessage({prepared:{url:u.href,size:file.size,hash:file.atlasHash}})}
+  catch(e){fail(e.message)}
+ }else a.worker.postMessage({init:jobs,center:{x:center.x,y:center.y},cacheKey:!file.remote&&stamp?JSON.stringify([file.name,file.size,stamp]):null});
  s.lastQuery=null;atlasStatus(s)
 }
 function atlasAttach(s){
- const file=s.d.chunkPack?.file;
+ const file=s.d.jp?.a.file||s.d.chunkPack?.file;
  if(atlas&&file!==atlas.file)atlasDrop();
  if(file){
   atlas??={file,size:file.size>1e9?(file.size/1e9).toFixed(2)+' GB':Math.ceil(file.size/1e6)+' MB'};
   s.atlas=atlas;
-  if(!file.remote&&!atlas.worker&&!atlas.error)atlasStart(s)
+  if(!atlas.worker&&!atlas.error)atlasStart(s)
  }
  atlasStatus(s)
+}
+function atlasAutoStart(){
+ if(mapLoading||osmBusy)return;
+ const d=courses[mode],file=d?.jp?.a.file||d?.chunkPack?.file;
+ if(!file){if(atlas)atlasDrop();return;}
+ if(atlas?.file===file)return;
+ // Defer construction (and large job metadata) outside the frame.
+ if(atlasStartPending===file)return;
+ atlasStartPending=file;
+ setTimeout(()=>{if(atlasStartPending!==file)return;atlasStartPending=null;
+  const current=courses[mode];if(mapLoading||osmBusy||(current?.jp?.a.file||current?.chunkPack?.file)!==file||atlas?.file===file)return;
+  try{atlasAttach({d:current})}catch(e){console.warn('全域索引',e);if(atlas)atlas.error=true;}
+ },0);
 }
 function atlasQuery(s){
  const worker=s.atlas?.worker,raw=destInput.value.trim();
  if(!worker||s.lastQuery===raw)return;
  s.extra=null;s.sig=null;s.lastQuery=raw;s.token=++atlasToken;
  const text=destKey(raw);
- worker.postMessage({query:{token:s.token,from:s.from,text,terms:raw.split(/\s+/).map(destKey).filter(Boolean)}})
+ worker.postMessage({query:{token:s.token,from:s.from,text,terms:destTerms(raw)}})
 }
 $('atlasToggle').onclick=()=>{
  const s=destSession,a=s?.atlas;
@@ -5716,6 +5806,18 @@ const destDialog=$('destDialog'),destInput=$('destInput'),destList=$('destList')
 let destSession=null,destTimer,destBusy=false;
 function destKey(s){
  return String(s).normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・]+/g,'')
+}
+function destTerms(raw){return [...new Set(String(raw).normalize('NFKC').trim().split(/\s+/u).map(destKey).filter(Boolean))];}
+function destMatchScore(key,kind,geo,terms){
+ if(!terms.length)return 0;
+ const category=destKey(kind),nameTerms=terms.filter(t=>key.includes(t));
+ const missing=terms.filter(t=>!key.includes(t)&&category!==t);
+ // Require at least one searchable name/type term, so a locality alone does not
+ // flood the list with unrelated buildings and addresses in that locality.
+ if(!nameTerms.length&&!terms.includes(category))return Infinity;
+ if(missing.length&&!destinationArea(geo,missing))return Infinity;
+ const joint=terms.join(''),base=nameTerms.length===terms.length?(key===joint?0:key.startsWith(joint)?1:2):nameTerms.length?3:4;
+ return base*4+(kind==='地名'?0:kind==='道路'?1:kind==='施設'?2:3);
 }
 function destPoint(d,x,y){
  return d.jp?jpGlobal(d.jp.o,x,y):{x,y}
@@ -5737,22 +5839,22 @@ function destInside(s,p){
 function destAdd(s,name,kind,p){
  if(typeof name!=='string'||!name.trim()||!destInside(s,p))return;
  const key=destKey(name),geo=destGeo(s.d,p),info=destDistance(s.from,geo);
- const size=kind==='道路'?10000:50,id=kind+'|'+key+'|'+Math.round(p.x/size)+','+Math.round(p.y/size);
+ const size=kind==='道路'?2000:50,id=kind+'|'+key+'|'+Math.round(p.x/size)+','+Math.round(p.y/size);
  const old=s.index.get(id);
- if(!old||old.distance>info.distance)s.index.set(id,{name,key,kind,geo,...p,...info})
+ if(!old||old.distance>info.distance)s.index.set(id,{id,name,key,kind,geo,...p,...info})
 }
 async function destIndex(s){
  const d=s.d;
  let n=0;
- for(const [items,kind,globalPos] of [[d.jp?.a.labels.guidePlaces,'地名',true],[d.guidePlaces,'地名'],[d.addresses,'住所'],[d.segments,'道路']]){
+ for(const [items,kind,globalPos] of [[d.jp?.a.labels.guidePlaces,'地名',true],[d.guidePlaces,'地名'],[d.addresses,'住所'],[d.segments,'道路'],[d.osmExtras?.mapPOIs,'施設'],[d.railways?.stations,'施設'],[d.buildings,'施設']]){
   for(const p of items||[]){
    if(++n%2500===0){
     if(n===2500&&!s.selected&&destSession===s)destRender();
     await new Promise(r=>setTimeout(r,0));
     if(destSession!==s)return
    }
-   const name=kind==='住所'?p.label:p.name;
-   if(!name||/^(名称なし|無名道路|街路|道路)$/.test(name))continue;
+   const name=kind==='住所'?p.label:p.name||((kind==='施設')?mapLabelTag(p.tags):'');
+   if(!name||/^(名称なし|無名道路|街路|道路|駅)$/.test(name))continue;
    const point=globalPos?{x:p.x,y:p.y}:kind==='道路'?destPoint(d,p.x+p.dx/2,p.y+p.dy/2):destPoint(d,p.x,p.y);
    destAdd(s,name,kind,point)
   }
@@ -5769,22 +5871,25 @@ function destMatches(s,raw){
   return {rows:[{...p,geo,kind:'座標',name:'指定した地点',...destDistance(s.from,geo)}],status:'座標指定'}
  }
  let rows=[],count=0;
- const terms=text.split(/\s+/).map(destKey).filter(Boolean);
+ const terms=destTerms(text),matched=new Set();
  const order=(a,b)=>a.score-b.score||a.distance-b.distance;
  function* candidates(){
   yield* s.index.values();
-  if(s.extra)for(const [id,p] of s.extra)if(!s.index.has(id))yield p
+  if(s.extra)yield* s.extra.values()
  }
  for(const p of candidates()){
-  if(q&&!terms.every(t=>p.key.includes(t)))continue;
-  count++;
-  const score=q?(p.key===q?0:p.key.startsWith(q)?1:2)*3+(p.kind==='地名'?0:p.kind==='道路'?1:2):0;
+  const score=destMatchScore(p.key,p.kind,p.geo,terms);
+  if(!Number.isFinite(score))continue;
+  const id=p.id||p.kind+'|'+p.key+'|'+p.geo.join(',');
+  if(!matched.has(id)){matched.add(id);count++;}
+  const old=rows.findIndex(r=>r.resultId===id);
+  if(old>=0){if(order({score,distance:p.distance},rows[old])>=0)continue;rows.splice(old,1);}
   if(rows.length===30&&order({score,distance:p.distance},rows[29])>=0)continue;
-  rows.push({...p,score});rows.sort(order);if(rows.length>30)rows.pop()
+  rows.push({...p,resultId:id,score});rows.sort(order);if(rows.length>30)rows.pop()
  }
  const indexing=s.atlas&&(!s.atlas.progress?.finished||s.atlas.progress.failed);
- const status=!count?(indexing?'現在の索引に候補なし':s.ready?'候補なし　短い地名や緯度・経度で試してね':'検索の準備中…'):!q?'現在地に近い候補':(count>30?'上位30件を表示':count+'件');
- return {rows,status}
+ const status=!count?(indexing?'現在の索引に候補なし':s.ready?'候補なし　短い地名や緯度・経度で試してね':'検索の準備中…'):!terms.length?'現在地に近い候補':(count>30?'上位30件を表示':count+'件');
+ return {rows,status:status+(terms.length>1?' / AND '+terms.length+'条件':'')}
 }
 // 2025 MLIT N03 via Kyodo japan-choropleth (CC BY 4.0).
 // The stream contains delta-encoded 1e-5 degree rings, including holes.
@@ -5820,12 +5925,13 @@ function buildDestinationAreas(){
  }
  return grid
 }
-function destinationArea([lat,lon]){
+function destinationArea([lat,lon],terms=null){
  if(!Number.isFinite(lat)||!Number.isFinite(lon))return '';
  destinationAreas??=buildDestinationAreas();
  const x=lon*1e5,y=lat*1e5,key=Math.floor(x/10000)*1000+Math.floor(y/10000);
  for(const p of destinationAreas.get(key)||[]){
   if(x<p.minX||x>p.maxX||y<p.minY||y>p.maxY)continue;
+  if(terms?.length&&!terms.every(t=>(p.searchKey??=destKey(p.label)).includes(t)))continue;
   let inside=false;
   for(const ring of p.rings){
    for(let i=0,j=ring.length-2;i<ring.length;j=i,i+=2){
@@ -5863,7 +5969,7 @@ function destRender(){
  $('destGo').disabled=true;$('destSelection').textContent='候補を選んでね';$('destSelection').title='';
  for(const p of rows){
   const btn=document.createElement('button'),name=document.createElement('strong'),kind=document.createElement('span'),sub=document.createElement('small');
-  btn.type='button';btn.setAttribute('aria-pressed','false');
+  btn.type='button';btn.className='dest-'+({'地名':'place','道路':'road','施設':'facility','住所':'address','座標':'coordinate'}[p.kind]||'place');btn.setAttribute('aria-pressed','false');
   name.textContent=p.name;kind.textContent=p.kind;sub.textContent=p.detail+'　 ·　'+p.geo.map(v=>v.toFixed(5)).join(', ');
   const region=document.createElement('small');
   region.className='destRegion';region.textContent=destinationRegion(s,p);
@@ -5891,7 +5997,7 @@ $('destOpen').onclick=()=>{
 };
 destInput.oninput=()=>{
  clearTimeout(destTimer);$('destGo').disabled=true;destList.replaceChildren();
- if(destSession){destSession.selected=null;destSession.token=++atlasToken;destSession.lastQuery=null}
+ if(destSession){destSession.selected=null;destSession.token=++atlasToken;destSession.lastQuery=null;destSession.extra=null;destSession.sig=null}
  $('destSelection').textContent='候補を選んでね';$('destSelection').title='';
  destTimer=setTimeout(destRender,100)
 };
@@ -5899,34 +6005,41 @@ destInput.onkeydown=e=>{
  if(e.isComposing||!['Enter','ArrowDown'].includes(e.key))return;
  e.preventDefault();clearTimeout(destTimer);destRender();destList.firstElementChild?.focus()
 };
-$('destClose').onclick=()=>destDialog.close();
-destDialog.oncancel=e=>{if(destBusy)e.preventDefault()};
+function destCancelMove(){
+ if(!destBusy)return;
+ jumpSequence++;const d=courses[mode];if(d?.jp?.a.job?.kind==='jump'){jpCancel(d.jp.a);d.jp.a.phase='';jpHUD(d);}
+ destBusy=false;destList.inert=false;destInput.disabled=false;$('destGo').disabled=true;$('destClose').textContent='閉じる';
+}
+$('destClose').onclick=()=>{destCancelMove();destDialog.close();};
+destDialog.oncancel=()=>{destCancelMove()};
 destDialog.onclose=()=>{
  clearTimeout(destTimer);const now=performance.now();
  if(viewFlight&&destSession)viewFlight.start+=now-destSession.start;
  if(chaseTrack)chaseTrack.time=now;
+ if(destSession?.atlas?.worker)destSession.atlas.worker.postMessage({query:{token:++atlasToken,from:destSession.from,text:'',terms:[]}});
  destSession=null;destList.replaceChildren();last=now;accumulator=0;clearControls();$('destOpen').blur()
 };
 $('destGo').onclick=async()=>{
  const s=destSession,p=s?.selected,d=courses[mode];
  if(!p||destBusy)return;
  if(d!==s.d||Math.hypot(car.v,car.u)>.3){$('destStatus').textContent='地図か車両の状態が変わったよ　検索を開き直してね';return}
- destBusy=true;destInput.disabled=$('destGo').disabled=$('destClose').disabled=true;
+ destBusy=true;destInput.disabled=$('destGo').disabled=true;$('destClose').textContent='移動を中止';
  clearTimeout(destTimer);destList.inert=true;$('destStatus').textContent='周辺の道路を読み込み中…';
  try{
   const ok=d.jp?await jpMove(d,p,true,5/3000):await jumpToRoad(p.x,p.y);
+  if(destSession!==s||!destBusy)return;
   if(ok){
    const t=overviewTransform(),pos=destPoint(t.d,car.x,car.y);
    t.o.cx=pos.x;t.o.cy=pos.y;t.o.zoom=Math.max(1,t.w/(t.base*3000));
    miniBackground=null;destDialog.close();say(p.name+' 付近から再出発')
   }else $('destStatus').textContent=d.jp?.a.phase||'移動できなかったよ　別の地点を選んでね'
- }catch(err){$('destStatus').textContent='移動中止　'+err.message}
- finally{destBusy=false;destList.inert=false;destInput.disabled=$('destGo').disabled=$('destClose').disabled=false}
+ }catch(err){if(destSession===s&&destBusy)$('destStatus').textContent='移動中止　'+err.message}
+ finally{if(destSession===s){destBusy=false;destList.inert=false;destInput.disabled=false;$('destGo').disabled=!s.selected;$('destClose').textContent='閉じる'}}
 };
 
 const overviewCanvas=$('courseMap');let mapDrag=null,mapDragged=false;
 overviewCanvas.addEventListener('wheel',e=>{e.preventDefault();let t=overviewTransform(),p=overviewPoint(e,t),{o,w,h,scale,base}=t,wx=o.cx+(p.x-w/2)/scale,wy=o.cy+(p.y-h/2)/scale;let delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?240:1);o.zoom=clamp(o.zoom*Math.exp(-clamp(delta,-240,240)*.003),1,Math.max(1,w/(base*80)));o.cx=wx-(p.x-w/2)/(base*o.zoom);o.cy=wy-(p.y-h/2)/(base*o.zoom);clampOverview(t);miniBackground=null;},{passive:false});
-overviewCanvas.addEventListener('pointerdown',e=>{if(e.button!==0||overviewFollowing())return;let t=overviewTransform(),p=overviewPoint(e,t);mapDragged=false;mapDrag={id:e.pointerId,x:p.x,y:p.y,cx:t.o.cx,cy:t.o.cy};overviewCanvas.setPointerCapture(e.pointerId);});
+overviewCanvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;document.activeElement?.blur();if(overviewFollowing())return;let t=overviewTransform(),p=overviewPoint(e,t);mapDragged=false;mapDrag={id:e.pointerId,x:p.x,y:p.y,cx:t.o.cx,cy:t.o.cy};overviewCanvas.setPointerCapture(e.pointerId);});
 overviewCanvas.addEventListener('pointermove',e=>{if(!mapDrag||mapDrag.id!==e.pointerId||overviewFollowing())return;let t=overviewTransform(),p=overviewPoint(e,t),dx=p.x-mapDrag.x,dy=p.y-mapDrag.y;if(Math.hypot(dx,dy)>5)mapDragged=true;if(!mapDragged)return;overviewCanvas.classList.add('dragging');t.o.cx=mapDrag.cx-dx/t.scale;t.o.cy=mapDrag.cy-dy/t.scale;clampOverview(t);miniBackground=null;});
 function endOverviewDrag(e){if(mapDrag?.id!==e.pointerId)return;mapDrag=null;overviewCanvas.classList.remove('dragging');}
 overviewCanvas.addEventListener('pointerup',endOverviewDrag);overviewCanvas.addEventListener('pointercancel',e=>{mapDragged=true;endOverviewDrag(e);});overviewCanvas.addEventListener('lostpointercapture',endOverviewDrag);
@@ -6052,7 +6165,7 @@ function syncServerCourseControls(){
  $('serverCourseName').disabled=!serverCoursesAvailable||osmBusy;
  $('serverCourseLoad').disabled=!serverCoursesAvailable||osmBusy||!isMapName($('serverCourseName').value);
 }
-let courseForestPaths=new Map(), courseForestDefault=null;
+let courseForestPaths=new Map(), courseForestDefault=null,courseAtlasPaths=new Map();
 function courseForestRoot(path){
  if(typeof path!=='string'||!path.trim())return null;
  const u=new URL(path.trim().replace(/\/?$/,'/'),serverCourseRoot);
@@ -6073,9 +6186,9 @@ async function refreshServerCourses(){
   let r=await fetch(new URL('index.json',serverCourseRoot),{cache:'no-store',mode:'same-origin',redirect:'error',signal:AbortSignal.timeout(15000)});
   if(!r.ok)throw Error('HTTP '+r.status);
   let data=await r.json();if(!Array.isArray(data.courses))throw Error('index.json の形式が不正');
-  courseForestPaths=new Map();courseForestDefault=data.forest??null;
+  courseForestPaths=new Map();courseAtlasPaths=new Map();courseForestDefault=data.forest??null;
   let saved=$('serverCourseName').value,seen=new Set(),options=[new Option('コースを選択','')];
-  for(let v of data.courses){let item=typeof v==='string'?{file:v}:v;if(!item||!isMapName(item.file)||seen.has(item.file))continue;seen.add(item.file);if(typeof item.forest==='string')courseForestPaths.set(item.file,item.forest);let label=typeof item.name==='string'&&item.name?item.name:item.file;options.push(new Option(label+(Number.isFinite(item.size)&&item.size>=0?' / '+(item.size/1e6).toFixed(1)+' MB':''),item.file));}
+  for(let v of data.courses){let item=typeof v==='string'?{file:v}:v;if(!item||!isMapName(item.file)||seen.has(item.file))continue;seen.add(item.file);if(typeof item.forest==='string')courseForestPaths.set(item.file,item.forest);if(typeof item.searchIndex==='string'&&item.searchIndex.trim())courseAtlasPaths.set(item.file,item.searchIndex.trim());let label=typeof item.name==='string'&&item.name?item.name:item.file;options.push(new Option(label+(Number.isFinite(item.size)&&item.size>=0?' / '+(item.size/1e6).toFixed(1)+' MB':''),item.file));}
   select.replaceChildren(...options);select.value=seen.has(saved)?saved:'';
   serverCourseStatus(seen.size?seen.size+'件のコース / 選択して読み込み':'courses フォルダに MTMAP がない / 一覧更新またはファイル名を直接入力');
  }catch(e){select.replaceChildren(new Option('コースを選択',''));serverCourseStatus('一覧取得不可（'+e.message+'）/ ファイル名を直接入力して読み込める',true);}
@@ -6400,6 +6513,7 @@ async function jpBody(a,i,j,alive){
  if(buf.byteLength!==size)throw Error('走行区画が不足 '+key);
  const b={buf,raw,x:g.i*8000,y:g.j*8000};
  if(!a.closed&&alive()){
+  if(a.bodies.has(key))a.bodyBytes-=a.bodies.get(key).buf.byteLength;
   a.bodies.set(key,b);a.bodyBytes+=size;
   while(a.bodies.size>28||a.bodyBytes>32000000){
    const k=a.bodies.keys().next().value;
@@ -6813,18 +6927,19 @@ function jpInspect(a,x,y,w,h,s){
 }
 function jpMapWater(g,a,t){
  const {o,w,h,scale:s,X,Y}=t,span=Math.max(w,h)/s;
- if(span>60000)return;
+ if(span>24000){a.mapWaterWanted=[];return;}
  const cache=a.mapWaterCache??=new Map();
  const keys=[];for(let i=Math.floor((o.cx-w/2/s)/1000);i<=Math.floor((o.cx+w/2/s)/1000);i++)for(let j=Math.floor((o.cy-h/2/s)/1000);j<=Math.floor((o.cy+h/2/s)/1000);j++)if(Object.hasOwn(a.meta.groups,jpKey(Math.floor(i/8),Math.floor(j/8))))keys.push({i,j,k:jpKey(i,j)});
  keys.sort((u,v)=>Math.hypot(u.i*1000-o.cx,u.j*1000-o.cy)-Math.hypot(v.i*1000-o.cx,v.j*1000-o.cy));
- a.mapWaterWanted=keys;
+ a.mapWaterWanted=keys.slice(0,676);
  for(const {i,j,k} of keys){const cv=cache.get(k);if(cv)g.drawImage(cv,X(i*1000),Y(j*1000),1000*s,1000*s);}
  if(a.mapWaterBusy)return;a.mapWaterBusy=true;
  (async()=>{try{for(let n=0;n<12;n++){
   const u=a.mapWaterWanted.find(v=>!cache.has(v.k));if(!u||a.closed)break;
-  const {i,j,k}=u,cv=document.createElement('canvas');cv.width=cv.height=128;
-  try{const b=await jpBody(a,i,j,()=>!a.closed);if(b){const raw=await jpInflate(b.buf,b.raw),tiles=[];for(const line of new TextDecoder().decode(raw).split('\n')){if(!/^\s*\[\s*"w"/.test(line))continue;const [,xy]=JSON.parse(line);tiles.push({xy});}paintWaterMap(cv.getContext('2d'),tiles,x=>(b.x+x*.01-i*1000)*.128,y=>(b.y+y*.01-j*1000)*.128,mapWaterColor);}}catch(e){console.warn('全国地図水域',e);break;}
-  cache.set(k,cv);if(cache.size>5000){const wanted=new Set(a.mapWaterWanted.map(v=>v.k));for(const key of cache.keys())if(!wanted.has(key)){cache.delete(key);break;}}
+  const {i,j,k}=u,cv=document.createElement('canvas');cv.width=cv.height=64;
+  try{const b=await jpBody(a,i,j,()=>!a.closed);if(b){const raw=await jpInflate(b.buf,b.raw),tiles=[];for(const line of new TextDecoder().decode(raw).split('\n')){if(!/^\s*\[\s*"w"/.test(line))continue;const [,xy]=JSON.parse(line);tiles.push({xy});}paintWaterMap(cv.getContext('2d'),tiles,x=>(b.x+x*.01-i*1000)*.064,y=>(b.y+y*.01-j*1000)*.064,mapWaterColor);}}catch(e){console.warn('全国地図水域',e);break;}
+  cache.set(k,cv);if(cache.size>700){const wanted=new Set(a.mapWaterWanted.map(v=>v.k));for(const key of cache.keys())if(!wanted.has(key)){const old=cache.get(key);cache.delete(key);old.width=old.height=1;break;}}
+  await new Promise(r=>setTimeout(r,20));
  }}finally{a.mapWaterBusy=false;}})();
 }
 // View-only detail tiles: read the on-disk map, never build or replace the driving network.
@@ -7072,8 +7187,10 @@ function jpDraw(t){
  miniBackground={mode,data:d,cv,zoom:o.zoom,scale:s,cx:o.cx,cy:o.cy,jp:true}
 }
 
+// Fingerprint the exact logical MTMAP trailer index independent of part names.
+function atlasMapHash(text){let h=2166136261;for(const byte of new TextEncoder().encode(text))h=Math.imul(h^byte,16777619);return (h>>>0).toString(16).padStart(8,'0');}
 async function openChunkPack(file){
- if(file.size<16)throw Error('MTMAPの形式が不正');let tail=await file.slice(file.size-16).arrayBuffer(),magic=new TextDecoder().decode(tail.slice(8));if(magic!=='MTMAP001'&&magic!=='MTMAP002')throw Error('MTMAPの形式が不正');let len=Number(new DataView(tail).getBigUint64(0,true));if(!Number.isSafeInteger(len)||len<=0||len>16000000||len>file.size-16)throw Error('MTMAPインデックスが不正');let end=file.size-16-len,index=JSON.parse(await file.slice(end,end+len).text());if(magic==='MTMAP002')return jpOpen(file,index,end);if(index.version!==1||index.cell!==1000||!Array.isArray(index.base)||!index.chunks||typeof index.chunks!=='object')throw Error('MTMAPバージョンが不正');
+ if(file.size<16)throw Error('MTMAPの形式が不正');let tail=await file.slice(file.size-16).arrayBuffer(),magic=new TextDecoder().decode(tail.slice(8));if(magic!=='MTMAP001'&&magic!=='MTMAP002')throw Error('MTMAPの形式が不正');let len=Number(new DataView(tail).getBigUint64(0,true));if(!Number.isSafeInteger(len)||len<=0||len>16000000||len>file.size-16)throw Error('MTMAPインデックスが不正');let end=file.size-16-len,indexText=await file.slice(end,end+len).text(),index=JSON.parse(indexText);file.atlasHash=atlasMapHash(indexText);if(magic==='MTMAP002')return jpOpen(file,index,end);if(index.version!==1||index.cell!==1000||!Array.isArray(index.base)||!index.chunks||typeof index.chunks!=='object')throw Error('MTMAPバージョンが不正');
  let valid=(off,size)=>Number.isSafeInteger(off)&&Number.isSafeInteger(size)&&off>=0&&size>=0&&off+size<=end;let base=index.base.map(v=>{if(!valid(v.offset,v.size)||typeof v.name!=='string')throw Error('MTMAP基本データが不正');let part=file.slice(v.offset,v.offset+v.size);if(file.remote||file.virtual){part.name=v.name;return part;}return new File([part],v.name,{type:'application/json'});});for(let [key,v] of Object.entries(index.chunks)){if(!/^-?\d+,-?\d+$/.test(key)||!Array.isArray(v)||v.length!==2||!valid(...v))throw Error('MTMAP区画が不正');}if(!base.length)throw Error('道路データがない');return {file,index,base,totalChunks:Object.keys(index.chunks).length,cache:new Map(),loading:false,signature:'',error:'',baseAddresses:[]};
 }
 function chunkKeys(pack,x,y,r){let keys=[];for(let i=Math.floor((x-r)/1000);i<=Math.floor((x+r)/1000);i++)for(let j=Math.floor((y-r)/1000);j<=Math.floor((y+r)/1000);j++){let k=i+','+j;if(Object.hasOwn(pack.index.chunks,k))keys.push(k);}return keys;}
@@ -7279,28 +7396,31 @@ function unpackNetwork(objects,m){
 }
 function threadRequest(worker,task,alive,report){
  return new Promise((resolve,reject)=>{
-  const objects=[];let offset=0;
+  const objects=[];let offset=0,settled=false,lastActivity=performance.now();
+  const finish=(ok,value)=>{if(settled)return;settled=true;clearInterval(watch);ok?resolve(value):reject(value)};
+  const watch=setInterval(()=>{if(!alive())finish(false,Error('コース変更'));else if(performance.now()-lastActivity>90000)finish(false,Error('地図処理の応答待ちタイムアウト'))},1000);
   const {roads,...payload}=task;
   function push(){
    if(roads&&offset<roads.length){
     worker.postMessage({seed:roads.slice(offset,offset+600)});offset+=600
    }else worker.postMessage(payload)
   }
-  worker.onerror=e=>reject(Error(e.message||'Workerの起動失敗'));
-  worker.onmessageerror=()=>reject(Error('地図転送エラー'));
+  worker.onerror=e=>finish(false,Error(e.message||'Workerの起動失敗'));
+  worker.onmessageerror=()=>finish(false,Error('地図転送エラー'));
   worker.onmessage=({data:m})=>{
+   if(settled)return;lastActivity=performance.now();
    try{
     if(!alive())throw Error('コース変更');
     if(m.error)throw Error(m.error);
-    if(m.tile)return resolve(m.tile);
+    if(m.tile)return finish(true,m.tile);
     if(m.seeded)return push();
     if(m.phase)return report(m.phase);
-    if(m.done)return resolve(objects[0]);
+    if(m.done)return finish(true,objects[0]);
     unpackNetwork(objects,m);
     worker.postMessage({more:true})
-   }catch(e){reject(e)}
+   }catch(e){finish(false,e)}
   };
-  push()
+  try{push()}catch(e){finish(false,e)}
  })
 }
 async function prepareServerNetwork(initial,def,p,alive,report,windowFiles=null){
@@ -7391,7 +7511,7 @@ async function importMapFiles(files,openRemote=null,serverName=null){
  const k='wideCustom',previous=courseDefs[k];let d={...previous,name:serverName?serverName.replace(/\.mtmap$/i,''):'任意範囲・外部JSON'};osmBusy=true;syncServerCourseControls();$('importOSM').disabled=true;$('importOSM').textContent='読み込み中…';
  importStatus((serverName?'サーバーからMTMAPを読み込み中…':'地図読み込み中…')+' '+files.length+'ファイル');if(serverName)serverCourseStatus(serverName+' / 読み込み中…');
  try{
-  mapLoadOpen(files);await loadYield();if(openRemote)files=[await openRemote()];else files=groupMapParts(files);
+  mapLoadOpen(files);await loadYield();if(openRemote){files=[await openRemote()];files[0].atlasManifest=courseAtlasPaths.get(serverName)||null;}else files=groupMapParts(files);
   let pack=null;if(files.some(f=>/\.mtmap$/i.test(f.name))){if(files.length!==1)throw Error('MTMAPは1コース分の全パーツを選択して');pack=await openChunkPack(files[0]);}const streaming=!!(serverName&&pack?.file.remote);
   if(pack?.japan){await jpImport(pack,serverName);if(serverName)await loadCourseForest(serverName);return}
   if(streaming)pack.blobs=new Map();
@@ -7449,7 +7569,48 @@ function updateAddress(now=performance.now()){if(now-lastAddressTick<250)return;
 $('addressCoords').textContent=(d.imported?'座標 ':'参考座標 ')+p.lat.toFixed(5)+'°N / '+p.lon.toFixed(5)+'°E';$('positionLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.lat.toFixed(6)+','+p.lon.toFixed(6));let label=k==='wideCustom'?'住所データなし':cityNames[k],meta=d.imported?'OSM道路座標':'近似マップ / 参考位置';if(!inside){label='地図範囲外';meta='住所取得対象外';}else{if(near){label='近隣住所：'+near.label;meta+=' / OSM住所点まで約'+Math.round(near.dist)+'m';}if($('onlineAddress').checked){let moved=a.lastPoint?Math.hypot(car.x-a.lastPoint.x,car.y-a.lastPoint.y):Infinity;if(!a.pending&&now-a.lastAttempt>=15000&&(!a.lastPoint||moved>=100||a.error&&now-a.lastAttempt>=60000))lookupAddress(k,p,car.x,car.y);if(a.result){let delta=Math.hypot(car.x-a.result.x,car.y-a.result.y);if(delta<=150){label=(d.imported?'':'参考：')+a.result.label;meta='国土地理院 / 町丁目（取得地点から約'+Math.round(delta)+'m）'+(d.imported?'':' / 近似位置');}}if(a.pending)meta+=' / 更新中';else if(a.error)meta+=' / '+a.error;else if(!a.result)meta+=' / 更新待ち';}}
 $('addressHud').textContent=label;$('addressMeta').textContent=meta;}
 let lastUIFrame=-Infinity,lastMapFrame=-Infinity,lastMapCourse=null,lastWorldFrame=-Infinity;let perfStart=performance.now(),perfFrames=0;
-function frame(now){if(destDialog.open||book.open||mapLoading||garagePaused||settingsPaused){last=now;accumulator=0;lastUIFrame=lastMapFrame=lastWorldFrame=-Infinity;requestAnimationFrame(frame);return;}let elapsed=Math.min(.09,(now-last)/1000);last=now;if(tickChunks(now))accumulator+=elapsed;else accumulator=0;while(accumulator>=1/720){step(1/720);accumulator-=1/720;}if(now-lastUIFrame>=(ultra?66:33)){updateUI();lastUIFrame=now;}updateAudio();if(!ultra||viewFlight||now-lastWorldFrame>=(renderCostEMA>28?32:15)){let t=performance.now();drawWorld();perfFrames++;lastWorldFrame=now;renderCostEMA=renderCostEMA*.88+Math.min(250,performance.now()-t)*.12;}if(now-lastMapFrame>=(ultra?250:100)||lastMapCourse!==courses[mode]||!miniBackground){drawMini();lastMapFrame=now;lastMapCourse=courses[mode];}updateAddress(now);if(now-perfStart>=1000){$('perfHud').textContent=`${Math.round(perfFrames*1000/(now-perfStart))} FPS / ${depthRenderer?'WebGL':'CPU'} / ${ultra?'超軽量':'標準'}`;perfStart=now;perfFrames=0;}requestAnimationFrame(frame);}function garageFormat(k,v){let unit=garageSpecs.find(a=>a[0]===k)[5];return (['cc','mass','frontWeight'].includes(k)?v.toFixed(0):v.toFixed(2))+(unit?' '+unit:'');}
+const frameFailures=new Map();
+function frameTask(name,now,fn,onError){
+ const state=frameFailures.get(name);
+ if(state&&now<state.retry)return false;
+ try{fn();frameFailures.delete(name);return true}
+ catch(e){
+  const count=(state?.count||0)+1;
+  frameFailures.set(name,{count,retry:now+Math.min(3000,250*count)});
+  if(count===1||count%10===0)console.warn('走行処理を再試行:',name,e);
+  try{onError?.(count)}catch(err){console.warn('走行復旧処理',err)}
+  return false
+ }
+}
+function frame(now){
+ // Schedule first: a throw in one frame must never stop the next one.
+ requestAnimationFrame(frame);
+ try{
+  frameTask('atlas',now,atlasAutoStart);
+  if(destDialog.open||book.open||mapLoading||garagePaused||settingsPaused){last=now;accumulator=0;lastUIFrame=lastMapFrame=lastWorldFrame=-Infinity;return;}
+  const elapsed=Math.max(0,Math.min(.09,(now-last)/1000));last=now;
+  const physicsOK=frameTask('physics',now,()=>{
+   if(tickChunks(now))accumulator+=elapsed;else accumulator=0;
+   const end=performance.now()+16;
+   while(accumulator>=1/720){step(1/720);accumulator-=1/720;if(performance.now()>end){accumulator=0;break;}}
+  },count=>{accumulator=0;clearControls();if(count===1)say('走行処理を再試行中',true,3);});
+  if(!physicsOK)accumulator=0;
+  if(now-lastUIFrame>=(ultra?66:33)){frameTask('ui',now,updateUI);lastUIFrame=now;}
+  frameTask('audio',now,updateAudio);
+  if(!ultra||viewFlight||now-lastWorldFrame>=(renderCostEMA>28?32:15)){
+   const t=performance.now();if(frameTask('world',now,drawWorld,count=>{if(count===1){renderCache=sceneStill=mirrorPosition=null;mirrorReady=false;ctx.reset?.();}})){
+    perfFrames++;renderCostEMA=renderCostEMA*.88+Math.min(250,performance.now()-t)*.12;
+   }lastWorldFrame=now;
+  }
+  if(now-lastMapFrame>=(ultra?250:100)||lastMapCourse!==courses[mode]||!miniBackground&&!frameFailures.has('overview')){
+   frameTask('map',now,drawMini,count=>{if(count===1){miniBackground=null;for(const id of ['courseMap','localMap'])$(id).getContext('2d')?.reset?.();}});
+   lastMapFrame=now;lastMapCourse=courses[mode];
+  }
+  frameTask('address',now,()=>updateAddress(now));
+  if(now-perfStart>=1000){$('perfHud').textContent=`${Math.round(perfFrames*1000/(now-perfStart))} FPS / ${depthRenderer?'WebGL':'CPU'} / ${ultra?'超軽量':'標準'}`;perfStart=now;perfFrames=0;}
+ }catch(e){accumulator=0;last=now;frameTask('frame',now,()=>{throw e});}
+}
+function garageFormat(k,v){let unit=garageSpecs.find(a=>a[0]===k)[5];return (['cc','mass','frontWeight'].includes(k)?v.toFixed(0):v.toFixed(2))+(unit?' '+unit:'');}
 let garageDraft={...garageConfig};const garageDialog=$('garageDialog');
 function garageSummary(){let p=garageDraft,sc=p.cc/1400,T=122*sc*p.tune,peakT=0,peakP=0;for(let rpm=1000;rpm<7200;rpm+=10){let t=Math.max(0,T*engineCurve(rpm)-engineFriction(rpm*rpmToRad,sc));peakT=Math.max(peakT,t);peakP=Math.max(peakP,t*rpm*rpmToRad/1000);}$('garageCC').textContent=p.cc+' cc';$('garageNm').textContent=Math.round(peakT)+' N·m';$('garageKW').textContent=Math.round(peakP)+' kW / '+Math.round(peakP/0.73549875)+' PS';$('garagePWR').textContent=(p.mass/(peakP/.73549875)).toFixed(1)+' kg/PS';for(let axle of ['Front','Rear']){let m=.95*p[axle.toLowerCase()+'Grip'];$('garage'+axle+'Mu').textContent=m.toFixed(2);$('garage'+axle+'Bar').style.width=(100*m/(.95*1.8))+'%';}}
 function garageRefresh(){for(let [k] of garageSpecs){$('garage_'+k).value=garageDraft[k];$('garageVal_'+k).textContent=garageFormat(k,garageDraft[k]);}garageSummary();}
