@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.71</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.76</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#10151a;--panel:#1b242c;--line:#34414a;--text:#e8eff2;--muted:#9babb5;--accent:#64d7c2;--warn:#ffb35b}body{margin:0;background:var(--bg);font:14px system-ui,sans-serif;color:var(--text);user-select:none}button,input{font:inherit}button{cursor:pointer;touch-action:none;border:1px solid var(--line);background:#29343e;color:var(--text);border-radius:7px;padding:9px 12px}button:hover{background:#354653}button.active{background:#245b53;border-color:var(--accent);color:#fff}button:focus-visible{outline:2px solid var(--accent)}header{max-width:1250px;margin:auto;padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:.12em;margin:0}header small,.muted{color:var(--muted)}.toolbar{display:flex;gap:7px;flex-wrap:wrap}main{max-width:1250px;margin:auto;padding:0 18px 20px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.scene{position:relative;min-height:410px;aspect-ratio:1.45}#world{width:100%;height:100%;display:block;background:#526954}.hud{position:absolute;left:12px;top:12px;background:#10191de8;padding:10px 13px;border:1px solid #ffffff25;border-radius:8px;pointer-events:none}.hud b{font-size:14px}.hud div{margin-top:4px;color:#c9d6d9;font-size:12px}.notice{min-height:52px;padding:11px 14px;display:flex;align-items:center;gap:10px}.notice:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.notice.warn:before{background:var(--warn)}.notice.warn{color:#ffd3a3}.instrument{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.dial{position:relative;min-width:0;text-align:center}.dial canvas{width:100%;height:auto;display:block}.readout{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:-12px;font-variant-numeric:tabular-nums}.readout strong{font-size:30px;line-height:1}.readout span{font-size:11px;color:var(--muted)}.status{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}.status>div{background:var(--panel);padding:10px;text-align:center}.status small{display:block;color:var(--muted);font-size:11px}.status strong{font-size:18px;font-variant-numeric:tabular-nums}.controls{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.section-title{font-size:11px;color:var(--muted);letter-spacing:.13em;margin:0 0 8px}.shifter{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;position:relative}.shifter button{padding:5px 3px;min-height:43px;font-weight:700;font-size:17px;line-height:1.1}.shifter small{display:block;font-size:10px;font-weight:400;color:#b5c6ce}.shifter .neutral{grid-column:1/-1;min-height:30px;font-size:14px}.shifter .neutral small{display:inline;margin-left:6px}.pedals{display:flex;gap:7px;align-items:stretch;justify-content:space-between}.pedal{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none!important}.pedal .track{width:100%;height:91px;border-radius:6px;background:#10171c;border:1px solid var(--line);position:relative;overflow:hidden}.fill{position:absolute;bottom:0;left:0;right:0;height:0;background:var(--accent);transition:height .04s linear;opacity:.8}.pedal:nth-child(2) .fill{background:#ef8a79}.pedal:nth-child(3) .fill{background:#e7c374}.pedal .track:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18px,#ffffff14 18px 19px)}.pedal small{font-size:10px;white-space:nowrap;color:var(--muted)}.pedal b{font-size:11px;white-space:nowrap}.pedal .pct{font-size:11px;font-variant-numeric:tabular-nums;line-height:16px;height:16px;white-space:nowrap}
 .pedal .holdBadge{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-size:11px;line-height:16px;font-weight:700;padding:0 6px;color:#90f6df;background:#0b242b;border-radius:4px;box-shadow:0 0 0 1px #64d7c288}.steer{display:flex;align-items:center;gap:8px;grid-column:1/-1}.steer button{flex:1;min-width:0;padding:6px 2px;line-height:1.3}.steer button small{font-size:10px;color:var(--muted)}.steer .wheel{flex:none}.wheel{width:44px;height:44px;border:5px solid #91a3ac;border-radius:50%;position:relative;transition:transform .05s linear}.wheel:before{content:'';height:4px;background:#91a3ac;position:absolute;left:0;right:0;top:14px}.wheel:after{content:'';width:4px;background:#91a3ac;position:absolute;top:14px;bottom:0;left:15px}.detail{padding:12px 14px}.detail h2{font-size:13px;margin:0 0 8px}.detail p{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.6}.detail input{width:100%;accent-color:var(--accent)}.detail label{font-size:12px}.left,.right{display:flex;flex-direction:column;gap:12px}.practice{display:flex;gap:6px;flex-wrap:wrap}.practice button{font-size:12px;padding:6px 9px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:0 12px 10px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.warntext{color:var(--warn)!important}@media(max-width:800px){main{grid-template-columns:1fr;padding:0 9px 12px}header{padding:12px 9px}.scene{min-height:290px}.controls{gap:10px}.dial canvas{max-height:160px}} 
@@ -12,7 +12,7 @@ html:fullscreen{overflow:auto;background:var(--bg)} #lockStatus{display:block;te
 
 #viewToggle.active{border-color:var(--accent);background:#245b53}#rearToggle:disabled{opacity:.4;cursor:default}.scene .view-label{position:absolute;right:10px;top:10px;background:#142028d9;border:1px solid #ffffff25;border-radius:6px;padding:5px 9px;font-size:11px;pointer-events:none;color:#e6f1ef}.scene.fps #courseMap{bottom:12px;right:10px;width:118px;height:94px}.scene.fps .hud{background:#10191dce}.scene.fps{aspect-ratio:2.25}.scene.fps .view-label{max-width:45%}
 .steer-config{grid-column:1/-1;display:grid;gap:7px;border-top:1px solid var(--line);padding-top:10px}.steer-mode{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.steer-mode button{flex:1;font-size:12px;padding:7px 6px}.steer-read{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}.steer-hint{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
-.steer-sensitivity{display:grid;gap:4px}.steer-sensitivity label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.steer-sensitivity output{color:var(--accent);font-variant-numeric:tabular-nums}.steer-sensitivity input{width:100%;margin:3px 0 6px;accent-color:var(--accent)}.steer-sensitivity button{justify-self:end;font-size:11px;padding:5px 9px}.course-group{grid-column:1/-1;font-size:12px;color:var(--accent);margin:9px 0 0;border-top:1px solid var(--line);padding-top:9px}#realRoadRefs a{color:var(--accent);font-size:12px}#realRoadRefs p{font-size:11px}#realRoadRefs[hidden]{display:none}#networkTools[hidden]{display:none}#networkTools{margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:7px}#networkTools button{font-size:12px;margin:3px 4px 3px 0}#networkStatus{font-size:11px;color:var(--muted);display:block;margin-top:5px}#networkTools a{color:var(--accent);font-size:11px}#addressHud{margin-top:4px;color:#aee9da;max-width:min(310px,52vw);font-size:12px;line-height:1.4;overflow-wrap:anywhere}#addressCoords{font-size:10px;color:#b8c8ce}#addressMeta{font-size:10px;color:#b8c8ce}#positionLink{color:#aee9da;font-size:11px;pointer-events:auto}#addressControls{margin:7px 0;color:var(--muted);font-size:12px}#addressControls label{display:block;margin:5px 0}
+.steer-sensitivity{display:grid;gap:4px}.steer-sensitivity label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.steer-sensitivity output{color:var(--accent);font-variant-numeric:tabular-nums}.steer-sensitivity input{width:100%;margin:3px 0 6px;accent-color:var(--accent)}.steer-sensitivity button{justify-self:end;font-size:11px;padding:5px 9px}.course-group{grid-column:1/-1;font-size:12px;color:var(--accent);margin:9px 0 0;border-top:1px solid var(--line);padding-top:9px}#realRoadRefs a{color:var(--accent);font-size:12px}#realRoadRefs p{font-size:11px}#realRoadRefs[hidden]{display:none}#networkTools[hidden]{display:none}#networkTools{margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:7px}#networkTools button{font-size:12px;margin:3px 4px 3px 0}#networkStatus{font-size:11px;color:var(--muted);display:block;margin-top:5px}#networkTools a{color:var(--accent);font-size:11px}#addressHud{margin-top:4px;color:#aee9da;max-width:none;width:100%;font-size:12px;line-height:1.4;overflow-wrap:anywhere}#addressCoords{font-size:10px;color:#b8c8ce}#addressMeta{font-size:10px;color:#b8c8ce}#positionLink{color:#aee9da;font-size:11px;pointer-events:auto}#addressControls{margin:7px 0;color:var(--muted);font-size:12px}#addressControls label{display:block;margin:5px 0}
 #mapStack{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;width:150px;pointer-events:none;z-index:2}
 #mapStack .mapCard{background:#10191dec;border:1px solid #ffffff36;border-radius:8px;overflow:hidden;box-shadow:0 2px 6px #0003}
 #mapStack .mapCard>span{display:flex;justify-content:space-between;align-items:center;padding:3px 7px 1px;font-size:10px;font-weight:600;letter-spacing:.03em;color:#dcebe9}
@@ -423,11 +423,21 @@ body.drive-mode{scrollbar-gutter:stable}
 #driveScreen #steerModeHud[data-mode="hold"]{border-color:#4b7695;background:#223444;color:#a8d8ff}
 #driveScreen #steerModeHud[data-mode="switch"]{border-color:#947a49;background:#393425;color:#ffd58c}
 @media(max-width:680px){#driveScreen #steerModeHud{flex-basis:126px;padding:4px;gap:3px}#driveScreen #steerModeHud strong{font-size:11px}#driveScreen #steerModeHud kbd{width:16px;height:16px}}
+</style><style>
+#driveScreen #mapStack{position:relative}
+#driveScreen #courseReloadNotice{position:absolute;z-index:12;right:8px;top:45px;width:min(310px,calc(100% - 16px));padding:11px 12px;border:1px solid #e9b86a;border-left:4px solid #ffc46b;border-radius:9px;background:#222a2ff7;color:#f3f2eb;box-shadow:0 6px 20px #0008;pointer-events:auto}
+#driveScreen #courseReloadNotice[hidden]{display:none!important}
+#driveScreen .courseReloadTop{display:flex;align-items:center;gap:8px;color:#ffd28a;font-size:13px;line-height:1.35}
+#driveScreen .courseReloadIcon{display:grid;place-items:center;width:19px;height:19px;flex:0 0 19px;background:#ffbf65;color:#25221c;font-weight:900;border-radius:50%}
+#driveScreen #courseReloadReason{font-size:12px;margin:6px 0 8px;line-height:1.45;overflow-wrap:anywhere;color:#dbd9d0}
+#driveScreen #courseReloadBtn{width:100%;padding:7px 8px;font-size:12px;font-weight:700;background:#f5bd68;border-color:#f5bd68;color:#24251f;line-height:1.4}
+#driveScreen #courseReloadBtn:hover{background:#ffd28a}
+#driveScreen #courseReloadBtn:disabled{opacity:.6;cursor:wait}
 </style></head>
-<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.71</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>このHTMLと同じ場所の courses フォルダから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [B]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [N]</button><button id="fullscreen">全画面・キー優先</button></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div id="steerModeHud" data-mode="angle" role="status" aria-live="polite" aria-atomic="true" title="Mキーで操舵モード切替"><span class="steerModeHudLabel">操舵</span><strong id="steerModeHudValue">角度保持</strong><kbd aria-label="Mキーで切替">M</kbd></div><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
+<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.76</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>このHTMLと同じ場所の courses フォルダから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [B]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [N]</button><button id="fullscreen">全画面・キー優先</button></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div id="steerModeHud" data-mode="angle" role="status" aria-live="polite" aria-atomic="true" title="Mキーで操舵モード切替"><span class="steerModeHudLabel">操舵</span><strong id="steerModeHudValue">角度保持</strong><kbd aria-label="Mキーで切替">M</kbd></div><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
 <svg class="allowedSign" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="#075eb1" stroke="#f3faff" stroke-width="1.7"/><path id="oneWayArrow" d="M16 4 27 16H19.5V27H12.5V16H5Z" fill="#fff"/></svg>
 <svg class="wrongSign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dc2632" stroke="#fff" stroke-width="1.7"/><path fill="#fff" d="M5 13H27V19H5Z"/></svg>
-<span id="oneWayLabel">一方通行</span></div><div id="speedLimitHud" hidden aria-label="現在の制限速度"><small>制限速度</small><svg viewBox="0 0 60 60" role="img" aria-label="制限速度"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c5c9cc" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="#fff" stroke="#d42c35" stroke-width="6"/><text id="speedLimitValue" x="30" y="31" dominant-baseline="central" text-anchor="middle" fill="#16438a" font-size="26" font-weight="800">--</text></svg></div></div></div><div id="chunkHud" hidden></div></div><div class="driveLayout"><div class="scene"><canvas id="world"></canvas><div id="brakeAlert" role="alert" hidden>⚠ サイドブレーキ作動中　B で解除</div></div><div id="mapStack" aria-label="走行マップ"><div class="mapCard"><div class="mapHeading"><span id="overviewTitle">全域マップ</span><button id="destOpen" type="button" aria-haspopup="dialog" title="停車中に地名・道路名・座標から移動先を検索">検索</button><button id="mapFit" type="button" title="全域倍率に戻す（走行中の追従ON時は車両中心）">全域</button><button id="mapCenter" type="button" title="車両位置を中心にする">現在地</button></div><div class="mapViewport"><canvas id="courseMap" width="480" height="352" aria-label="コース全域：ホイールで拡大縮小、ドラッグで移動"></canvas></div><div class="mapHelp"><span id="mapZoomLabel">1.0×</span><br><button id="mapFollow" type="button" aria-pressed="true" title="走行中に車両位置を自動追従する">自動追従 ON</button> <span id="mapFollowHint">ホイール：拡大縮小 / ドラッグ：移動</span></div></div><div class="mapCard"><span>現在地周辺 <small id="parkingCount">北↑</small></span><div class="mapViewport"><canvas id="localMap" width="480" height="352" aria-label="現在地周辺の拡大マップ"></canvas></div></div></div></div><div class="driveNoticeRow"><div class="notice" id="notice">ニュートラルでエンジン始動中　クラッチを踏んで1速に入れよう</div><button type="button" id="timeMode" aria-keyshortcuts="T" title="Tで昼・夕方・夜・明け方を切替"></button><button type="button" id="lamps" aria-keyshortcuts="F" title="Fで自動・ロー・ハイ・消灯を切替"></button><button type="button" id="driveGoogleMap"  disabled title="実在する道路コースで利用可能">Googleマップで実際の道路を見る ↗</button><button type="button" id="driveReset" title="現在のコースの開始地点に戻る">↻ リセット</button></div></section>
+<span id="oneWayLabel">一方通行</span></div><div id="speedLimitHud" hidden aria-label="現在の制限速度"><small>制限速度</small><svg viewBox="0 0 60 60" role="img" aria-label="制限速度"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c5c9cc" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="#fff" stroke="#d42c35" stroke-width="6"/><text id="speedLimitValue" x="30" y="31" dominant-baseline="central" text-anchor="middle" fill="#16438a" font-size="26" font-weight="800">--</text></svg></div></div></div><div id="chunkHud" hidden></div></div><div class="driveLayout"><div class="scene"><canvas id="world"></canvas><div id="brakeAlert" role="alert" hidden>⚠ サイドブレーキ作動中　B で解除</div></div><div id="mapStack" aria-label="走行マップ"><aside id="courseReloadNotice" hidden role="status" aria-live="polite"><div class="courseReloadTop"><span class="courseReloadIcon" aria-hidden="true">!</span><strong>コースの再読み込みが必要</strong></div><p id="courseReloadReason"></p><button type="button" id="courseReloadBtn">現在地からコースを再読み込み</button></aside><div class="mapCard"><div class="mapHeading"><span id="overviewTitle">全域マップ</span><button id="destOpen" type="button" aria-haspopup="dialog" title="停車中に地名・道路名・座標から移動先を検索">検索</button><button id="mapFit" type="button" title="全域倍率に戻す（走行中の追従ON時は車両中心）">全域</button><button id="mapCenter" type="button" title="車両位置を中心にする">現在地</button></div><div class="mapViewport"><canvas id="courseMap" width="480" height="352" aria-label="コース全域：ホイールで拡大縮小、ドラッグで移動"></canvas></div><div class="mapHelp"><span id="mapZoomLabel">1.0×</span><br><button id="mapFollow" type="button" aria-pressed="true" title="走行中に車両位置を自動追従する">自動追従 ON</button> <span id="mapFollowHint">ホイール：拡大縮小 / ドラッグ：移動</span></div></div><div class="mapCard"><span>現在地周辺 <small id="parkingCount">北↑</small></span><div class="mapViewport"><canvas id="localMap" width="480" height="352" aria-label="現在地周辺の拡大マップ"></canvas></div></div></div></div><div class="driveNoticeRow"><div class="notice" id="notice">ニュートラルでエンジン始動中　クラッチを踏んで1速に入れよう</div><button type="button" id="timeMode" aria-keyshortcuts="T" title="Tで昼・夕方・夜・明け方を切替"></button><button type="button" id="lamps" aria-keyshortcuts="F" title="Fで自動・ロー・ハイ・消灯を切替"></button><button type="button" id="driveGoogleMap"  disabled title="実在する道路コースで利用可能">Googleマップで実際の道路を見る ↗</button><button type="button" id="driveReset" title="現在のコースの開始地点に戻る">↻ リセット</button></div></section>
 </div><div class="right driveTelemetry"><section class="panel"><div class="instrument"><div class="dial"><canvas id="rpm" width="230" height="156"></canvas><div class="readout"><strong id="rpmNum">0</strong><span>rpm</span></div></div><div class="dial"><canvas id="speed" width="230" height="156"></canvas><div class="readout"><strong id="speedNum">0</strong><span>km/h</span></div></div></div><div class="status"><div><small>ギア</small><strong id="gearNum">N</strong></div><div><small>エンジン</small><strong id="engine">OFF</strong></div><div><small>クラッチ伝達</small><strong id="couple">100%</strong></div></div></section>
 <div class="panel detail driveMechanics"><p id="mechanics">動力伝達：ニュートラル</p></div><section class="panel detail drivePedals" aria-label="ペダル表示"><h2>PEDALS</h2><div class="pedals"><button class="pedal" data-key="KeyV"><div class="track"><div class="fill" id="clutchFill"></div></div><b>クラッチ</b><small>V / 左Shift</small><span class="pct" id="clutchPct">0%</span></button><button class="pedal" data-key="Space"><div class="track"><div class="fill" id="brakeFill"></div><span class="holdBadge" id="brakeHold" hidden>固定</span></div><b>ブレーキ</b><small>Space</small><span class="pct" id="brakePct">0%</span></button><button class="pedal" data-key="ShiftRight"><div class="track"><div class="fill" id="throttleFill"></div><span class="holdBadge" id="throttleHold" hidden>固定</span></div><b>アクセル</b><small>右Shift</small><span class="pct" id="throttlePct">0%</span></button></div></section><details class="panel driveExtra"><summary>シフト・操舵パネル</summary><section class="panel controls"><div><h2 class="section-title">SHIFT / Hパターン</h2><div class="shifter"><button data-gear="-1">R<small>Q</small></button><button data-gear="2">2<small>W</small></button><button data-gear="4">4<small>E</small></button><button class="neutral" data-gear="0">N<small>S</small></button><button data-gear="1">1<small>Z</small></button><button data-gear="3">3<small>X</small></button><button data-gear="5">5<small>C</small></button></div></div><div><h2 class="section-title">STEER</h2><div class="steer"><button data-key="KeyH">H<br><small>左</small></button><button data-key="KeyJ">J<br><small>微左</small></button><div class="wheel" id="wheel"></div><button data-key="KeyK">K<br><small>微右</small></button><button data-key="KeyL">L<br><small>右</small></button></div></div></section>
 </details><details class="panel driveExtra"><summary>タイヤ・グリップ情報</summary><section class="panel detail"><h2>タイヤ / 路面グリップ</h2><div class="tireSummary"><span id="surfaceRead">摩擦係数 μ 0.95</span><span id="bodySlip">横滑り角 0.0°</span></div><div id="contactGrid" class="contactGrid" aria-label="4輪の路面接触"></div><div id="surfaceDynamics" class="tireSummary" style="margin-top:8px"></div><div class="tiregrid"><div class="axle"><b id="frontDrive">前輪 / 駆動輪</b><div class="griptrack"><div class="gripbar" id="frontGrip"></div></div><div class="state" id="frontState">グリップ</div><div class="read" id="frontRead">スリップ率 0%<br>荷重 0 N</div></div><div class="axle"><b id="rearDrive">後輪</b><div class="griptrack"><div class="gripbar" id="rearGrip"></div></div><div class="state" id="rearState">グリップ</div><div class="read" id="rearRead">スリップ率 0%<br>荷重 0 N</div></div></div><p>バーは摩擦限界の使用率　4輪ごとの材質・荷重・巻き込み・沈み込みを計算し、限界を超えると空転・ロック・横滑りが発生する　<span id="driveHelp"></span></p></section></details></div></main><section id="settingsScreen" hidden><div class="settingsShell"><aside class="settingsNav"><div class="settingsLabel">SETTINGS / MENU</div><h2>設定</h2><p>走行を一時停止中</p><nav aria-label="設定カテゴリ"><button type="button" data-settings-tab="map">地図・コース</button><button type="button" data-settings-tab="controls">操作・クラッチ</button><button type="button" data-settings-tab="road">路面・表示・音声</button><button type="button" data-settings-tab="garage">ガレージ</button><button type="button" data-settings-tab="help">操作説明</button></nav></aside><div class="settingsContent"><div class="settingsHead"><h2 id="settingsTitle">地図・コース</h2><span>PAUSED</span></div><section class="settingsPage" id="settings-map"><div class="panel detail settingsCard"><h2>外部地図データ</h2><p>JSON または MTMAP を読み込む。分割版は同じIDの全パーツをまとめて選択（順不同）<br>全国版は分割MTMAPが入った完成フォルダを選択</p><div class="localMapActions"><button id="importOSM" type="button" title="道路・建物・水域・標高・付帯物のJSONを同時選択できる">任意範囲読み込み</button><button type="button" id="jpFolder" class="headerImport" title="全国版の完成フォルダを選択">全国版</button></div><input type="file" id="osmFile" accept=".json,.mtmap,application/json" multiple hidden><input type="file" id="jpFiles" webkitdirectory multiple hidden><div id="importStatus" role="status" aria-live="polite" hidden></div></div><section class="panel detail"><h2>練習場所を選択</h2><div class="course-picker" id="coursePicker"></div><div class="course-info"><span id="courseStats"></span><span id="courseBest"></span></div><p id="courseHint"></p><div id="realRoadRefs" hidden><a id="realMapLink" target="_blank" rel="noopener noreferrer">Googleマップで実際の道路を見る</a>　<a id="realSourceLink" target="_blank" rel="noopener noreferrer">参考資料</a><p id="realDisclaimer">実在道路をモチーフにした近似モデル：正確な道路座標・標高・交差点・沿道建物は取得していない　現実の運転案内には使用しない</p></div><div id="networkTools" hidden><div id="levelSpawns" hidden style="margin:5px 0"><button id="spawnBridge">高架上から開始</button> <button id="spawnTunnel">地下道から開始</button> <button id="spawnGround">地上から開始</button></div><button id="loadOSM">実道路・建物データを取得（オンライン）</button><div id="connectionMode" style="font-size:11px;color:#aee9da;margin:4px 0"></div><details style="font-size:12px;margin:5px 0"><summary>NetworkError が出る場合</summary><p>同梱の start_mt.bat または python mt_local_server.py で起動すると、PythonがOSMとの通信を中継する。ブラウザのCORS制限を回避できるが、API側の停止・混雑は解消できない</p></details><style>#courseMap{pointer-events:auto;cursor:crosshair}</style><div id="wideTools" hidden style="margin:7px 0;font-size:12px"><div>対象範囲：20 × 20 km（400 km²） / 道路16区画を取得 / 建物は周辺のみ</div><div style="margin:4px 0;color:#e9c28f">未取得の区画には実道路がない。全域マップの色で取得状況を確認できる</div><button id="cancelWide" disabled>取得中止</button><button id="saveWide" disabled>取得済み道路JSONを保存（途中可）</button><button id="loadLocalBuildings" disabled>周辺の実建物を取得（1.2km四方）</button><div>全域マップのホイールで拡大縮小、ドラッグで移動、クリックで近くの道路から再出発（停車中のみ）</div><span id="wideProgress"></span><div id="wideExtent" style="margin:4px 0"></div></div><button id="restoreNetwork">近似マップに戻す</button><span id="networkStatus"></span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors / ODbL</a></div><p>コース変更で車両を初期化する　新コースは緑色のチェックポイントを順番に通過する　路面は「コース標準」で区間ごとに変化する</p></section>
@@ -544,8 +554,8 @@ const surfaces={dry:{name:'乾燥舗装',mu:.95,color:'#747b7d',yard:'#777e80',m
 const finishes=[
  ['アスファルト','#747b7d',.95,125,.002,.105,.12,.78,0,0,0,0],
  ['コンクリート','#b7b5ab',.91,140,.005,.10,.115,.80,0,0,0,0],
- ['砂利道','#998b76',.64,320,.021,.18,.20,.78,.36,.85,.28,.70],
- ['土道','#956f50',.58,380,.020,.17,.19,.74,.55,.75,.48,.90],
+ ['砂利道','#998b76',.76,480,.021,.14,.125,.90,.36,.85,.28,.70],
+ ['土道','#956f50',.79,610,.020,.13,.115,.92,.55,.75,.48,.90],
  ['草地','#708947',.46,450,.017,.19,.23,.62,.44,.68,.75,1.10],
  ['砂地','#d8b67a',.39,800,.025,.26,.29,.85,.94,1,.37,.60],
  ['岩場','#847e76',.66,570,.048,.13,.15,.76,.08,.28,.06,.32],
@@ -569,6 +579,10 @@ function finishIndex(d,z){
 }
 const byWeather=Object.fromEntries(Object.entries(surfaces).map(([key,w])=>[key,finishes.map((m,i)=>{
  if(key==='dry')return m;
+ // Preserve the independent wet/muddy, snowy and icy profiles. The dry
+ // dirt calibration must not accidentally turn mud or ice into high-grip ground.
+ if(i===2)m={...m,mu:.64,roll:320,peakK:.18,peakA:.20,slide:.78};
+ if(i===3)m={...m,mu:.58,roll:380,peakK:.17,peakA:.19,slide:.74};
  const base={...m,weather:key,name:w.name.replace('舗装','')+'・'+m.name};
  if(key==='wet'){
   const grip=[.64,.60,.74,.53,.48,.83,.61,.49][i];
@@ -1583,6 +1597,15 @@ function osmExtras(data,d,roads){
  pendingSignals.sort((a,b)=>Number(!!b[3]['traffic_signals:direction'])-Number(!!a[3]['traffic_signals:direction']));for(let args of pendingSignals)signalAt(...args);
  for(const e of data.elements){const t=e.tags||{},kind=t.power==='tower'?'tower':t.power==='line'||t.power==='minor_line'?'wire':t.natural==='cliff'?'cliff':t.amenity==='fuel'?'fuel':null;if(!kind)continue;const geo=e.type==='node'?[e]:e.geometry||e.nodes?.map(id=>nodes.get(id));if(!geo?.length||geo.some(p=>!Number.isFinite(p?.lat)||!Number.isFinite(p?.lon)))continue;const p=geo.map(p=>project(p.lat,p.lon));if(kind==='tower'||kind==='fuel'){let x=p.reduce((a,b)=>a+b[0],0)/p.length,y=p.reduce((a,b)=>a+b[1],0)/p.length;out.features.push({type:kind,x,y,h:0,dx:1,dy:0,height:parseFloat(t.height)||30});}else for(let i=1;i<p.length;i++){let a=p[i-1],b=p[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.2)continue;let n=Math.ceil(L/45);for(let j=0;j<n;j++){let A=a.map((v,k)=>v+(b[k]-v)*j/n),B=a.map((v,k)=>v+(b[k]-v)*(j+1)/n);out.features.push({type:kind,x:(A[0]+B[0])/2,y:(A[1]+B[1])/2,h:0,dx:1,dy:0,A,B,ha:parseFloat(t.height)||(t.power==='minor_line'?9:27),f0:j/n,f1:(j+1)/n,ends:[a,b]});}}}
  out.streets=streetData(data,d,roads,nodes,project,(x,y,pad)=>signalRoadClear(localSignalSegments(x,y,17),x,y,d.ground?d.ground(x,y):0,pad));
+ out.venues=[];
+ for(const e of data.elements){
+  const t=e.tags;if(!t||t.highway||t.location==='underground'||Number(t.layer)<0)continue;
+  const kind=venueType(t);if(!kind||t.building&&kind!=='beacon')continue;
+  const g=e.type==='node'?[e]:e.geometry||e.nodes?.map(id=>nodes.get(id));
+  if(!g?.length||!g.every(p=>Number.isFinite(p?.lat)&&Number.isFinite(p?.lon)))continue;
+  const [x,y]=project(g.reduce((n,p)=>n+p.lat,0)/g.length,g.reduce((n,p)=>n+p.lon,0)/g.length);
+  out.venues.push({kind,x,y,tags:t,building:!!t.building});
+ }
  out.mapPOIs=[];
  for(const e of data.elements){
   const t=e.tags||{},major=/^(school|college|university|hospital|townhall|library|police|fire_station|post_office|place_of_worship)$/.test(t.amenity||'')||/^(mall|department_store|supermarket)$/.test(t.shop||'')||/^(park|stadium|sports_centre)$/.test(t.leisure||'')||/^(attraction|museum|zoo|theme_park)$/.test(t.tourism||'');
@@ -1594,7 +1617,7 @@ function osmExtras(data,d,roads){
  }
  out.railways=osmRailways(data,d,nodes);return out;
 }
-function indexOsmExtras(d,extras){d.osmExtras=extras||{features:[],decals:[],meta:{}};d.railways=d.osmExtras.railways||null;if(d.railways)smoothRailProfile(d,d.railways);d.osmFeatureGrid=new Map();d.osmDecalGrid=new Map();const put=(grid,c,items)=>{for(let q of items){let k=Math.floor(q.x/c)+','+Math.floor(q.y/c);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(q);}};put(d.osmFeatureGrid,96,d.osmExtras.features||[]);put(d.osmDecalGrid,96,d.osmExtras.decals||[]);return d;}
+function indexOsmExtras(d,extras){d.osmExtras=extras||{features:[],decals:[],meta:{}};d.railways=d.osmExtras.railways||null;if(d.railways)smoothRailProfile(d,d.railways);d.osmFeatureGrid=new Map();d.osmDecalGrid=new Map();const put=(grid,c,items)=>{for(let q of items){let k=Math.floor(q.x/c)+','+Math.floor(q.y/c);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(q);}};d.beaconGrid=new Map();put(d.beaconGrid,96,(d.osmExtras.venues||[]).filter(q=>q.kind==='beacon'));d.venueGrid=new Map();put(d.venueGrid,96,d.osmExtras.venues||[]);put(d.osmFeatureGrid,96,d.osmExtras.features||[]);put(d.osmDecalGrid,96,d.osmExtras.decals||[]);return d;}
 function nearbyGrid(grid,cell,x,y,r){let out=[];for(let i=Math.floor((x-r)/cell);i<=Math.floor((x+r)/cell);i++)for(let j=Math.floor((y-r)/cell);j<=Math.floor((y+r)/cell);j++)for(let q of grid.get(i+','+j)||[])out.push(q);return out;}
 // v110: railway data stays in the existing extras layer; render-only, never a drivable road.
 const RAIL_CELL=128;
@@ -2308,7 +2331,7 @@ function say(s,w=false,d=3){message=s;warning=w;msgUntil=performance.now()+d*100
 function rememberDeparture(d,def,name){
  const p=d.chunkPack;
  p.departure={map:{...d,chunkPack:null},def,name,cache:new Map(p.cache),active:new Set(p.active),
-  tiles:p.tiles?new Map(p.tiles):null,signature:p.signature,addresses:p.baseAddresses.slice()}
+  tiles:p.tiles?new Map(p.tiles):null,i:p.i,j:p.j,signature:p.signature,addresses:p.baseAddresses.slice()}
 }
 function resetDrive(){
  if(courses[mode]?.jp)return jpReset(courses[mode]);
@@ -2316,7 +2339,7 @@ function resetDrive(){
  if(h&&(p.error||p.retry||p.loading||p.failed||p.moving||p.i||p.j||p.signature!==h.signature)){
   const q={...p,cache:new Map(h.cache),active:new Set(h.active),signature:h.signature,
    baseAddresses:h.addresses.slice(),tiles:h.tiles?new Map(h.tiles):null,blobs:new Map(),
-   i:0,j:0,retry:0,retryAt:0,error:'',moving:false,loading:false,failed:false,phase:'開始地点に復帰'};
+   i:h.i??0,j:h.j??0,retry:0,retryAt:0,error:'',moving:false,loading:false,failed:false,phase:'開始地点に復帰'};
   const next={...h.map,chunkPack:q};
   if(!q.tiles&&!q.pending?.length){
    // Keep the completed road network, restore the pinned buildings and water.
@@ -2337,7 +2360,7 @@ function resetDrive(){
  reset()
 }
 
-function reset(m=mode){stopReverseBeep(audio);updateOneWayHud(null);resetAddress();mode=m;let s=spawn[m];progress={index:0,time:0,started:false,done:false,hits:0,hitCones:new Set()};setSurface(courses[m]?'auto':'dry');document.querySelectorAll('[data-spawn]').forEach(b=>b.classList.toggle('active',b.dataset.spawn===m));$('courseHint').textContent=courseDefs[m].hint;let def=courseDefs[m];$('realRoadRefs').hidden=!def.real;if(def.real){$('realMapLink').href=def.map;$('realSourceLink').href=def.source;}$('networkTools').hidden=!def.network;syncWideTools(m);let levels=courses[m]?.segments||[];$('levelSpawns').hidden=!courses[m]?.hasLevels;$('spawnBridge').hidden=!levels.some(z=>z.kind==='bridge'&&relativeHeight(courses[m],z)>3);$('spawnTunnel').hidden=!levels.some(z=>z.kind==='tunnel'&&relativeHeight(courses[m],z)< -3);if(def.network){$('networkStatus').textContent=(def.wide?coverageText(courses[m])+' / 建物 '+courses[m].buildings.length+'棟':courses[m].imported?'OSM道路座標 / 建物 '+courses[m].buildings.length+'棟（高さ欠損は推定）':'近似マップ / 仮の建物 '+courses[m].buildings.length+'棟（オフライン可）');$('realDisclaimer').textContent=courses[m].imported?'OSM道路中心線・建物輪郭・bridge/tunnel/layerを使用 / 高さ・勾配・交通規制は推定または簡略化　現実の運転案内には使用しない':'実在市街地をモチーフにした近似マップ / 道路・仮の建物位置は実測ではない';}else $('realDisclaimer').textContent='実在道路をモチーフにした近似モデル：正確な道路座標・標高・交差点・沿道建物は取得していない　現実の運転案内には使用しない';car={x:s.x,y:s.y,a:s.a,h:s.h??0,v:0,u:0,bank:0,lean:0,leanRate:0,roll:0,yaw:0,ax:0,wf:0,wr:0,front:tireInfo(),rear:tireInfo(),omega:0,gear:0,running:false,ignitionOff:true,parking:true,clutch:0,brake:0,throttle:0,steer:0,dist:0,stallTime:0,slip:0,torque:0};skidMarks=[];lastMark=null;clearControls();resetRenderAfterJump();syncDrivingGoogleMap();say('エンジン停止 / サイドブレーキ ON　Backspace で始動、B で解除',false,4);}
+function reset(m=mode){stopReverseBeep(audio);updateOneWayHud(null);resetAddress();mode=m;syncCourseReloadNotice(courses[m]);let s=spawn[m];progress={index:0,time:0,started:false,done:false,hits:0,hitCones:new Set()};setSurface(courses[m]?'auto':'dry');document.querySelectorAll('[data-spawn]').forEach(b=>b.classList.toggle('active',b.dataset.spawn===m));$('courseHint').textContent=courseDefs[m].hint;let def=courseDefs[m];$('realRoadRefs').hidden=!def.real;if(def.real){$('realMapLink').href=def.map;$('realSourceLink').href=def.source;}$('networkTools').hidden=!def.network;syncWideTools(m);let levels=courses[m]?.segments||[];$('levelSpawns').hidden=!courses[m]?.hasLevels;$('spawnBridge').hidden=!levels.some(z=>z.kind==='bridge'&&relativeHeight(courses[m],z)>3);$('spawnTunnel').hidden=!levels.some(z=>z.kind==='tunnel'&&relativeHeight(courses[m],z)< -3);if(def.network){$('networkStatus').textContent=(def.wide?coverageText(courses[m])+' / 建物 '+courses[m].buildings.length+'棟':courses[m].imported?'OSM道路座標 / 建物 '+courses[m].buildings.length+'棟（高さ欠損は推定）':'近似マップ / 仮の建物 '+courses[m].buildings.length+'棟（オフライン可）');$('realDisclaimer').textContent=courses[m].imported?'OSM道路中心線・建物輪郭・bridge/tunnel/layerを使用 / 高さ・勾配・交通規制は推定または簡略化　現実の運転案内には使用しない':'実在市街地をモチーフにした近似マップ / 道路・仮の建物位置は実測ではない';}else $('realDisclaimer').textContent='実在道路をモチーフにした近似モデル：正確な道路座標・標高・交差点・沿道建物は取得していない　現実の運転案内には使用しない';car={x:s.x,y:s.y,a:s.a,h:s.h??0,v:0,u:0,bank:0,lean:0,leanRate:0,roll:0,yaw:0,ax:0,wf:0,wr:0,front:tireInfo(),rear:tireInfo(),omega:0,gear:0,running:false,ignitionOff:true,parking:true,clutch:0,brake:0,throttle:0,steer:0,dist:0,stallTime:0,slip:0,torque:0};skidMarks=[];lastMark=null;clearControls();resetRenderAfterJump();syncDrivingGoogleMap();say('エンジン停止 / サイドブレーキ ON　Backspace で始動、B で解除',false,4);}
 let pedalHold={brake:null,throttle:null};
 function toggleParking(){car.parking=!car.parking;if(sound)pendingParking.push({car,engaged:car.parking});say(car.parking?"サイドブレーキ作動":"サイドブレーキ解除");}
 function engineToggle(){if(car.running){car.running=false;car.ignitionOff=true;say("エンジン停止");}else startEngine();}
@@ -2631,6 +2654,7 @@ function surfaceAt(x,y,h=car?.h,detail=null){
 document.querySelectorAll('[data-surface]').forEach(b=>b.onclick=()=>{setSurface(b.dataset.surface);b.blur();});
 // Combined tyre force. Material-specific breakaway slip and sliding friction.
 // A contaminated tread has less available adhesion until shed by rolling/slipping.
+function dryDirt(m){return m.weather==='dry'&&(m.id===2||m.id===3);}
 function tire(w,v,u,load,mu,m=finishes[0]){
  let k=(w*radius-v)/Math.max(2.5,Math.abs(v),Math.abs(w*radius)), angle=Math.atan2(u,Math.max(2.5,Math.abs(v)));
  let sx=k/m.peakK,sy=-angle/m.peakA, demand=Math.hypot(sx,sy), limit=Math.max(0,mu*load);
@@ -2640,7 +2664,7 @@ function tire(w,v,u,load,mu,m=finishes[0]){
  sx/=stiffness;sy/=stiffness;demand=Math.hypot(sx,sy);
  const magnitude=demand<=1?demand:1-(1-m.slide)*(1-Math.exp(-(demand-1)*.9));
  const factor=demand>1e-8?limit*magnitude/demand:0;
- let rolling=Math.abs(v)>.8, spin=Math.abs(w*radius)>Math.abs(v)+.65&&Math.abs(k)>.07&&demand>1, lock=rolling&&Math.abs(w*radius)<Math.abs(v)*.20&&demand>1, side=Math.abs(u)>.45&&Math.abs(angle)>.045&&demand>1;
+ let rolling=Math.abs(v)>.8, spin=Math.abs(w*radius)>Math.abs(v)+.65&&Math.abs(k)>.07&&demand>1, lock=rolling&&Math.abs(w*radius)<Math.abs(v)*.20&&demand>1, side=Math.abs(u)>(dryDirt(m)?.9:.45)&&Math.abs(angle)>(dryDirt(m)?.14:.045)&&demand>1;
  return {fx:sx*factor,fy:sy*factor,k,angle,brakeSlip:Math.abs(v)>.35?clamp((Math.abs(v)-Math.abs(w*radius))/Math.max(2,Math.abs(v)),0,1):0,slipSpeed:Math.abs(w*radius-v),usage:Math.min(1,demand),saturated:demand>1,spin,lock,side,load,mu};
 }
 function wheelStep(w,torque,fx,brake,dt,inertiaShare=1){let I=wheelInertia*inertiaShare;return approach(w+(torque-fx*radius)*dt/I,0,brake*dt/I);}
@@ -2649,7 +2673,7 @@ function wheelStep(w,torque,fx,brake,dt,inertiaShare=1){let I=wheelInertia*inert
 // Map queries are throttled separately from 720 Hz force integration.
 function patchTrack(){return clamp(vehicle.w*.82,.98,2.1)}
 function patchStates(c){
- if(!c.patches)c.patches=[0,1,2,3].map(i=>({w:i<2?c.wf:c.wr,m:finishes[0],rough:1,coat:0,coatType:'none',coatColor:'#8f795d',sink:0,loadWave:0,heightWave:0,emit:0,fx:0,fy:0,t:tireInfo()}));
+ if(!c.patches)c.patches=[0,1,2,3].map(i=>({w:i<2?c.wf:c.wr,m:finishes[0],rough:1,coat:0,coatPenalty:.38,coatType:'none',coatColor:'#8f795d',sink:0,loadWave:0,heightWave:0,emit:0,fx:0,fy:0,t:tireInfo()}));
  return c.patches;
 }
 const debrisSpec={
@@ -2696,7 +2720,7 @@ function patchForces(c,dt,grade,steerAngle,frontLoad,rearLoad,driveTorque,brakeT
  const ps=patchSample(c,dt,grade),track=patchTrack(),total=mass*g0,latAccel=clamp(c.ay||0,-g0*1.4,g0*1.4);
  let fx=0,fy=0,yaw=0,roll=0,hold=0,loose=0,rough=0,coat=0,sink=0,plow=0,work=0;
  for(let i=0;i<4;i++){
-  const p=ps[i],m=p.m,front=i<2,axle=front?frontLoad:rearLoad;
+  const p=ps[i],m=p.m,biting=dryDirt(m),front=i<2,axle=front?frontLoad:rearLoad;
   const shift=clamp(mass*latAccel*cgHeight/track*(axle/total),-axle*.42,axle*.42);
   const nominal=axle*.5+(i%2?-shift:shift);
   p.heightWave+=( (p.heightTarget||0)-p.heightWave)*Math.min(1,dt*24);
@@ -2711,26 +2735,33 @@ function patchForces(c,dt,grade,steerAngle,frontLoad,rearLoad,driveTorque,brakeT
   // gained by tyre revolutions and shear, then cleaned gradually by travel.
   const gain=m.pickup*clamp(moving*.065+sliding*.22,0,2.4);
   const clear=(m.pickup<.20?1.10:.25)*clamp(moving/4+sliding*.18,0,3)/(.55+(p.retention||0));
-  if(gain>clear*p.coat&&m.pickup>.08){p.coatType=m.debris;p.retention=m.retention;p.coatColor=debrisSpec[m.debris]?.[0]||m.color;}
+  if(gain>clear*p.coat&&m.pickup>.08){p.coatType=m.debris;p.coatPenalty=biting?(m.id===2?.085:.10):.38;p.retention=m.retention;p.coatColor=debrisSpec[m.debris]?.[0]||m.color;}
   p.coat=clamp(p.coat+(gain*(1-p.coat)-clear*p.coat)*dt,0,1);
-  if(p.coat<.00005&&gain<.00001){p.coat=0;p.coatType='none';p.retention=0;}
+  if(p.coat<.00005&&gain<.00001){p.coat=0;p.coatPenalty=.38;p.coatType='none';p.retention=0;}
   // Soft ground sinks/ploughs under load and digging slip; no persistent terrain deformation.
   const loadRatio=clamp(load/(total*.25),.1,2.6);
   const sinkTarget=m.soft*clamp(.22+.33*loadRatio+.52*agitation,0,1.4);
   p.sink+=(sinkTarget-p.sink)*Math.min(1,dt*(m.soft>.1?5:12));
   const gripScale=front?frontGripScale:rearGripScale;
   const speedGrip=m.weather==='wet'&&m.id<2?1-.12*clamp((moving-12)/28,0,1):1;
-  const patchGrip=clamp(m.mu*gripScale*speedGrip*(1-.38*p.coat)*(1-.14*p.sink)*(1-.10*Math.min(1,Math.abs(p.loadWave)*2)),.025,2.2);
+  // Dry dust/grit in tread is not a lubricating film like wet mud.
+  const coatPenalty=p.coatPenalty??.38,sinkPenalty=biting?.06:.14;
+  const patchGrip=clamp(m.mu*gripScale*speedGrip*(1-coatPenalty*p.coat)*(1-sinkPenalty*p.sink)*(1-.10*Math.min(1,Math.abs(p.loadWave)*2)),.025,2.2);
   const t=tire(p.w,vv,uu,load,patchGrip,m);p.t=t;p.v=vv;p.u=uu;p.angle=angle;
   const torque=(front!==freight?driveTorque:0)*.5;
   const brake=(brakeTorque*(front?frontShare:1-frontShare)+(front||!c.parking?0:4200*mass/980*radius))*.5;
   p.w=wheelStep(p.w,torque,t.fx,brake,dt,.5);
-  const x=t.fx*cs-t.fy*sn,y=t.fx*sn+t.fy*cs;
-  // Resistance is applied dissipatively to the body; one-side drag also adds yaw.
+  // Rolling through loose dry ground takes more work. A tyre travelling
+  // sideways also pushes a small ridge of soil ahead of its sidewall.
   const rr=m.roll*load/(980*g0)*(1+.82*p.sink+.40*agitation*m.soft+.12*Math.max(0,p.rough-1));
-  const dragX=rr*clamp(v/.8,-1,1), dragY=rr*m.soft*.55*clamp(u/.8,-1,1);
+  // Dissipative wheel-local lateral resistance (including steered tyres).
+  // Bound the extra soil reaction by wheel load; don't add body drag twice.
+  const soilDrag=biting?Math.min(rr*(m.id===2?1.45:1.8),load*(m.id===2?.10:.15))*clamp(uu/1.5,-1,1):0;
+  const patchFy=t.fy-soilDrag;
+  const x=t.fx*cs-patchFy*sn,y=t.fx*sn+patchFy*cs;
+  const dragX=rr*clamp(v/.8,-1,1),bodyPlow=biting?0:rr*m.soft*.55,dragY=bodyPlow*clamp(u/.8,-1,1);
   fx+=x;fy+=y;yaw+=p.long*(y-dragY)-p.lat*(x-dragX);
-  roll+=rr;plow+=rr*m.soft*.55;hold+=Math.min(brake/radius,patchGrip*load);
+  roll+=rr;plow+=bodyPlow;hold+=Math.min(brake/radius,patchGrip*load);
   loose+=m.loose;rough+=Math.abs(p.loadWave);coat+=p.coat;sink+=p.sink;work+=m.loose*clamp((moving*.08+sliding*.22),0,1);
  }
  c.wf=(ps[0].w+ps[1].w)*.5;c.wr=(ps[2].w+ps[3].w)*.5;
@@ -4596,7 +4627,7 @@ function scenicRoof(o,bh){
 }
 
 const simpleBuildingMeshes=new WeakMap();
-function jpBuildingBatch(d,grids,key,items){let b=grids.get(key);if(!b){let pad=0,batch=[];for(let o of items){if(replacedFuelBuilding(d,o))continue;pad=Math.max(pad,o.radius);let bh=(buildingBase(d,o)),bottom=buildingFooting(d,o,bh),base=o.points.map(p=>v3(p[0],p[1],bottom)),top=o.points.map(p=>v3(...p,bh+o.height));for(let a=0;a<base.length;a++){let k=(a+1)%base.length,dx=base[k].x-base[a].x,dy=base[k].y-base[a].y,l=Math.hypot(dx,dy)||1,col=shadeColor(Math.abs(dx)>Math.abs(dy)?o.colors[0]:o.colors[1],(-dy/l*.65+dx/l*.35)*.18);batch.push({p:[base[a],base[k],top[k],top[a]],color:col,mat:MAT.wall,base:bh});}batch.push({p:top,color:shadeColor(o.colors[2],.08),mat:MAT.roof},...scenicRoof(o,bh));}b={batch,pad};grids.set(key,b);}return b}
+function jpBuildingBatch(d,grids,key,items){let b=grids.get(key);if(!b){let pad=0,batch=[];for(let o of items){if(replacedFuelBuilding(d,o)||venueFor(d,o)?.kind==='beacon')continue;pad=Math.max(pad,o.radius);let bh=(buildingBase(d,o)),bottom=buildingFooting(d,o,bh),base=o.points.map(p=>v3(p[0],p[1],bottom)),top=o.points.map(p=>v3(...p,bh+o.height));for(let a=0;a<base.length;a++){let k=(a+1)%base.length,dx=base[k].x-base[a].x,dy=base[k].y-base[a].y,l=Math.hypot(dx,dy)||1,col=shadeColor(Math.abs(dx)>Math.abs(dy)?o.colors[0]:o.colors[1],(-dy/l*.65+dx/l*.35)*.18);batch.push({p:[base[a],base[k],top[k],top[a]],color:col,mat:MAT.wall,base:bh});}batch.push({p:top,color:shadeColor(o.colors[2],.08),mat:MAT.roof},...scenicRoof(o,bh));}b={batch,pad};grids.set(key,b);}return b}
 const facadeDetailCache=new WeakMap();
 // Approximate Japanese convenience-store fascia designs, not official logo assets.
 const convenienceProfiles=[
@@ -4734,15 +4765,197 @@ function drawReligious(cam,d,o,kind){
  for(const f of faces.slice().sort((a,b)=>b.p.reduce((s,p)=>s+Math.hypot(p.x-cam.x,p.y-cam.y),0)/b.p.length-a.p.reduce((s,p)=>s+Math.hypot(p.x-cam.x,p.y-cam.y),0)/a.p.length))perspectivePoly(f.p,f.c,cam);
 }
 
+function venueType(t){
+ const n=String(t['name:ja']||t.name||t.brand||''),b=t.building,a=t.amenity;
+ if(t.man_made==='lighthouse'||b==='lighthouse'||t['seamark:type']==='light_major'&&t['tower:type']==='light'||/灯台$/.test(n)&&!t.highway&&!a)return 'beacon';
+ if(a==='police'||t.police||b==='police')return /交番|駐在所|派出所|koban/i.test(n)||['koban','police_box','community_police_station'].includes(t.police)?'koban':'police';
+ if(a==='post_office'||b==='post_office')return 'post';
+ if(a==='hospital'||t.healthcare==='hospital'||b==='hospital')return 'hospital';
+ if(t.shop==='supermarket'||b==='supermarket')return 'market';
+ if(a==='cafe'||t.shop==='coffee'&&/カフェ|喫茶/.test(n))return 'cafe';
+ if(['restaurant','fast_food','food_court','pub','bar','biergarten'].includes(a)||b==='restaurant')return 'food';
+ if(/^(guest_house|ryokan|minshuku|hostel|chalet|alpine_hut)$/.test(t.tourism)||/旅館|民宿/.test(n)&&t.tourism==='hotel')return 'inn';
+ if(/^(hotel|motel|apartment|resort)$/.test(t.tourism)||b==='hotel')return 'hotel';
+ if(!n||t.highway||t.railway||a||t.shop||t.leisure||t.office)return '';
+ if(/交番$|駐在所$/.test(n))return 'koban';
+ if(/警察署$/.test(n))return 'police';
+ if(/郵便局$/.test(n))return 'post';
+ if(/病院$|医療センター$/.test(n))return 'hospital';
+ if(/旅館|民宿|ペンション|ゲストハウス/.test(n))return 'inn';
+ if(/ホテル|\bhotel\b/i.test(n))return 'hotel';
+ if(/喫茶|珈琲店|カフェ|\bcaf[eé]\b/i.test(n))return 'cafe';
+ if(/食堂|レストラン|居酒屋|ラーメン|焼肉|寿司/.test(n))return 'food';
+ if(/スーパーマーケット|食品スーパー|業務スーパー/.test(n))return 'market';
+ return '';
+}
+const venueStyles={
+ hotel:['HOTEL','#eee6d9','#26394e','#c9a465'],inn:['旅館','#e7d8be','#51392c','#99714c'],
+ hospital:['病院','#f2f6f7','#136c81','#64b4bb'],post:['〒 郵便局','#faf5ed','#bd3228','#e34932'],
+ police:['警察署','#dce3e9','#1c3859','#6183a5'],koban:['交番','#efece4','#233f5d','#bd3e33'],
+ market:['スーパー','#f5f3e7','#186844','#e9b339'],food:['食事処','#f2dfbf','#872b22','#be4834'],
+ cafe:['CAFE','#efe2c8','#403027','#38705c'],beacon:['灯台','#fffdf3','#aa3227','#b94937']
+};
+const venueLookup=new WeakMap();
+function venueFor(d,o){
+ let old=venueLookup.get(o);
+ if(old&&old.grid===d.venueGrid)return old.result;
+ const t=o.tags||{},kind=venueType(t);
+ let result=kind?{kind,t}:null;
+ // A building may carry the category while its shop POI carries the actual name.
+ const named=t['name:ja']||t.name||t.brand;
+ if(d.venueGrid?.size&&!o.clipFragment&&(!kind&&!t.shop&&!t.amenity&&!t.railway||kind&&!named)){
+  let best=Infinity;
+  for(const q of nearbyGrid(d.venueGrid,96,o.x,o.y,o.radius+2)){
+   if(kind&&(q.kind!==kind||!(q.tags?.['name:ja']||q.tags?.name||q.tags?.brand)))continue;
+   const dist=(q.x-o.x)**2+(q.y-o.y)**2;
+   if(dist>=best||dist>(o.radius+2)**2||!facilityInside(o,q.x,q.y))continue;
+   if(q.kind==='beacon'&&o.radius>16)continue;
+   best=dist;result={kind:q.kind,t:{...t,...q.tags}};
+  }
+ }
+ venueLookup.set(o,{grid:d.venueGrid,result});return result;
+}
+// Fit building and free-standing signs to the actual glyph ink, not the
+// blank margins of the source bitmap. Only tessellate a visible label.
+function drawFacilityLabel(cam,label){
+ const {p,lines,w,h,color}=label;
+ if(w<=.05||h<=.05||!lines.some(Boolean))return;
+ const c=p(0,0),dist=Math.hypot(c.x-cam.x,c.y-cam.y);
+ const path=perspectivePath([p(-w/2,-h/2),p(w/2,-h/2),p(w/2,h/2),p(-w/2,h/2)],cam);
+ if(!path?.screen)return;
+ const xs=path.screen.map(q=>q.x),ys=path.screen.map(q=>q.y);
+ const l=Math.max(0,Math.min(...xs)),r=Math.min(viewW,Math.max(...xs)),t=Math.max(0,Math.min(...ys)),b=Math.min(viewH,Math.max(...ys));
+ // Estimate the projected height of one glyph, even if the sign is seen obliquely.
+ const px=cam.f*h/Math.max(cam.near,camPoint(c,cam).z);
+ if(r-l<5||b-t<2||px<(cam.lowDetail?5:3))return;
+ const detail=!cam.lowDetail&&px>=12&&r-l>=20,quality=detail?'facility':'facilitySmall';
+ let cached=label.meshes?.[quality];
+ if(!cached){
+  const runs=signPixels(lines,quality),bounds=signPixelBounds(lines,quality);
+  cached=[];
+  if(runs.length){
+   const scale=Math.min(w/(bounds.w*bounds.pixelW),h/(bounds.h*bounds.pixelH)),dw=bounds.w*bounds.pixelW*scale,dh=bounds.h*bounds.pixelH*scale;
+   for(const [x,y,X,Y] of runs){
+    const a=((x-bounds.minX)/bounds.w-.5)*dw,A=((X-bounds.minX)/bounds.w-.5)*dw;
+    const v=(.5-(y-bounds.minY)/bounds.h)*dh,V=(.5-(Y-bounds.minY)/bounds.h)*dh;
+    cached.push({p:[p(a,V),p(a,v),p(A,v),p(A,V)],color});
+   }
+  }
+  if(label.meshes)label.meshes[quality]=cached;
+ }
+ if(activeGPU&&label.meshes)enqueueMesh(cached);else for(const f of cached)perspectivePoly(f.p,f.color,cam);
+ // Reuse the depth-tested native-pixel sign crop, retaining occlusion by
+ // buildings and other scene geometry. Never trigger it in mirrors.
+ if(detail&&dist<100&&cached.length)prioritySignRects.push({l,r,t,b,dist});
+}
+function venueFacade(v,L,H,main,p,face,rect,labelSign){
+ const k=v.kind,t=v.t,[fallback,wall,ink,accent]=venueStyles[k],mid=L/2;
+ const wood=k==='inn'||k==='cafe'||k==='food',publicOffice=k==='police'||k==='koban'||k==='post';
+ const h=Math.min(H-.08,3.85),base=h*.72,span=Math.min(L-.2,k==='market'?12:8);
+ rect(.03,L-.03,.02,H-.02,wall,.021);
+ rect(.04,L-.04,H-.32,H-.04,ink,.105);
+ rect(.04,L-.04,.05,.44,wood?ink:accent,.095);
+ if(k==='hotel'||k==='hospital'||k==='police'){
+  for(let i=0;i<=Math.min(10,Math.floor(L/4));i++){
+   let u=.15+i*(L-.3)/Math.max(1,Math.min(10,Math.floor(L/4)));
+   rect(u-.11,u+.11,h,H-.28,k==='hotel'?ink:accent,.10);
+  }
+ }
+ if(!main||L<2.2)return;
+ const canopy=(l,r,z,depth,drop,color)=>{
+  face([p(l,z,.12),p(r,z,.12),p(r,z-drop,depth),p(l,z-drop,depth)],color);
+  face([p(l,z-drop,depth),p(r,z-drop,depth),p(r,z-drop-.14,depth),p(l,z-drop-.14,depth)],color);
+  for(const u of [l,r])face([p(u,z,.12),p(u,z-drop,depth),p(u,z-drop-.14,depth),p(u,z-.14,.12)],color);
+ };
+ const left=mid-span/2,right=mid+span/2;
+ rect(.04,L-.04,base,h,ink,.15);
+ rect(.05,L-.05,base,base+.11,accent,.17);
+ const name=Array.from(String(t['name:ja']||t.name||t.brand||fallback)).slice(0,24).join('');
+ const label=k==='post'&&!name.includes('〒')?'〒 '+name:name;
+ // Reserve most of the fascia for its lettering, using the full frontage if needed.
+ const width=Math.min(L-.34,Math.max(span,Math.min(18,L*.92))),th=(h-base-.11)*.86;
+ labelSign([label],mid,base+.11+(h-base-.11)/2,width,th,'#fff9eb',.23);
+ if(k==='cafe'||k==='market'){
+  let n=Math.min(23,Math.ceil(span/.52));
+  for(let j=0;j<n;j++)canopy(left+span*j/n,left+span*(j+1)/n,base-.03,k==='market'?1.35:.92,k==='market'?.19:.42,j%2?'#f8ebca':k==='market'?ink:accent);
+ }else canopy(left,right,base-.03,k==='hospital'||k==='hotel'?2.1:.85,k==='inn'?.32:.06,wood?'#493c36':accent);
+ if(wood){
+  for(const u of [.12,L-.26])rect(u,u+.14,.1,base,ink,.19);
+  if(k==='inn'||k==='food'){
+   const w=Math.min(2.6,L*.62);
+   for(let j=0;j<5;j++)rect(mid-w/2+w*j/5+.015,mid-w/2+w*(j+1)/5-.015,base*.62,base-.28,k==='inn'?'#253f56':'#ac352a',.29);
+   for(let j=0;j<Math.min(14,Math.floor(L*.72));j++)rect(.25+j*.16,.31+j*.16,.36,base-.32,ink,.19,0,true);
+  }
+ }else if(k==='hospital'){
+  const z=H>5?h+.85:base-.65,u=Math.min(L*.21,1.2);
+  rect(u-.51,u+.51,z-.51,z+.51,'#ffffff',.23);
+  rect(u-.36,u+.36,z-.11,z+.11,ink,.25);rect(u-.11,u+.11,z-.36,z+.36,ink,.25);
+ }else if(publicOffice){
+  if(k==='post'){rect(.22,.78,.08,1.32,'#cf352c',.28);rect(.29,.72,1.08,1.17,'#322f30',.31)}
+  else{rect(mid-.22,mid+.22,base-.49,base-.19,'#e4372d',.42);rect(mid-.12,mid+.12,base-.36,base-.21,'#ff9874',.44)}
+ }
+ if(k==='hotel'||k==='hospital'||k==='market')for(const u of [left+.1,right-.1]){
+  const n=k==='market'?1.18:1.93;
+  face([p(u-.09,0,n),p(u+.09,0,n),p(u+.09,base-.16,n),p(u-.09,base-.16,n)],k==='hotel'?ink:'#c4cbce');
+  face([p(u+.09,0,n),p(u+.09,0,n-.18),p(u+.09,base-.16,n-.18),p(u+.09,base-.16,n)],'#949b9c');
+ }
+}
+function drawBeacon(cam,x,y,t){
+ const h=terrainHeight(x,y),H=clamp(parseFloat(t.height)||18,6,75),r=clamp(H*.115,1.4,4.5),N=12;
+ const pt=(i,R,z)=>v3(x+R*Math.cos(i*2*Math.PI/N),y+R*Math.sin(i*2*Math.PI/N),h+z*H);
+ function ring(z,Z,R,S,c){
+  for(let i=0;i<N;i++)perspectivePoly([pt(i,R,z),pt(i+1,R,z),pt(i+1,S,Z),pt(i,S,Z)],shadeColor(c,.14*Math.cos(i*2*Math.PI/N)),cam);
+ }
+ ring(-.06,.36,r,r*.87,'#efeee6');ring(.36,.52,r*.87,r*.81,'#c54232');ring(.52,.79,r*.81,r*.68,'#f7f6f0');
+ ring(.79,.82,r*.99,r*.99,'#35434c');ring(.82,.821,r*.99,r*.52,'#afb6b6');
+ ring(.82,.94,r*.52,r*.52,'#ffe595');ring(.94,1,r*.66,0,'#ab352a');
+ ring(.869,.879,r*.96,r*.96,'#394855');
+ for(let i=0;i<N;i+=2){
+  scenicBeam(cam,pt(i,r*.96,.82),pt(i,r*.96,.87),.05,'#42515b');
+  scenicBeam(cam,pt(i,r*.53,.82),pt(i,r*.53,.94),.085,'#34434b');
+ }
+ if(Math.hypot(cam.x-x,cam.y-y)<125){
+  scenicBox(cam,x,y+r,h,1.06,.19,1.97,'#37454d');
+  scenicBox(cam,x,y+r,h+2.28,2.08,.21,.78,'#f8f4e6');
+  const side=cam.y>=y+r?1:-1;
+  drawFacilityLabel(cam,{lines:['灯台'],w:1.88,h:.62,color:'#263b50',p:(u,v)=>v3(x+side*u,y+r+side*.13,h+2.68+v)});
+ }
+}
+function venueObjects(cam,d){
+ if(!d.buildingGrid||!$('showBuildings').checked)return;
+ const range=Math.min(cam.far,480),drawn=[];
+ const beacon=(x,y,t)=>{if(drawn.some(u=>Math.hypot(x-u.x,y-u.y)<9))return;drawn.push({x,y});drawBeacon(cam,x,y,t)};
+ if(d.beaconGrid?.size)for(const q of nearbyGrid(d.beaconGrid,96,cam.x,cam.y,range))if(Math.hypot(q.x-cam.x,q.y-cam.y)<=range)beacon(q.x,q.y,q.tags);
+ if(d.venueGrid?.size)for(const q of nearbyGrid(d.venueGrid,96,cam.x,cam.y,95)){
+  const dist=Math.hypot(q.x-cam.x,q.y-cam.y);
+  if(dist>range)continue;
+  if(q.kind==='beacon')continue;
+  if(dist>95||q.building)continue;
+  if(nearbyBuildings(d,q.x,q.y,1).some(o=>facilityInside(o,q.x,q.y)))continue;
+  const road=nearestRoadUncached(q.x,q.y,undefined,null,d);
+  if(road&&road.dd<(road.z.w/2+.7)**2)continue;
+  const [name,bg,ink]=venueStyles[q.kind],z=terrainHeight(q.x,q.y);
+  const angle=road?Math.atan2(road.z.dy,road.z.dx):0,dx=Math.cos(angle),dy=Math.sin(angle);
+  const point=(u,v)=>v3(q.x+u*dx,q.y+u*dy,z+v);
+  scenicBox(cam,q.x,q.y,z,.11,.11,1.95,'#596268');
+  const panel=(l,r,b,t,c)=>perspectivePoly([point(l,b),point(r,b),point(r,t),point(l,t)],c,cam);
+  panel(-1.35,1.35,1.9,2.8,ink);
+  // The viewing side determines both the rightward tangent and the outward offset.
+  const side=(cam.y-q.y)*dx-(cam.x-q.x)*dy>=0?1:-1;
+  drawFacilityLabel(cam,{lines:[name],w:2.45,h:.72,color:bg,p:(u,v)=>v3(q.x+side*(u*dx-.035*dy),q.y+side*(u*dy+.035*dx),z+2.35+v)});
+ }
+ if(!d.beaconGrid?.size&&d.chunkPack&&!d.jp)for(const o of nearbyBuildings(d,cam.x,cam.y,125))if(!o.clipFragment&&venueFor(d,o)?.kind==='beacon')beacon(o.x,o.y,venueFor(d,o).t);
+}
+
 function detailedFacade(cam,d,o){
  if(o.clipFragment)return;
  const sacred=religiousKind(o);if(sacred){drawReligious(cam,d,o,sacred);return;}
  const distance=Math.hypot(o.x-cam.x,o.y-cam.y),t=o.tags||{},H=o.height,pts=o.points;
- if(distance>110||H<2.2||pts.length<3)return;
+ if(distance>110+o.radius||H<2.2||pts.length<3)return;
  let data=facadeDetailCache.get(o);
  if(!data){
- const cv=convenienceStyle(t)||commercialStyle(t);
- const name=t['name:ja']||t.name||t.brand||'',kind=facilityKind(d,o)||t.shop||t.amenity||t.building||'',station=t.railway==='station'||kind==='train_station',store=!!cv||!!t.shop||/^(retail|commercial|mall|supermarket|convenience|restaurant|cafe|fuel)$/.test(kind),publicBuilding=station||store||/^(office|school|hospital|hotel|public|civic|industrial|warehouse|university|college|church|apartments)$/.test(kind),residential=/^(house|detached|residential|semidetached_house|terrace|apartments)$/.test(kind);
+ const venue=venueFor(d,o),cv=venue?null:convenienceStyle(t)||commercialStyle(t);
+ const name=t['name:ja']||t.name||t.brand||'',kind=facilityKind(d,o)||t.shop||t.amenity||t.building||'',station=t.railway==='station'||kind==='train_station',store=!!venue||!!cv||!!t.shop||/^(retail|commercial|mall|supermarket|convenience|restaurant|cafe|fuel)$/.test(kind),publicBuilding=station||store||/^(office|school|hospital|hotel|public|civic|industrial|warehouse|university|college|church|apartments)$/.test(kind),residential=/^(house|detached|residential|semidetached_house|terrace|apartments)$/.test(kind);
  if(!publicBuilding&&!residential){facadeDetailCache.set(o,{walls:[]});return;}
  let area=0,front=-1,score=-Infinity;
  for(let i=0;i<pts.length;i++){let a=pts[i],b=pts[(i+1)%pts.length];area+=a[0]*b[1]-b[0]*a[1];}
@@ -4751,14 +4964,16 @@ function detailedFacade(cam,d,o){
  const bh=buildingBase(d,o),walls=[];
  for(let i=0;i<pts.length;i++){
  let a=pts[i],b=pts[(i+1)%pts.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<1.8)continue;
- let dx=(b[0]-a[0])/L,dy=(b[1]-a[1])/L,nx=dy*winding,ny=-dx*winding,faces=[];
+ let dx=(b[0]-a[0])/L,dy=(b[1]-a[1])/L,nx=dy*winding,ny=-dx*winding,faces=[],labels=[];
  const p=(u,h,n=.12)=>v3(a[0]+dx*u+nx*n,a[1]+dy*u+ny*n,bh+h);
  const face=(p,color,mat=0,near=false)=>faces.push({p,color,mat,near});
+ const labelSign=(lines,u,h,w,th,color,n)=>labels.push({lines,w,h:th,color,p:(x,y)=>p(u+x*(winding>0?-1:1),h+y,n),meshes:{}});
  const rect=(u,v,h,k,c,n=.035,mat=0,near=false)=>{u=Math.max(.04,u);v=Math.min(L-.04,v);h=Math.max(.03,h);k=Math.min(H-.03,k);if(v>u&&k>h)face([p(u,h,n),p(v,h,n),p(v,k,n),p(u,k,n)],c,mat,near);};
  const glass=(u,v,h,k)=>{rect(u,v,h,k,'#39464c',.045);rect(u+.07,v-.07,h+.07,k-.07,'#668b9d',.065,MAT.glass);rect((u+v)/2-.035,(u+v)/2+.035,h,k,'#c3c9c9',.08,0,true);rect(u+.08,v-.08,k-.16,k-.10,'#a6bdc7',.08,0,true);};
+ const main=i===front;
  if(kind==='industrial'){rect(.05,L-.05,.1,H-.1,'#a2a9ab',.045);for(let u=.4;u<L-.2;u+=.65)rect(u,u+.055,.2,H-.2,'#7c878c',.06,0,true);if(main){let w=Math.min(5,L*.45);rect((L-w)/2,(L+w)/2,.1,Math.min(H-.2,4.2),'#69777c',.08);for(let z=.3;z<Math.min(H-.2,4.2);z+=.3)rect((L-w)/2,(L+w)/2,z,z+.035,'#a6afb1',.1,0,true);}}
  if(kind==='school'){rect(.05,L-.05,.1,H-.1,'#e4ddc8',.045);}
- let floors=Math.max(1,Math.min(18,Number(t['building:levels'])||Math.round(H/3.3))),fh=H/floors,main=i===front,shopfront=(store||station)&&main;
+ let floors=Math.max(1,Math.min(18,Number(t['building:levels'])||Math.round(H/3.3))),fh=H/floors,shopfront=(store||station)&&main;
  rect(.06,L-.06,.04,.32,'#777c7d');rect(.06,L-.06,H-.23,H-.05,'#a4a8a7');
  for(let f=0;f<floors;f++){let z=f*fh,columns=Math.min(24,Math.max(1,Math.floor(L/(shopfront&&f===0?2.1:3.0)))),step=L/columns;
  if(f>0)rect(.08,L-.08,z-.08,z+.06,'#aeb2b0',.05,0,true);
@@ -4773,8 +4988,8 @@ function detailedFacade(cam,d,o){
  const stripes=cv[3],sh=band*.27/stripes.length;
  stripes.forEach((color,j)=>rect(.04,L-.04,lo+j*sh,lo+(j+1)*sh,color,.15));
  if(main){
- const text=String(cv[1]).slice(0,26),w=Math.min(L-.4,Math.max(1.4,text.length*.39)),u=(L-w)/2,th=band*.58,base=lo+band*.34;
- for(let [x,y,X,Y] of signPixels([text],false))rect(u+x*w,u+X*w,base+(1-Y)*th,base+(1-y)*th,cv[4],.17);
+ const text=String(cv[1]).slice(0,26),w=Math.min(L-.4,18),th=band*.66,base=lo+band*.29;
+ labelSign([text],L/2,base+th/2,w,th,cv[4],.19);
  // Projecting fascia canopy, with top, underside and front lip.
  const a0=.12,a1=L-.12,z=lo-.035,depth=.65;
  face([p(a0,z,.14),p(a1,z,.14),p(a1,z,depth),p(a0,z,depth)],'#c7c8c3');
@@ -4785,13 +5000,14 @@ function detailedFacade(cam,d,o){
  let dining=/^(restaurant|cafe|pub|bar)$/.test(kind),bays=Math.max(1,Math.min(20,Math.floor(L/(dining?2.8:1.7)))),step=L/bays;
  for(let j=0;j<bays;j++){let u=j*step+.10,v=(j+1)*step-.10,door=j===Math.floor(bays/2);rect(u,v,door?.12:(dining?.85:.36),Math.min(lo-.12,2.42),'#536b76',.11,MAT.glass);rect(u,u+.055,.12,Math.min(lo-.12,2.42),'#d5d8d5',.12);rect(u,v,1.05,1.10,'#b6c4c8',.12,0,true);if(door){rect((u+v)/2-.035,(u+v)/2+.035,.12,Math.min(lo-.12,2.42),'#e0e0dc',.13);rect((u+v)/2+.08,(u+v)/2+.22,1.0,1.06,'#eeeeea',.14,0,true);}}
  }
- }else if(shopfront&&L>3){let top=Math.min(H-.18,3.65),lo=Math.max(2.5,top-.65),col=/セブン|7-Eleven/i.test(name)?'#d66b25':/ローソン|Lawson/i.test(name)?'#1765ad':/ファミリーマート|FamilyMart/i.test(name)?'#249b50':/セイコーマート|Seicomart/i.test(name)?'#ed7824':'#36596d';rect(.1,L-.1,lo,top,col,.10);if(top>lo&&name){let text=String(name).slice(0,24),w=Math.min(L-.4,Math.max(1.5,text.length*.46)),u=(L-w)/2;for(let [x,y,X,Y] of signPixels([text],false))rect(u+x*w,u+X*w,top-Y*(top-lo),top-y*(top-lo),'#ffffff',.12,0,true);}}
+ }else if(!venue&&shopfront&&L>3){let top=Math.min(H-.18,3.65),lo=Math.max(2.5,top-.65),col=/セブン|7-Eleven/i.test(name)?'#d66b25':/ローソン|Lawson/i.test(name)?'#1765ad':/ファミリーマート|FamilyMart/i.test(name)?'#249b50':/セイコーマート|Seicomart/i.test(name)?'#ed7824':'#36596d';rect(.1,L-.1,lo,top,col,.10);if(top>lo&&name){let text=String(name).slice(0,24),w=Math.min(L-.4,18);labelSign([text],L/2,(lo+top)/2,w,(top-lo)*.82,'#ffffff',.14);}}
 
- walls.push({a,nx,ny,faces});
+ if(venue){const at=faces.length;venueFacade(venue,L,H,main,p,face,rect,labelSign);if(faces.length>at)faces.unshift(...faces.splice(at,1))}
+ walls.push({a,nx,ny,faces,labels});
  }
  data={walls};facadeDetailCache.set(o,data);
  }
- for(let wall of data.walls){if((cam.x-wall.a[0])*wall.nx+(cam.y-wall.a[1])*wall.ny<=0)continue;for(let f of wall.faces){if(f.near&&distance>45)continue;perspectivePoly(f.p,f.color,cam,null,1,false,f.mat);}}
+ for(let wall of data.walls){if((cam.x-wall.a[0])*wall.nx+(cam.y-wall.a[1])*wall.ny<=0)continue;for(let f of wall.faces){if(f.near&&distance>45)continue;perspectivePoly(f.p,f.color,cam,null,1,false,f.mat);}for(const label of wall.labels||[])drawFacilityLabel(cam,label);}
 }
 
 // Freestanding convenience-store pylon signs; placement inferred from road-facing frontage.
@@ -4817,15 +5033,15 @@ function conveniencePylon(cam,d,o,cv){
   conveniencePylonCache.set(o,q);
  }
  if(!q)return;let distance=Math.hypot(q.x-cam.x,q.y-cam.y);if(distance>Math.min(cam.far,300))return;
- let {x,y,h,ux,uy}=q,faces=[],p=(u,v,z)=>v3(x+ux*u-uy*v,y+uy*u+ux*v,h+z),face=(a,c)=>faces.push({p:a.map(v=>p(...v)),c});
+ let {x,y,h,ux,uy}=q,faces=[],labels=[],p=(u,v,z)=>v3(x+ux*u-uy*v,y+uy*u+ux*v,h+z),face=(a,c)=>faces.push({p:a.map(v=>p(...v)),c});
  let box=(u,v,U,V,z,Z,c)=>{let A=[[u,v,z],[U,v,z],[U,V,z],[u,V,z]],B=A.map(a=>[a[0],a[1],Z]);for(let i=0;i<4;i++)face([A[i],A[(i+1)%4],B[(i+1)%4],B[i]],shadeColor(c,i%2?-.14:0));face(B,c);};
  box(-.38,-.38,.38,.38,0,.22,'#a3a5a4');box(-.14,-.14,.14,.14,.22,6.5,'#d1d4d4');
  let W=1.25,Z=6.2,H=2.05;box(-W,-.19,W,.19,Z,Z+H,cv[2]);
  for(let side of [-1,1]){let v=side*.205,rect=(a,b,c,e,col)=>face([[a*side,v,c],[b*side,v,c],[b*side,v,e],[a*side,v,e]],col);
   rect(-W,W,Z,Z+H,cv[2]);let stripes=cv[3];stripes.forEach((c,i)=>rect(-W,W,Z+i*.48/stripes.length,Z+(i+1)*.48/stripes.length,c));
-  if(distance<150){let text=cv[1]==='7-ELEVEN'?['7','ELEVEN']:cv[1].length>12?[cv[1].slice(0,12),cv[1].slice(12,24)]:[cv[1]];for(let [a,b,c,e] of signPixels(text,false))rect(-1.13+a*2.26,-1.13+c*2.26,Z+.55+(1-e)*1.38,Z+.55+(1-b)*1.38,cv[4]);}
+  if(distance<150&&side*((cam.y-y)*ux-(cam.x-x)*uy)>=0){let text=cv[1]==='7-ELEVEN'?['7','ELEVEN']:cv[1].length>12?[cv[1].slice(0,12),cv[1].slice(12,24)]:[cv[1]];labels.push({lines:text,w:2.26,h:1.38,color:cv[4],p:(u,z)=>p(side*u,side*.224,Z+1.24+z)});}
  }
- faces.sort((a,b)=>b.p.reduce((s,p)=>s+Math.hypot(p.x-cam.x,p.y-cam.y),0)/b.p.length-a.p.reduce((s,p)=>s+Math.hypot(p.x-cam.x,p.y-cam.y),0)/a.p.length);for(let f of faces)perspectivePoly(f.p,f.c,cam);
+ faces.sort((a,b)=>b.p.reduce((s,p)=>s+Math.hypot(p.x-cam.x,p.y-cam.y),0)/b.p.length-a.p.reduce((s,p)=>s+Math.hypot(p.x-cam.x,p.y-cam.y),0)/a.p.length);for(let f of faces)perspectivePoly(f.p,f.c,cam);for(const label of labels)drawFacilityLabel(cam,label);
 }
 
 const forestLayer={index:null,files:null,tiles:new Map(),cache:new Map(),generation:0,active:0,queue:[],failed:0};
@@ -4996,7 +5212,7 @@ function fuelPlacement(d,q){
  fuelPlacementCache.set(q,{grid:d.buildingGrid,pos});return pos;
 }
 function facilityKind(d,o){
- let t=o.tags||{};if(t.amenity==='fuel')return 'fuel';if(t.amenity==='school'||['school','college','university'].includes(t.building))return 'school';if(['industrial','factory','warehouse'].includes(t.building)||t.man_made==='works')return 'industrial';
+ const venue=venueFor(d,o);if(venue)return venue.kind;let t=o.tags||{};if(t.amenity==='fuel')return 'fuel';if(t.amenity==='school'||['school','college','university'].includes(t.building))return 'school';if(['industrial','factory','warehouse'].includes(t.building)||t.man_made==='works')return 'industrial';
  for(let z of landNear(d,o.x,o.y,o.x,o.y)){let t=z.tags||{};if(!landContains(z.rings[0],o.x,o.y)||z.rings.slice(1).some(r=>landContains(r,o.x,o.y)))continue;if(t.amenity==='school')return 'school';if(t.landuse==='industrial')return 'industrial';if(t.amenity==='fuel')return 'fuel';}
  return '';
 }
@@ -5020,9 +5236,9 @@ function scenicFacilities(cam,d){if(!d.grid||!d.buildingGrid)return;let r=Math.m
 function sceneryDecor(cam,d){
  if(!d||cam.underground)return;
  scenicLand(cam,d);
- scenicFacilities(cam,d);
+ scenicFacilities(cam,d);venueObjects(cam,d);
  const rad=Math.min(cam.far,180), dist=(x,y)=>Math.hypot(x-cam.x,y-cam.y);
- if($('showBuildings').checked){let budget=0;for(const o of nearbyBuildings(d,cam.x,cam.y,110).sort((a,b)=>Math.hypot(a.x-cam.x,a.y-cam.y)-Math.hypot(b.x-cam.x,b.y-cam.y))){if(replacedFuelBuilding(d,o))continue;let k=facilityKind(d,o);if(!k&&budget++>=90)continue;detailedFacade(cam,d,o);}}
+ if($('showBuildings').checked){let budget=0;for(const o of nearbyBuildings(d,cam.x,cam.y,110).sort((a,b)=>Math.hypot(a.x-cam.x,a.y-cam.y)-Math.hypot(b.x-cam.x,b.y-cam.y))){if(replacedFuelBuilding(d,o)||venueFor(d,o)?.kind==='beacon')continue;let k=facilityKind(d,o);if(!k&&budget++>=90)continue;detailedFacade(cam,d,o);}}
  if(!d.grid||!d.buildingGrid)return;
  if($('showBuildings').checked){let seen=new Set(),count=0;for(let o of nearbyBuildings(d,cam.x,cam.y,300)){if(seen.has(o)||o.clipFragment)continue;seen.add(o);let cv=convenienceStyle(o.tags||{})||commercialPylonStyle(o.tags||{});if(cv){conveniencePylon(cam,d,o,cv);if(++count>=24)break;}}}
  const zones=landNear(d,cam.x-rad,cam.y-rad,cam.x+rad,cam.y+rad);if(!forestLayer.index&&!zones.some(z=>z.trees))return;
@@ -5049,14 +5265,14 @@ function sceneryDecor(cam,d){
 
 function drawBuildings(cam,d){if(activeGPU&&ultra){if(!d?.buildingGrid||!$('showBuildings').checked)return;let grids=simpleBuildingMeshes.get(d.buildingGrid);if(!grids){grids=new Map();simpleBuildingMeshes.set(d.buildingGrid,grids);}let cell=d.buildingCell,r=cam.far+(d.buildingMaxRadius??250);for(let i=Math.floor((cam.x-r)/cell);i<=Math.floor((cam.x+r)/cell);i++)for(let j=Math.floor((cam.y-r)/cell);j<=Math.floor((cam.y+r)/cell);j++){let key=i+','+j,items=d.buildingGrid.get(key);if(!items?.length)continue;let b=jpBuildingBatch(d,grids,key,items);let dx=(i+.5)*cell-cam.x,dy=(j+.5)*cell-cam.y,z=dx*cam.sin-dy*cam.cos,side=dx*cam.cos+dy*cam.sin,pad=b.pad+cell*.72;if(!cam.flight&&(z<-pad||z>cam.far+pad||Math.abs(side)>Math.max(0,z)*2.7+pad*4))continue;enqueueMesh(b.batch);}return;}let faces=[],windows=[];let dep=(x,y)=>(x-cam.x)*cam.sin-(y-cam.y)*cam.cos;
  const lerp=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,h:a.h+(b.h-a.h)*t});
- for(let o of nearbyBuildings(d,cam.x,cam.y,cam.far+35)){if(replacedFuelBuilding(d,o))continue;let z=dep(o.x,o.y),side=(o.x-cam.x)*cam.cos+(o.y-cam.y)*cam.sin;if(cam.flight?Math.hypot(z,side)>cam.radius+o.radius: (z+o.radius<cam.near||z-o.radius>cam.far||Math.abs(side)>Math.max(0,z)*1.6+o.radius*2+10))continue;
+ for(let o of nearbyBuildings(d,cam.x,cam.y,cam.far+35)){if(replacedFuelBuilding(d,o)||venueFor(d,o)?.kind==='beacon')continue;let z=dep(o.x,o.y),side=(o.x-cam.x)*cam.cos+(o.y-cam.y)*cam.sin;if(cam.flight?Math.hypot(z,side)>cam.radius+o.radius: (z+o.radius<cam.near||z-o.radius>cam.far||Math.abs(side)>Math.max(0,z)*1.6+o.radius*2+10))continue;
   let pts=o.points,bh=buildingBase(d,o),bottom=buildingFooting(d,o,bh),base=pts.map(p=>v3(p[0],p[1],bottom)),top=pts.map(p=>v3(...p,bh+o.height));
   for(let i=0;i<pts.length;i++){let j=(i+1)%pts.length,a=pts[i],b=pts[j],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;if(dx*(cam.y-a[1])-dy*(cam.x-a[0])>=0)continue;
    let outward={x:dy/len,y:-dx/len},light=(outward.x*-0.65+outward.y*-0.35),depth=(dep(...a)+dep(...b))/2;
    let baseColor=Math.abs(dx)>Math.abs(dy)?o.colors[0]:o.colors[1],color=shadeColor(baseColor,light*0.18);
    let A=base[i],B=base[j],C=top[j],D=top[i];
    faces.push({p:[A,B,C,D],color,mat:MAT.wall,base:bh,stroke:shadeColor(color,-.42),z:depth});
-   if(!ultra&&len>9&&o.height>6&&depth<(cam.lowDetail?25:renderCostEMA>30?60:95)){let detail=cam.lowDetail||renderCostEMA>30&&depth>30,cols=Math.max(1,Math.min(detail?2:4,Math.floor(len/4.2))),rows=Math.max(1,Math.min(detail?2:5,Math.floor(o.height/3.2)));
+   if(!ultra&&!venueFor(d,o)&&len>9&&o.height>6&&depth<(cam.lowDetail?25:renderCostEMA>30?60:95)){let detail=cam.lowDetail||renderCostEMA>30&&depth>30,cols=Math.max(1,Math.min(detail?2:4,Math.floor(len/4.2))),rows=Math.max(1,Math.min(detail?2:5,Math.floor(o.height/3.2)));
     A={...A,h:bh};B={...B,h:bh};
     for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){let tx1=.12+c*(.76/cols),tx2=tx1+.48/cols,ty1=.18+r*(.68/rows),ty2=ty1+.40/rows;let p1=lerp(lerp(A,B,tx1),lerp(D,C,tx1),ty1),p2=lerp(lerp(A,B,tx2),lerp(D,C,tx2),ty1),p3=lerp(lerp(A,B,tx2),lerp(D,C,tx2),ty2),p4=lerp(lerp(A,B,tx1),lerp(D,C,tx1),ty2);windows.push({base:bh,p:[p1,p2,p3,p4].map(p=>({...p,x:p.x+outward.x*.025,y:p.y+outward.y*.025})),color:shadeColor(baseColor,.24),stroke:shadeColor(baseColor,-.08),z:depth-.01,alpha:.74});}
    }
@@ -5069,7 +5285,7 @@ function drawBuildings(cam,d){if(activeGPU&&ultra){if(!d?.buildingGrid||!$('show
 }
 
 function indexTolls(d){d.tollGrid=new Map();let seen=new Map();for(let r of d.roads||[]){let t=r.signTags||{},explicit=r.tollNodes||[],tag=/料金所/.test(t.name||'')||t.barrier==='toll_booth'||t.barrier==='toll_gantry';if(!explicit.length&&!tag)continue;let [a,b]=r.points,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<.1)continue;dx/=l;dy/=l;for(let n of explicit.length?explicit:[{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,gantry:t.barrier==='toll_gantry'}]){let x=n.x,y=n.y,k=Math.floor(x/128)+','+Math.floor(y/128);let duplicate=false;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let q of d.tollGrid.get((Math.floor(x/128)+i)+','+(Math.floor(y/128)+j))||[])if(Math.hypot(q.x-x,q.y-y)<25)duplicate=true;if(duplicate)continue;let h=(a[2]||0)+((b[2]||0)-(a[2]||0))*Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l))+(d.elevation&&d.ground?d.ground(x,y):0);let q={x,y,h,dx,dy,w:Math.max(4,r.width),gantry:n.gantry};if(!d.tollGrid.has(k))d.tollGrid.set(k,[]);d.tollGrid.get(k).push(q);}}}
-function drawTolls(cam,d){if(!d?.tollGrid)return;let rad=Math.min(cam.far,250);for(let i=Math.floor((cam.x-rad)/128);i<=Math.floor((cam.x+rad)/128);i++)for(let j=Math.floor((cam.y-rad)/128);j<=Math.floor((cam.y+rad)/128);j++)for(let q of d.tollGrid.get(i+','+j)||[]){if(Math.hypot(q.x-cam.x,q.y-cam.y)>rad)continue;let pt=(u,v,z)=>v3(q.x-q.dy*u+q.dx*v,q.y+q.dx*u+q.dy*v,q.h+z),face=(a,c)=>perspectivePoly(a.map(p=>pt(...p)),c,cam),box=(a,b,c,e,z,h,col)=>{let A=[[a,b,z],[c,b,z],[c,e,z],[a,e,z]],B=A.map(p=>[p[0],p[1],h]);for(let k=0;k<4;k++)face([A[k],A[(k+1)%4],B[(k+1)%4],B[k]],shadeColor(col,k%2?-.18:-.06));face(B,col);face(A.slice().reverse(),shadeColor(col,-.25));};let w=q.w/2+1,lanes=Math.max(1,Math.min(5,Math.floor(q.w/4.2)));for(let side of [-1,1])box(side*w-.18,-1,side*w+.18,1,0,5.4,'#a4afb3');box(-w-.5,-2.7,w+.5,2.7,5.4,5.9,'#537b88');for(let k=0;k<lanes;k++){let u=-q.w/2+(k+.5)*q.w/lanes,etc=k===0,lines=[etc?'ETC':'一般'];if(!q.gantry&&k>0){let b=-q.w/2+k*q.w/lanes;box(b-.4,-1.7,b+.4,1.7,0,.22,'#b8b9ad');box(b-.35,-.9,b+.35,.9,.22,2.6,'#e1e3db');box(b-.36,-.91,b+.36,.91,1.2,2.1,'#597b89');}let a=u-1.2,b=u+1.2,v=-2.72;face([[a,v,4.55],[b,v,4.55],[b,v,5.35],[a,v,5.35]],etc?'#51459b':'#087443');for(let [x,y,X,Y] of signPixels(lines,true))face([[a+x*2.4,v-.015,5.35-Y*.8],[a+X*2.4,v-.015,5.35-Y*.8],[a+X*2.4,v-.015,5.35-y*.8],[a+x*2.4,v-.015,5.35-y*.8]],'#ffffff');box(u-.1,-2.8,u+.1,-2.65,4.2,4.4,'#39d96a');}}}
+function drawTolls(cam,d){if(!d?.tollGrid)return;let rad=Math.min(cam.far,250);for(let i=Math.floor((cam.x-rad)/128);i<=Math.floor((cam.x+rad)/128);i++)for(let j=Math.floor((cam.y-rad)/128);j<=Math.floor((cam.y+rad)/128);j++)for(let q of d.tollGrid.get(i+','+j)||[]){if(Math.hypot(q.x-cam.x,q.y-cam.y)>rad)continue;let pt=(u,v,z)=>v3(q.x-q.dy*u+q.dx*v,q.y+q.dx*u+q.dy*v,q.h+z),face=(a,c)=>perspectivePoly(a.map(p=>pt(...p)),c,cam),box=(a,b,c,e,z,h,col)=>{let A=[[a,b,z],[c,b,z],[c,e,z],[a,e,z]],B=A.map(p=>[p[0],p[1],h]);for(let k=0;k<4;k++)face([A[k],A[(k+1)%4],B[(k+1)%4],B[k]],shadeColor(col,k%2?-.18:-.06));face(B,col);face(A.slice().reverse(),shadeColor(col,-.25));};let w=q.w/2+1,lanes=Math.max(1,Math.min(5,Math.floor(q.w/4.2)));for(let side of [-1,1])box(side*w-.18,-1,side*w+.18,1,0,5.4,'#a4afb3');box(-w-.5,-2.7,w+.5,2.7,5.4,5.9,'#537b88');for(let k=0;k<lanes;k++){let u=-q.w/2+(k+.5)*q.w/lanes,etc=k===0,lines=[etc?'ETC':'一般'];if(!q.gantry&&k>0){let b=-q.w/2+k*q.w/lanes;box(b-.4,-1.7,b+.4,1.7,0,.22,'#b8b9ad');box(b-.35,-.9,b+.35,.9,.22,2.6,'#e1e3db');box(b-.36,-.91,b+.36,.91,1.2,2.1,'#597b89');}let a=u-1.2,b=u+1.2,v=-2.72,front=(cam.x-q.x)*q.dx+(cam.y-q.y)*q.dy<v;face([[a,v,4.55],[b,v,4.55],[b,v,5.35],[a,v,5.35]],front?(etc?'#51459b':'#087443'):'#929b9f');if(front)for(let [x,y,X,Y] of signPixels(lines,true))face([[a+x*2.4,v-.015,5.35-Y*.8],[a+X*2.4,v-.015,5.35-Y*.8],[a+X*2.4,v-.015,5.35-y*.8],[a+x*2.4,v-.015,5.35-y*.8]],'#ffffff');box(u-.1,-2.8,u+.1,-2.65,4.2,4.4,'#39d96a');}}}
 
 function indexRoadSigns(d){
  d.signGrid=new Map();let last=new Map(),ends=new Map();
@@ -5171,7 +5387,7 @@ function indexExitSigns(d){
 const signGlyphs=new Map();
 const signGlyphBounds=new Map();
 // Fit the actual ink bounds rather than the nominal font size into each row.
-function signPixels(lines,guide){let key=JSON.stringify([lines,guide]);if(signGlyphs.has(key))return signGlyphs.get(key);let cv=document.createElement('canvas');cv.width=guide?256:64;cv.height=guide?96:40;let c=cv.getContext('2d');c.fillStyle='white';c.textAlign='center';c.textBaseline='alphabetic';let weights=lines.map(v=>guide&&v==='↑'?.65:1),sum=weights.reduce((a,b)=>a+b,0)||1,top=0;lines.forEach((v,i)=>{let row=cv.height*weights[i]/sum,cy=top+row/2;top+=row;let size=Math.ceil(row*1.5),m;function measure(){c.font=`700 ${size}px "Yu Gothic", "Meiryo", "Noto Sans CJK JP", sans-serif`;m=c.measureText(v);let asc=m.actualBoundingBoxAscent??size*.8,desc=m.actualBoundingBoxDescent??size*.2,wide=(m.actualBoundingBoxLeft??m.width/2)+(m.actualBoundingBoxRight??m.width/2);return {asc,desc,wide};}let b=measure();if(b.asc+b.desc>row*.88||b.wide>cv.width*.94){
+function signPixels(lines,guide){let key=JSON.stringify([lines,guide]);if(signGlyphs.has(key))return signGlyphs.get(key);let cv=document.createElement('canvas');let facility=guide==='facility'||guide==='facilitySmall',small=guide==='facilitySmall',letters=Math.max(1,...lines.map(v=>Array.from(String(v)).length));cv.width=facility?Math.min(small?256:512,Math.max(small?48:96,letters*(small?13:24))):guide?256:64;cv.height=facility?Math.min(144,lines.length*(small?28:48)):guide?96:40;let c=cv.getContext('2d');c.fillStyle='white';c.textAlign='center';c.textBaseline='alphabetic';let weights=lines.map(v=>guide&&v==='↑'?.65:1),sum=weights.reduce((a,b)=>a+b,0)||1,top=0;lines.forEach((v,i)=>{let row=cv.height*weights[i]/sum,cy=top+row/2;top+=row;let size=Math.ceil(row*1.5),m;function measure(){c.font=`${facility?800:700} ${size}px "Yu Gothic", "Meiryo", "Noto Sans CJK JP", sans-serif`;m=c.measureText(v);let asc=m.actualBoundingBoxAscent??size*.8,desc=m.actualBoundingBoxDescent??size*.2,wide=(m.actualBoundingBoxLeft??m.width/2)+(m.actualBoundingBoxRight??m.width/2);return {asc,desc,wide};}let b=measure();if(b.asc+b.desc>row*.88||b.wide>cv.width*.94){
  let lo=1,hi=size;
  while(hi-lo>1){size=(hi+lo)>>1;b=measure();if(b.asc+b.desc>row*.88||b.wide>cv.width*.94)hi=size;else lo=size}
  size=lo;b=measure()
@@ -6770,7 +6986,7 @@ if(!serverCoursesAvailable)serverCourseStatus('HTTP / HTTPS で開いた場合�
 // All Range responses are validated before decoding. No full file fetch on a chunk miss.
 function parseContentRange(r){let m=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(r.headers.get('Content-Range')||'');if(!m)return null;let a=m.slice(1).map(Number);return a.every(Number.isSafeInteger)&&a[0]<=a[1]&&a[1]<a[2]?a:null;}
 function responseValidator(r){let etag=r.headers.get('ETag');if(etag&&!etag.startsWith('W/'))return etag;return r.headers.get('Last-Modified')||null;}
-async function openServerMap(name){
+async function openServerMap(name,reloadSource=null){
  if(!isMapName(name)||!serverCoursesAvailable)throw Error('MTMAPファイル名が不正');
  let url=new URL(encodeURIComponent(name),serverCourseRoot);
  $('mapLoadPhase').textContent='サーバーに接続';$('mapLoadDetails').textContent=name+' / 部分取得を確認中…';
@@ -6798,7 +7014,7 @@ async function openServerMap(name){
  let whole=null,invalid=false;
  async function get(start,end){
   if(start===end)return new ArrayBuffer(0);
-  const changed=()=>Error(name+'：ファイル更新を検出 / コースを再読込してね');
+  const changed=()=>{if(reloadSource)reloadSource.reason='サーバー上の地図ファイルが更新されたため、新しいデータの取得が必要';return Error(name+'：ファイル更新を検出 / コースを再読込してね')};
   for(let attempt=0;attempt<3;attempt++){
    if(invalid)throw changed();
    try{
@@ -6815,7 +7031,7 @@ async function openServerMap(name){
      }
      if(q.status===206){
       const cr=parseContentRange(q);
-      if(!cr||cr[0]!==start||cr[1]!==end-1||cr[2]!==total){discard();throw Error('Content-Range不一致')}
+      if(cr&&cr[2]!==total){discard();invalid=true;throw changed()}if(!cr||cr[0]!==start||cr[1]!==end-1){discard();throw Error('Content-Range不一致')}
       const buf=await q.arrayBuffer();
       if(buf.byteLength!==end-start)throw Error('部分取得サイズ不一致');
       if(invalid)throw changed();
@@ -6824,7 +7040,7 @@ async function openServerMap(name){
      if(whole)discard();
      else{
       const len=q.headers.get('Content-Length');
-      if(len!==null&&!q.headers.get('Content-Encoding')&&Number(len)!==total){discard();throw Error('パーツ容量不一致')}
+      if(len!==null&&!q.headers.get('Content-Encoding')&&Number(len)!==total){discard();invalid=true;throw changed()}
       whole=q.blob().then(blob=>{
        if(blob.size!==total)throw Error('受信したパーツが不完全');
        return blob
@@ -6856,7 +7072,7 @@ async function readRemoteSmall(f,onProgress){
  try{while(true){let {done,value}=await reader.read();if(done)return result+decoder.decode();n+=value.byteLength;result+=decoder.decode(value,{stream:true});onProgress(n);}}
  finally{reader.releaseLock();}
 }
-$('serverCourseLoad').onclick=()=>{let name=$('serverCourseName').value;if(isMapName(name)&&!osmBusy)importMapFiles([{name}],()=>serverMapParts(name),name);};
+$('serverCourseLoad').onclick=()=>{let name=$('serverCourseName').value;if(isMapName(name)&&!osmBusy)importMapFiles([{name}],source=>serverMapParts(name,source),name);};
 // v93 supports independent layers and legacy cumulative JSON.
 function cumulativeFileInfo(file){let m=/^(.*)_roads(_buildings)?(_water)?(_elevation)?(_extras)?\.json$/i.exec(file.name);return m?{stem:m[1].toLowerCase(),rank:(m[2]?1:0)+(m[3]?2:0)+(m[4]?4:0)+(m[5]?8:0)}:null;}
 function importBBox(data){return data.requested_bbox||data.wideCoverage?.bbox||data.waterMesh?.bbox||data.elevationGrid?.bbox;}
@@ -6939,13 +7155,13 @@ function groupMapParts(files){
  }
  return out;
 }
-async function serverMapParts(name){
+async function serverMapParts(name,reloadSource=null){
  const p=partInfo(name);
- if(!p)return openServerMap(name);
- const first=await openServerMap(p.file(1)),pending=new Map([[1,Promise.resolve(first)]]);
+ if(!p)return openServerMap(name,reloadSource);
+ const first=await openServerMap(p.file(1),reloadSource),pending=new Map([[1,Promise.resolve(first)]]);
  return virtualMap(p,first.size,i=>{
   if(pending.size>=6&&!pending.has(i))pending.delete(pending.keys().next().value);
-  if(!pending.has(i))pending.set(i,openServerMap(p.file(i)).then(f=>{if(f.size!==(i===p.count?p.size-(p.count-1)*first.size:first.size))throw Error('分割サイズ不一致');return f}).catch(e=>{pending.delete(i);throw Error(p.file(i)+'：'+e.message);}));
+  if(!pending.has(i))pending.set(i,openServerMap(p.file(i),reloadSource).then(f=>{if(f.size!==(i===p.count?p.size-(p.count-1)*first.size:first.size))throw Error('分割サイズ不一致');return f}).catch(e=>{pending.delete(i);throw Error(p.file(i)+'：'+e.message);}));
   return pending.get(i);
  },true);
 }
@@ -7028,7 +7244,7 @@ async function jpGroup(a,i,j){
 }
 function jpHUD(d,msg){
  if(!d?.jp||d!==courses[mode])return;
- let e=$('chunkHud'),a=d.jp.a;
+ syncCourseReloadNotice(d);let e=$('chunkHud'),a=d.jp.a;
  e.hidden=false;
  let status=msg||a.phase||(a.problem?'一部未取得 / 再試行待ち':a.ready<a.active.size?'周辺地図を取得中':'走行中に自動更新');
  let value='全国  ｜  60 × 60 km  '+a.ready+'/'+a.active.size+'  ｜  '+status;
@@ -7250,8 +7466,8 @@ function jpSwap(pair,resetCar=false,pose=null){
  if(old?.jp?.o!==d.jp.o||!d.jp.a.active.size)jpWarm(d);
  jpHUD(d)
 }
-async function jpImport(pack,serverName){
- const a=pack.japan,o=jpOrigin(a.start.x,a.start.y),job=a.job={kind:'import'};
+async function jpImport(pack,serverName,resume=null){
+ const a=pack.japan,target=resume?jpWorld(resume.lat,resume.lon):a.start,o=jpOrigin(target.x,target.y),job=a.job={kind:'import'};
  const report=msg=>{
   let step=msg.includes('描画')?7:msg.includes('交差点')?5:msg.includes('付帯物')?6:msg.includes('反映')?7:msg.includes('道路')?3:0;
   $('mapLoadPhase').textContent='全国コース  /  60 × 60 km';$('mapLoadValue').textContent=step+' / 8';
@@ -7263,8 +7479,8 @@ async function jpImport(pack,serverName){
   const bytes=await a.file.slice(pos,pos+size).arrayBuffer();
   a.image=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
   jpStartPainter(a);
-  const pair=await jpBuild(a,o,a.start,job,()=>!a.closed,report);
-  const pose=jpNearest(pair.d,0,0);
+  const pair=await jpBuild(a,o,target,job,()=>!a.closed,report);
+  const pose=resume?reloadPose(pair.d,resume,0,0):jpNearest(pair.d,0,0);
   a.job=null;wideDownloads.delete('wideCustom');
   jpSwap(pair,true,pose);a.departure=pair;
   importStatus('全国コース / 出発地点の周辺から走行開始');
@@ -7777,11 +7993,11 @@ if(pack.blobs&&typeof window!=='undefined'){
  try{return await tileOffThread(pack,key,d,source)}catch(error){console.warn('区画処理を再試行',error)}
 }
 for await(let line of chunkLines(source)){if(!line)continue;let [kind,v]=JSON.parse(line);if(kind==='b')elements.push(v);else if(kind==='w')tiles.push(v);else throw Error('不明な区画データ');}let data={elements},water=tiles.length?parseWaterMesh({waterMesh:{version:1,cell:256,center:d.center,bbox:d.bbox,tiles}},d):null;return {buildings:osmBuildings(data,d),addresses:osmAddresses(data,d),water};}
-function chunkStatus(d,detail=''){if(d!==courses[mode])return;if(d?.jp)return jpHUD(d,detail);let p=d?.chunkPack,el=$('chunkHud');el.hidden=!p;if(p)el.textContent=(detail?detail+' ｜ ':'')+(p.phase?p.phase+' ｜ ':'')+((p.file.remote?'サーバー':'ローカル')+(p.file.virtual?'・分割版':''))+'区画ストリーミング  /  展開 '+p.cache.size+' / '+p.totalChunks+' 区画';}
+function chunkStatus(d,detail=''){if(d!==courses[mode])return;syncCourseReloadNotice(d);if(d?.jp)return jpHUD(d,detail);let p=d?.chunkPack,el=$('chunkHud');el.hidden=!p;if(p)el.textContent=(detail?detail+' ｜ ':'')+(p.phase?p.phase+' ｜ ':'')+((p.file.remote?'サーバー':'ローカル')+(p.file.virtual?'・分割版':''))+'区画ストリーミング  /  展開 '+p.cache.size+' / '+p.totalChunks+' 区画';}
 async function refreshChunks(d,x,y,vx=0,vy=0){let p=d?.chunkPack;if(!p||p.loading)return;let required=chunkKeys(p,x,y,650),wanted=[...new Set([...required,...chunkKeys(p,x+vx*10,y+vy*10,650)])],sig=wanted.slice().sort().join(';');if(p.active&&p.signature===sig&&!p.error)return;p.loading=true;p.error='';chunkStatus(d,'先読み中');try{const missing=wanted.filter(k=>!p.cache.has(k));
 for(let i=0;i<missing.length;i+=3)await Promise.all(missing.slice(i,i+3).map(async k=>p.cache.set(k,await readChunk(p,k,d))));let bs=[],addresses=p.baseAddresses.slice(),grid=new Map(),count=0;for(let k of wanted){let q=p.cache.get(k);for(let b of q.buildings)bs.push(b);for(let a of q.addresses)addresses.push(a);if(q.water)for(let [key,t] of q.water.grid){if(!grid.has(key)){grid.set(key,t);count+=t.xy.length/6;}}}indexBuildings(d,bs);d.addresses=addresses;d.water=p.index.counts?.waterTiles?{grid,count,area:null,raw:null}:null;for(let k of [...p.cache.keys()])if(!wanted.includes(k))p.cache.delete(k);if(p.blobs)for(const key of p.blobs.keys())if(!wanted.includes(key))p.blobs.delete(key);p.signature=sig;p.active=new Set(wanted);miniBackground=null;if(d===courses[mode]){sceneStill=null;mirrorPosition=null;}lastAddressTick=-Infinity;chunkStatus(d);}catch(e){p.error=e.message;chunkStatus(d,'区画再試行・リセットで開始地点へ / '+e.message);throw e;}finally{p.loading=false;}}
 let chunkLastTick=-Infinity;
-function tickChunks(now){let d=courses[mode],p=d?.chunkPack;if(d?.jp)return jpTick(d,now);if(!p){chunkStatus(d);return true;}if(p.quick&&Math.max(Math.abs(car.x),Math.abs(car.y))>=1350){chunkStatus(d,p.failed?'全域取得失敗 / コースを再読み込み':'全域の準備待ち / 一時停止');return false}
+function tickChunks(now){let d=courses[mode],p=d?.chunkPack;syncCourseReloadNotice(d);if(d?.jp)return jpTick(d,now);if(!p){chunkStatus(d);return true;}if(p.quick&&Math.max(Math.abs(car.x),Math.abs(car.y))>=1350){chunkStatus(d,p.failed?'全域取得失敗 / コースを再読み込み':'全域の準備待ち / 一時停止');return false}
 let vx=Math.sin(car.a)*car.v+Math.cos(car.a)*car.u,vy=-Math.cos(car.a)*car.v+Math.sin(car.a)*car.u;
 if(p.tiles&&!trackWindow(d,p,now,vx,vy)){chunkStatus(d,'道路の準備待ち・リセットで開始地点へ');return false}
 if(now-chunkLastTick>200&&!p.loading&&!(p.retryAt>now)){chunkLastTick=now;refreshChunks(d,car.x,car.y,vx,vy).catch(()=>{p.retryAt=performance.now()+2500});}let safe=chunkKeys(p,car.x,car.y,160).every(k=>p.active?.has(k));if(!safe)chunkStatus(d,p.error?'再試行中・リセットで開始地点へ / '+p.error:'周辺を読込中・リセットで開始地点へ');return safe;}
@@ -7859,11 +8075,11 @@ function trackWindow(d,p,now,vx,vy){
  if((a||b)&&!p.moving&&!(p.retry>now))moveWindow(d,p.i+a,p.j+b);
  return Math.max(Math.abs(x),Math.abs(y))<1.39
 }
-async function firstLayers(p){
+async function firstLayers(p,resume=null){
  if(p.index.roadTiles&&typeof DecompressionStream==='function'){
   try{
-   p.tiles=new Map();p.i=p.j=0;
-   const files=await roadWindow(p,0,0);
+   p.tiles=new Map();const xy=resume?reloadXY({center:p.index.center,bbox:p.index.bbox},resume):{x:0,y:0};p.i=Math.floor(xy.x/1000);p.j=Math.floor(xy.y/1000);
+   const files=await roadWindow(p,p.i,p.j);
    const data=await readMapFiles([...files,...p.base.filter(f=>/_(elevation|sea)\.json$/i.test(f.name))],1e9);
    if(!data.elements?.some(e=>e.tags?.highway))throw Error('中心部に道路なし');
    p.pending=[];return data
@@ -7871,6 +8087,7 @@ async function firstLayers(p){
  }
 
  const layers=p.base,quick=p.index.startup,dem=layers.filter(f=>/_elevation\.json$/i.test(f.name));
+ if(resume){p.tiles=null;p.quick=false;p.pending=[];return readMapFiles(layers,1e9)}
  if(typeof DecompressionStream==='function'&&Array.isArray(quick)&&quick.length===2&&quick.every(Number.isSafeInteger)&&quick[0]>=0&&quick[1]>0&&quick[0]+quick[1]<=p.file.size-16){
   try{
    $('mapLoadDetails').textContent='開始地点の道路と付帯物を展開中…';
@@ -7948,7 +8165,7 @@ function mapThread(){
  // MAP_FUNCTIONS
 }
 function newMapThread(){
- const code='('+mapThread.toString().replace('OVERVIEW_RANKS',JSON.stringify(overviewRanks)).replace('// MAP_FUNCTIONS',()=>[roadMaterialTable,buildLand,landContains,jpModel,jpTerrain,jpInflate,networkPackets,getOverviewIndex,overviewRank,mapExpress,readChunk,chunkLines,parseWaterMesh,osmBuildings,buildingShape,buildingArea,cleanBuildingPolygon,buildingClipHalf,buildingRoadPlanes,buildingSubtract,importedBuildingParts,buildingBase,trianglesFor,osmAddresses,osmRoads,osmElevationValue,clipSegment,ensureOsmClearance,buildNetwork,limitRoadGrades,fitSurveyedRoads,tunnelHasRoof,roadSpeedInfo,parseSpeedLimit,routeShieldInfo,areaBounds,indexLaneGeometry,shoulderInset,laneLayout,expressKind,realignRampJoins,auxWidth,roadCrossPoint,expressSection,expressNeighbors,indexRoadSigns,indexJunctionGuides,limitedAccessRoad,indexExitSigns,offsetLaneSigns,roadEdge,indexTolls,indexBuildings,tollOverlapsBuilding,clearBuildingRoads,touchesFillet,roundJunction,filletPoint,buildingRoadOverlap,approximateBuildings,indexOsmExtras,smoothRailProfile,osmExtras,nearRoundCurb,filletHit,filletHeight,prepareCross,crossEnd,fadeLight,crossAt,deckHeight,railPlatformTag,streetData,railCellKey,railHidden,osmRailways,railSurface,railStationTag,railBins,subwayStation,parseElevation,readMapFiles,cumulativeFileInfo,mapLoadBytes,readRemoteSmall,readSmallMapFile,parseMapStream,importBBox,sameImportBBox].map(f=>f.toString()).join('\n'))+')()';
+ const code='('+mapThread.toString().replace('OVERVIEW_RANKS',JSON.stringify(overviewRanks)).replace('// MAP_FUNCTIONS',()=>[venueType,roadMaterialTable,buildLand,landContains,jpModel,jpTerrain,jpInflate,networkPackets,getOverviewIndex,overviewRank,mapExpress,readChunk,chunkLines,parseWaterMesh,osmBuildings,buildingShape,buildingArea,cleanBuildingPolygon,buildingClipHalf,buildingRoadPlanes,buildingSubtract,importedBuildingParts,buildingBase,trianglesFor,osmAddresses,osmRoads,osmElevationValue,clipSegment,ensureOsmClearance,buildNetwork,limitRoadGrades,fitSurveyedRoads,tunnelHasRoof,roadSpeedInfo,parseSpeedLimit,routeShieldInfo,areaBounds,indexLaneGeometry,shoulderInset,laneLayout,expressKind,realignRampJoins,auxWidth,roadCrossPoint,expressSection,expressNeighbors,indexRoadSigns,indexJunctionGuides,limitedAccessRoad,indexExitSigns,offsetLaneSigns,roadEdge,indexTolls,indexBuildings,tollOverlapsBuilding,clearBuildingRoads,touchesFillet,roundJunction,filletPoint,buildingRoadOverlap,approximateBuildings,indexOsmExtras,smoothRailProfile,osmExtras,nearRoundCurb,filletHit,filletHeight,prepareCross,crossEnd,fadeLight,crossAt,deckHeight,railPlatformTag,streetData,railCellKey,railHidden,osmRailways,railSurface,railStationTag,railBins,subwayStation,parseElevation,readMapFiles,cumulativeFileInfo,mapLoadBytes,readRemoteSmall,readSmallMapFile,parseMapStream,importBBox,sameImportBBox].map(f=>f.toString()).join('\n'))+')()';
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
  try{return new Worker(url)}finally{URL.revokeObjectURL(url)}
 }
@@ -8061,7 +8278,7 @@ async function finishServerMap(initial,def,name){
    }
   }
   report('全域道路準備完了 / 周辺区画を随時取得')
- }catch(e){if(alive()){p.failed=true;report('先読み失敗 / '+e.message+' / 再読込してね');console.warn(e)}}
+ }catch(e){if(alive()){p.failed=true;if(p.reloadSource&&!p.reloadSource.reason)p.reloadSource.reason='全域道路データの先読み込みに失敗したため、再読み込みが必要';report('先読み失敗 / '+e.message+' / 再読込してね');console.warn(e)}}
 }
 
 async function readMapFiles(files,limit,background=null){if(!files.length)throw Error('JSONを選択して');for(let f of files)if(!Number.isSafeInteger(f.size)||f.size<=0)throw Error(f.name+'：サイズが不正');let infos=files.map(cumulativeFileInfo),same=infos.every(x=>x&&x.stem===infos[0]?.stem),ordered=[...files].sort((a,b)=>b.size-a.size);if(same)ordered.sort((a,b)=>cumulativeFileInfo(b).rank-cumulativeFileInfo(a).rank||b.size-a.size);
@@ -8075,16 +8292,50 @@ $('jpFiles').onchange=e=>{
  return importMapFiles(files)
 };
 $('osmFile').onchange=e=>{let files=Array.from(e.target.files);e.target.value='';return importMapFiles(files);};
-async function importMapFiles(files,openRemote=null,serverName=null){
- if(!files.length||osmBusy)return;
+// A reload re-opens the original source, rather than restoring stale cached chunks.
+function activeReloadSource(d=courses[mode]){return d?.jp?.a?.reloadSource||d?.chunkPack?.reloadSource||null}
+function syncCourseReloadNotice(d=courses[mode]){
+ const el=$('courseReloadNotice'),src=activeReloadSource(d),reason=src?.reason||'';
+ if(el.hidden===!!reason)el.hidden=!reason;
+ if(reason&&$('courseReloadReason').textContent!==reason)$('courseReloadReason').textContent=reason;
+ const btn=$('courseReloadBtn');if(btn.disabled!==!!osmBusy)btn.disabled=!!osmBusy;
+}
+function reloadPosition(d){
+ const point=d.jp?jpGlobal(d.jp.o,car.x,car.y):null,p=point?null:simLatLon(d,car.x,car.y);const geo=point?jpGeo(point.x,point.y):[p.lat,p.lon];
+ return {lat:geo[0],lon:geo[1],a:car.a,h:car.h};
+}
+function reloadXY(d,pos){
+ const [lat,lon]=d.center,b=d.bbox;
+ if(!Number.isFinite(pos.lat)||!Number.isFinite(pos.lon)||!b||pos.lat<b[0]||pos.lat>b[2]||pos.lon<b[1]||pos.lon>b[3])throw Error('再読み込み後のコースに現在地が含まれていない');
+ return {x:(pos.lon-lon)*111320*Math.cos(lat*Math.PI/180),y:(lat-pos.lat)*111320};
+}
+function reloadPose(d,pos,x,y){
+ const hit=nearestRoadUncached(x,y,pos.h,null,d);
+ let h=d.ground?d.ground(x,y):0;
+ if(hit&&hit.dd<=(hit.z.w/2+.5)**2)h=hit.bend?filletLevel(hit.bend,x,y):deckHeight(d,hit.z,hit.t,x,y);
+ if(!Number.isFinite(h))h=Number.isFinite(pos.h)?pos.h:0;
+ return {x,y,a:pos.a,h};
+}
+$('courseReloadBtn').onclick=async()=>{
+ const d=courses[mode],source=activeReloadSource(d);if(!source?.reason||osmBusy||mapLoading)return;
+ $('courseReloadBtn').blur();
+ const pos=reloadPosition(d);
+ const ok=await importMapFiles(source.files.slice(),source.openRemote,source.serverName,pos);
+ if(ok){say('現在地からコースを再読み込みした',false,5);}
+ else syncCourseReloadNotice();
+};
+
+async function importMapFiles(files,openRemote=null,serverName=null,resume=null){
+ if(!files.length||osmBusy)return false;
+ const reloadSource={files:files.slice(),openRemote,serverName,reason:''};
  const k='wideCustom',previous=courseDefs[k];let d={...previous,name:serverName?serverName.replace(/\.mtmap$/i,''):'任意範囲・外部JSON'};osmBusy=true;syncServerCourseControls();$('importOSM').disabled=true;$('importOSM').textContent='読み込み中…';
  importStatus((serverName?'サーバーからMTMAPを読み込み中…':'地図読み込み中…')+' '+files.length+'ファイル');if(serverName)serverCourseStatus(serverName+' / 読み込み中…');
  try{
-  mapLoadOpen(files);await loadYield();if(openRemote){files=[await openRemote()];files[0].atlasManifest=courseAtlasPaths.get(serverName)||null;}else files=groupMapParts(files);
-  let pack=null;if(files.some(f=>/\.mtmap$/i.test(f.name))){if(files.length!==1)throw Error('MTMAPは1コース分の全パーツを選択して');pack=await openChunkPack(files[0]);}const streaming=!!(serverName&&pack?.file.remote);
-  if(pack?.japan){await jpImport(pack,serverName);if(serverName)await loadCourseForest(serverName);return}
+  mapLoadOpen(files);await loadYield();if(openRemote){files=[await openRemote(reloadSource)];files[0].atlasManifest=courseAtlasPaths.get(serverName)||null;}else files=groupMapParts(files);
+  let pack=null;if(files.some(f=>/\.mtmap$/i.test(f.name))){if(files.length!==1)throw Error('MTMAPは1コース分の全パーツを選択して');pack=await openChunkPack(files[0]);}const streaming=!!(serverName&&pack?.file.remote);if(pack){pack.reloadSource=reloadSource;if(pack.japan)pack.japan.reloadSource=reloadSource;}
+  if(pack?.japan){await jpImport(pack,serverName,resume);if(serverName)await loadCourseForest(serverName);syncCourseReloadNotice();return true}
   if(streaming)pack.blobs=new Map();
-  let data=streaming?await firstLayers(pack):await readMapFiles(pack?pack.base:files,1000000000);
+  let data=streaming?await firstLayers(pack,resume):await readMapFiles(pack?pack.base:files,1000000000);
   if(pack?.quick||pack?.tiles){
    try{const test={...d,center:pack.index.center,bbox:pack.index.bbox};osmRoads(data,test)}
    catch{pack.tiles=null;pack.quick=false;pack.pending=[];data=await readMapFiles(pack.base,1e9)}
@@ -8095,6 +8346,7 @@ async function importMapFiles(files,openRemote=null,serverName=null){
   d.overviewSea=streaming&&(pack.pending.length||pack.tiles&&!data.seaRings)?null:await prepareOverviewSea(data,d,water,pack);
   let roads=await mapLoadStage(3,()=>osmRoads(data,d)),buildings=await mapLoadStage(4,()=>osmBuildings(data,d)),addresses=await mapLoadStage(5,()=>osmAddresses(data,d)),network=await mapLoadStage(6,()=>buildNetwork(d,roads,true,buildings));
   let candidate=await mapLoadStage(7,()=>{let c=network;c.addresses=addresses;c.water=water;return indexOsmExtras(c,osmExtras(data,c,roads));});
+  if(resume){const xy=reloadXY(candidate,resume);candidate.start=reloadPose(candidate,resume,xy.x,xy.y);}
   // Prepare the initial chunks before replacing the current course, so HTTP failures leave it intact.
   if(pack){pack.baseAddresses=candidate.addresses.slice();candidate.chunkPack=pack;$('mapLoadDetails').textContent='現在地周辺の区画を展開中…';await refreshChunks(candidate,candidate.start.x,candidate.start.y);}
   let meta=data.wideCoverage,job=null;if(meta&&Array.isArray(meta.bbox)&&meta.bbox.length===4&&meta.bbox.every((v,i)=>Number.isFinite(v)&&Math.abs(v-d.bbox[i])<1e-7)&&Array.isArray(meta.done)){let done=new Set(meta.done.filter(i=>Number.isInteger(i)&&i>=0&&i<16));candidate.coverage=done;job={done:new Set(done),elements:new Map(data.elements.map(e=>[e.type+'/'+e.id,e]))};}
@@ -8110,8 +8362,9 @@ async function importMapFiles(files,openRemote=null,serverName=null){
     pack.file.slice(off,off+len).arrayBuffer().then(raw=>createImageBitmap(new Blob([raw],{type:'image/png'}))).then(img=>{pack.preview=img;miniBackground=null}).catch(console.warn);
    serverCourseStatus(serverName+' / 周辺チャンク方式')}else finishServerMap(candidate,d,serverName)}
   else await mapLoadDone();
- }catch(err){if(serverName)serverCourseStatus('読み込み失敗：'+err.message,true);importStatus('読み込み失敗：'+err.message,true);if(mapLoadDialog.open)mapLoadError(err);else mapLoadClose();}
- finally{osmBusy=false;$('importOSM').disabled=false;$('importOSM').textContent='任意範囲読み込み';syncWideTools();}
+  syncCourseReloadNotice();return true;
+ }catch(err){if(serverName)serverCourseStatus('読み込み失敗：'+err.message,true);importStatus('読み込み失敗：'+err.message,true);if(mapLoadDialog.open)mapLoadError(err);else mapLoadClose();return false;}
+ finally{osmBusy=false;$('importOSM').disabled=false;$('importOSM').textContent='任意範囲読み込み';syncWideTools();syncCourseReloadNotice();}
 }
 // Geographic coordinates use the inverse of the same local projection as osmRoads.
 const cityNames={wideCustom:'任意範囲',wideSapporo:'北海道札幌市周辺',wideObihiro:'北海道帯広市周辺',wideAsahikawa:'北海道旭川市周辺',wideTokyo:'東京都渋谷周辺',wideOsaka:'大阪府大阪市周辺',netSapporo:'北海道札幌市',netObihiro:'北海道帯広市',netAsahikawa:'北海道旭川市',netSosei:'北海道札幌市中央区',netOtaru:'北海道小樽市',netShibuya:'東京都渋谷区',netOhashi:"東京都目黒区",netHakozaki:"東京都中央区",netHamazaki:"東京都港区",netFushiko:"北海道札幌市東区",netNishisemba:"大阪府大阪市中央区",netMaruta:"愛知県名古屋市中区",netChidoribashi:"福岡県福岡市博多区",netKinko:"神奈川県横浜市神奈川区"};
@@ -8320,7 +8573,7 @@ async function autoLoadFirstServerCourse(){
  const select=$('serverCourseSelect'),first=Array.from(select.options).find(o=>isMapName(o.value));
  if(!first)return;
  select.value=first.value;$('serverCourseName').value=first.value;syncServerCourseControls();
- await importMapFiles([{name:first.value}],()=>serverMapParts(first.value),first.value);
+ await importMapFiles([{name:first.value}],source=>serverMapParts(first.value,source),first.value);
 }
 autoLoadFirstServerCourse().catch(e=>serverCourseStatus('自動読み込み失敗：'+e.message,true));
 
@@ -8372,5 +8625,11 @@ autoLoadFirstServerCourse().catch(e=>serverCourseStatus('自動読み込み失�
  book.querySelector('#guideNext').addEventListener('click',hide);
  window.addEventListener('resize',hide);
 })();
+</script><script>
+(()=>{const el=document.getElementById('addressHud');
+let lastText,lastWidth;function fit(){const w=el.clientWidth;if(w===lastWidth&&lastText===el.textContent)return;lastWidth=w;lastText=el.textContent;el.title=el.textContent;el.style.fontSize='';if(!el.clientWidth)return;
+if(el.scrollWidth>el.clientWidth)el.style.fontSize=Math.max(12,Math.floor(parseFloat(getComputedStyle(el).fontSize)*el.clientWidth/el.scrollWidth))+'px'}
+new MutationObserver(fit).observe(el,{childList:true,characterData:true,subtree:true});
+new ResizeObserver(fit).observe(el.parentNode.parentNode);fit()})();
 </script></body></html>
 
