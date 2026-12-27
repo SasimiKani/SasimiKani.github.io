@@ -1,0 +1,40 @@
+{
+	"forest":"../forest",
+	"courses":[
+		{
+			"name":"Japan / 60 km",
+			"file":"Japan.part0001-of-0092-4581661828-090a2c9f424d.mtmap",
+			"size":4581661828,
+			"searchIndex":"Japan_search/index.json"
+		},
+	    {
+	      "file": "sapporo_course.part0001-of-0007-313940746-85950221bc6b.mtmap",
+	      "name": "札幌市",
+	      "size": 215000000
+	    },
+	    {
+	      "file": "otaru_yotei.part0001-of-0002-63503110-8d1de106acfa.mtmap",
+	      "name": "小樽・羊蹄山",
+	      "size": 60500000
+	    },
+	    {
+	      "file": "tokyo_course.part0001-of-0011-535333265-e102b73e311d.mtmap",
+	      "name": "東京都",
+	      "size": 510000000
+	    },
+	    {
+	      "file": "kyoto_course.part0001-of-0005-215800232-65dca2c61f5c.mtmap",
+	      "name": "京都",
+	      "size": 205000000
+	    },
+	    {
+	      "file": "miura_hantou.mtmap",
+	      "name": "三浦半島"
+	    },
+	    {
+	      "file": "izu.part0001-of-0003-132956397-d6bf7cb75b12.mtmap",
+	      "name": "伊豆半島",
+	      "size": 126000000
+	    }
+	]
+}
