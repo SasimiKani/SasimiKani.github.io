@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.76</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.77</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#10151a;--panel:#1b242c;--line:#34414a;--text:#e8eff2;--muted:#9babb5;--accent:#64d7c2;--warn:#ffb35b}body{margin:0;background:var(--bg);font:14px system-ui,sans-serif;color:var(--text);user-select:none}button,input{font:inherit}button{cursor:pointer;touch-action:none;border:1px solid var(--line);background:#29343e;color:var(--text);border-radius:7px;padding:9px 12px}button:hover{background:#354653}button.active{background:#245b53;border-color:var(--accent);color:#fff}button:focus-visible{outline:2px solid var(--accent)}header{max-width:1250px;margin:auto;padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:.12em;margin:0}header small,.muted{color:var(--muted)}.toolbar{display:flex;gap:7px;flex-wrap:wrap}main{max-width:1250px;margin:auto;padding:0 18px 20px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.scene{position:relative;min-height:410px;aspect-ratio:1.45}#world{width:100%;height:100%;display:block;background:#526954}.hud{position:absolute;left:12px;top:12px;background:#10191de8;padding:10px 13px;border:1px solid #ffffff25;border-radius:8px;pointer-events:none}.hud b{font-size:14px}.hud div{margin-top:4px;color:#c9d6d9;font-size:12px}.notice{min-height:52px;padding:11px 14px;display:flex;align-items:center;gap:10px}.notice:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.notice.warn:before{background:var(--warn)}.notice.warn{color:#ffd3a3}.instrument{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.dial{position:relative;min-width:0;text-align:center}.dial canvas{width:100%;height:auto;display:block}.readout{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:-12px;font-variant-numeric:tabular-nums}.readout strong{font-size:30px;line-height:1}.readout span{font-size:11px;color:var(--muted)}.status{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}.status>div{background:var(--panel);padding:10px;text-align:center}.status small{display:block;color:var(--muted);font-size:11px}.status strong{font-size:18px;font-variant-numeric:tabular-nums}.controls{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.section-title{font-size:11px;color:var(--muted);letter-spacing:.13em;margin:0 0 8px}.shifter{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;position:relative}.shifter button{padding:5px 3px;min-height:43px;font-weight:700;font-size:17px;line-height:1.1}.shifter small{display:block;font-size:10px;font-weight:400;color:#b5c6ce}.shifter .neutral{grid-column:1/-1;min-height:30px;font-size:14px}.shifter .neutral small{display:inline;margin-left:6px}.pedals{display:flex;gap:7px;align-items:stretch;justify-content:space-between}.pedal{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none!important}.pedal .track{width:100%;height:91px;border-radius:6px;background:#10171c;border:1px solid var(--line);position:relative;overflow:hidden}.fill{position:absolute;bottom:0;left:0;right:0;height:0;background:var(--accent);transition:height .04s linear;opacity:.8}.pedal:nth-child(2) .fill{background:#ef8a79}.pedal:nth-child(3) .fill{background:#e7c374}.pedal .track:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18px,#ffffff14 18px 19px)}.pedal small{font-size:10px;white-space:nowrap;color:var(--muted)}.pedal b{font-size:11px;white-space:nowrap}.pedal .pct{font-size:11px;font-variant-numeric:tabular-nums;line-height:16px;height:16px;white-space:nowrap}
 .pedal .holdBadge{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-size:11px;line-height:16px;font-weight:700;padding:0 6px;color:#90f6df;background:#0b242b;border-radius:4px;box-shadow:0 0 0 1px #64d7c288}.steer{display:flex;align-items:center;gap:8px;grid-column:1/-1}.steer button{flex:1;min-width:0;padding:6px 2px;line-height:1.3}.steer button small{font-size:10px;color:var(--muted)}.steer .wheel{flex:none}.wheel{width:44px;height:44px;border:5px solid #91a3ac;border-radius:50%;position:relative;transition:transform .05s linear}.wheel:before{content:'';height:4px;background:#91a3ac;position:absolute;left:0;right:0;top:14px}.wheel:after{content:'';width:4px;background:#91a3ac;position:absolute;top:14px;bottom:0;left:15px}.detail{padding:12px 14px}.detail h2{font-size:13px;margin:0 0 8px}.detail p{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.6}.detail input{width:100%;accent-color:var(--accent)}.detail label{font-size:12px}.left,.right{display:flex;flex-direction:column;gap:12px}.practice{display:flex;gap:6px;flex-wrap:wrap}.practice button{font-size:12px;padding:6px 9px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:0 12px 10px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.warntext{color:var(--warn)!important}@media(max-width:800px){main{grid-template-columns:1fr;padding:0 9px 12px}header{padding:12px 9px}.scene{min-height:290px}.controls{gap:10px}.dial canvas{max-height:160px}} 
@@ -434,7 +434,7 @@ body.drive-mode{scrollbar-gutter:stable}
 #driveScreen #courseReloadBtn:hover{background:#ffd28a}
 #driveScreen #courseReloadBtn:disabled{opacity:.6;cursor:wait}
 </style></head>
-<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.76</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>このHTMLと同じ場所の courses フォルダから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [B]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [N]</button><button id="fullscreen">全画面・キー優先</button></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div id="steerModeHud" data-mode="angle" role="status" aria-live="polite" aria-atomic="true" title="Mキーで操舵モード切替"><span class="steerModeHudLabel">操舵</span><strong id="steerModeHudValue">角度保持</strong><kbd aria-label="Mキーで切替">M</kbd></div><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
+<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.77</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>このHTMLと同じ場所の courses フォルダから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [B]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [N]</button><button id="fullscreen">全画面・キー優先</button></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div id="steerModeHud" data-mode="angle" role="status" aria-live="polite" aria-atomic="true" title="Mキーで操舵モード切替"><span class="steerModeHudLabel">操舵</span><strong id="steerModeHudValue">角度保持</strong><kbd aria-label="Mキーで切替">M</kbd></div><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
 <svg class="allowedSign" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="#075eb1" stroke="#f3faff" stroke-width="1.7"/><path id="oneWayArrow" d="M16 4 27 16H19.5V27H12.5V16H5Z" fill="#fff"/></svg>
 <svg class="wrongSign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dc2632" stroke="#fff" stroke-width="1.7"/><path fill="#fff" d="M5 13H27V19H5Z"/></svg>
 <span id="oneWayLabel">一方通行</span></div><div id="speedLimitHud" hidden aria-label="現在の制限速度"><small>制限速度</small><svg viewBox="0 0 60 60" role="img" aria-label="制限速度"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c5c9cc" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="#fff" stroke="#d42c35" stroke-width="6"/><text id="speedLimitValue" x="30" y="31" dominant-baseline="central" text-anchor="middle" fill="#16438a" font-size="26" font-weight="800">--</text></svg></div></div></div><div id="chunkHud" hidden></div></div><div class="driveLayout"><div class="scene"><canvas id="world"></canvas><div id="brakeAlert" role="alert" hidden>⚠ サイドブレーキ作動中　B で解除</div></div><div id="mapStack" aria-label="走行マップ"><aside id="courseReloadNotice" hidden role="status" aria-live="polite"><div class="courseReloadTop"><span class="courseReloadIcon" aria-hidden="true">!</span><strong>コースの再読み込みが必要</strong></div><p id="courseReloadReason"></p><button type="button" id="courseReloadBtn">現在地からコースを再読み込み</button></aside><div class="mapCard"><div class="mapHeading"><span id="overviewTitle">全域マップ</span><button id="destOpen" type="button" aria-haspopup="dialog" title="停車中に地名・道路名・座標から移動先を検索">検索</button><button id="mapFit" type="button" title="全域倍率に戻す（走行中の追従ON時は車両中心）">全域</button><button id="mapCenter" type="button" title="車両位置を中心にする">現在地</button></div><div class="mapViewport"><canvas id="courseMap" width="480" height="352" aria-label="コース全域：ホイールで拡大縮小、ドラッグで移動"></canvas></div><div class="mapHelp"><span id="mapZoomLabel">1.0×</span><br><button id="mapFollow" type="button" aria-pressed="true" title="走行中に車両位置を自動追従する">自動追従 ON</button> <span id="mapFollowHint">ホイール：拡大縮小 / ドラッグ：移動</span></div></div><div class="mapCard"><span>現在地周辺 <small id="parkingCount">北↑</small></span><div class="mapViewport"><canvas id="localMap" width="480" height="352" aria-label="現在地周辺の拡大マップ"></canvas></div></div></div></div><div class="driveNoticeRow"><div class="notice" id="notice">ニュートラルでエンジン始動中　クラッチを踏んで1速に入れよう</div><button type="button" id="timeMode" aria-keyshortcuts="T" title="Tで昼・夕方・夜・明け方を切替"></button><button type="button" id="lamps" aria-keyshortcuts="F" title="Fで自動・ロー・ハイ・消灯を切替"></button><button type="button" id="driveGoogleMap"  disabled title="実在する道路コースで利用可能">Googleマップで実際の道路を見る ↗</button><button type="button" id="driveReset" title="現在のコースの開始地点に戻る">↻ リセット</button></div></section>
@@ -3030,6 +3030,7 @@ function cpuLights(cam,pixels,depth,w,h,sx,sy,ox,oy){
    if(!depth[i])continue;
    let fog=0;const k=i*4,kind=pixels[k+3],retro=kind===254,z=1/depth[i],rx=((col+.5+ox)/sx-cam.ox)/cam.f,x=rx*cam.cr-ry*cam.sr,y=ry*cam.cr+rx*cam.sr;
    pixels[k+3]=255;
+   if(kind===MAT.beaconLamp)continue;
    const fwd=(B[0]*x+B[1]*y+B[2])*z+B[3],d=fwd-1.9;
    const side=(A[0]*x+A[1]*y+A[2])*z+A[3],height=(C[0]*x+C[1]*y+C[2])*z+C[3];
    let v=0,street=0,shine=0;
@@ -3905,11 +3906,11 @@ function drawExternalVehicle(c,cam){let {sin,cos,grade,h}=vehiclePose(c),angle=M
 }
 function camPoint(p,cam){let dx=p.x-cam.x,dy=p.y-cam.y,dh=p.h-cam.h,z=dx*cam.sin-dy*cam.cos;return {x:dx*cam.cos+dy*cam.sin,y:dh*cam.cp-z*cam.sp,z:z*cam.cp+dh*cam.sp};}
 function project(p,cam){const cr=cam.cr??1,sr=cam.sr??0;return {x:cam.ox+(p.x*cr+p.y*sr)*cam.f/p.z,y:cam.oy-(p.y*cr-p.x*sr)*cam.f/p.z};}
-function clipPlane(pts,z,keepGreater){let out=[];if(!pts.length)return out;for(let i=0;i<pts.length;i++){let a=pts[i],b=pts[(i+1)%pts.length],inA=keepGreater?a.z>=z:a.z<=z,inB=keepGreater?b.z>=z:b.z<=z;if(inA)out.push(a);if(inA!==inB){let t=(z-a.z)/(b.z-a.z);out.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z});}}return out;}
+function clipPlane(pts,z,keepGreater){let out=[];if(!pts.length)return out;for(let i=0;i<pts.length;i++){let a=pts[i],b=pts[(i+1)%pts.length],inA=keepGreater?a.z>=z:a.z<=z,inB=keepGreater?b.z>=z:b.z<=z;if(inA)out.push(a);if(inA!==inB){let t=(z-a.z)/(b.z-a.z);out.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z,...(a.beamAlpha!==undefined?{beamAlpha:a.beamAlpha+(b.beamAlpha-a.beamAlpha)*t}:{})});}}return out;}
 function shadeColor(color,amt){let c=color.startsWith('#')?color.slice(1):color;if(c.length===3)c=c.split('').map(ch=>ch+ch).join('');let n=parseInt(c,16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;let mix=v=>amt>=0?v+(255-v)*amt:v*(1+amt);r=Math.round(clamp(mix(r),0,255));g=Math.round(clamp(mix(g),0,255));b=Math.round(clamp(mix(b),0,255));return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');}
 function perspectivePath(points,cam){if(!points||points.length<3||points.some(q=>!q||!Number.isFinite(q.x)||!Number.isFinite(q.y)||!Number.isFinite(q.h)))return null;if(captureMesh)return true;let p=[],minZ=Infinity,maxZ=-Infinity;for(let q of points){let v=camPoint(q,cam);if(!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.z))return null;p.push(v);minZ=Math.min(minZ,v.z);maxZ=Math.max(maxZ,v.z);}if(maxZ<cam.near||minZ>cam.far)return null;if(minZ<cam.near)p=clipPlane(p,cam.near,true);if(maxZ>cam.far)p=clipPlane(p,cam.far,false);if(p.length<3)return null;let s=[],l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;for(let q of p){let v=project(q,cam);if(!Number.isFinite(v.x)||!Number.isFinite(v.y))return null;s.push(v);l=Math.min(l,v.x);r=Math.max(r,v.x);t=Math.min(t,v.y);b=Math.max(b,v.y);}if(r<0||l>viewW||b<0||t>viewH)return null;return {camPts:p,screen:s};}
 // Render all opaque scene triangles with one shared depth buffer, regardless of submission order.
-let sceneFaces=null, depthRenderer=null, depthUnavailable=false;
+let sceneFaces=null,sceneBeaconRays=[], depthRenderer=null, depthUnavailable=false;
 let ultra=true;try{ultra=localStorage.getItem('mtRenderPreset')!=='balanced';}catch{}
 $('renderPreset').value=ultra?'ultra':'balanced';
 $('renderPreset').onchange=()=>{ultra=$('renderPreset').value==='ultra';try{localStorage.setItem('mtRenderPreset',ultra?'ultra':'balanced');}catch{}renderCache=null;mirrorReady=false;sceneStill=null;};
@@ -3918,14 +3919,14 @@ let activeGPU=null,staticBatches=[],prioritySignBatches=[],prioritySignRects=[],
 let gpuRetryAt=0,renderRecovery=false,renderLayerCourse=null,renderLayerErrors=new Map(),lastRecoveryFrame=-Infinity;
 function clearSceneMeshes(){const gl=depthRenderer?.gl;try{if(gl&&!gl.isContextLost())for(const m of meshGPU.values())gl.deleteBuffer(m.buffer);}catch{}meshGPU.clear();meshBytes=0;}
 function discardSceneGPU(){clearSceneMeshes();const r=depthRenderer;depthRenderer=null;if(r)try{r.gl.deleteBuffer(r.buf);r.gl.deleteProgram(r.p);r.gl.getExtension('WEBGL_lose_context')?.loseContext();}catch{}}
-function resetRenderSubmission(){sceneFaces=null;activeGPU=null;captureMesh=null;staticBatches=[];prioritySignBatches=[];prioritySignRects=[];prioritySignFar=0;}
+function resetRenderSubmission(){sceneFaces=null;sceneBeaconRays=[];activeGPU=null;captureMesh=null;staticBatches=[];prioritySignBatches=[];prioritySignRects=[];prioritySignFar=0;}
 function resetRenderAfterJump(){resetRenderSubmission();clearSceneMeshes();renderCache=sceneStill=mirrorPosition=shadowField=null;mirrorReady=false;viewFlight=chaseTrack=null;renderLayerErrors.clear();renderLayerCourse=null;frameFailures.delete('world');lastWorldFrame=lastRecoveryFrame=-Infinity;renderRecovery=false;resetWorldContext();}
 function resetWorldContext(){ctx=world.getContext('2d');if(typeof ctx.reset==='function')ctx.reset();else world.width=world.width;ctx.setTransform(dpr,0,0,dpr,0,0);}
 function delaySceneGPU(){discardSceneGPU();gpuRetryAt=performance.now()+8000;sceneStill=null;mirrorReady=false;}
 function getSceneGPU(){if(depthRenderer?.gl.isContextLost())delaySceneGPU();if(gpuRetryAt)return null;if(!depthRenderer&&!depthUnavailable)depthRenderer=makeDepthRenderer();return depthRenderer;}
 function checkRenderRetry(){const now=performance.now(),d=courses[mode];if(renderLayerCourse!==d){renderLayerCourse=d;renderLayerErrors.clear();}if(depthRenderer?.gl.isContextLost())delaySceneGPU();if(gpuRetryAt&&now>=gpuRetryAt){gpuRetryAt=0;sceneStill=null;mirrorReady=false;}for(const e of renderLayerErrors.values())if(now>=e.retry&&!e.due){e.due=true;sceneStill=null;mirrorReady=false;}}
 function renderLayer(name,fn){if(ctx.canvas!==world&&name!=='mirrors')name='mirror:'+name;const now=performance.now(),old=renderLayerErrors.get(name);if(old&&now<old.retry)return false;
- const lists=[sceneFaces,staticBatches,prioritySignBatches,prioritySignRects],lengths=lists.map(a=>a?.length),far=prioritySignFar,capture=captureMesh;
+ const lists=[sceneFaces,sceneBeaconRays,staticBatches,prioritySignBatches,prioritySignRects],lengths=lists.map(a=>a?.length),far=prioritySignFar,capture=captureMesh;
  try{fn();renderLayerErrors.delete(name);return true;}catch(e){for(let i=0;i<lists.length;i++)if(lists[i])lists[i].length=lengths[i];prioritySignFar=far;captureMesh=capture;const count=(old?.count||0)+1;renderLayerErrors.set(name,{count,retry:now+Math.min(10000,500*2**Math.min(count,5))});if(count===1||count%5===0)console.warn('描画レイヤーを再試行:',name,e);return false;}}
 
 // Triangulate once in a dominant world-space plane, including concave roofs/arrows.
@@ -4073,6 +4074,10 @@ vec3 lightSurface(vec3 base){
 
  void main(){
   if(viewDepth>maxDepth)discard;
+  // The lighthouse lantern is emissive; its translucent light rays are
+  // premultiplied and drawn in a separate depth-tested pass.
+  if(surfaceInfo.x==21.0){gl_FragColor=vec4(color,1.0);return;}
+  if(surfaceInfo.x==22.0){float a=clamp(surfaceInfo.z,0.0,1.0);gl_FragColor=vec4(color*a,a);return;}
   float reflective=surfaceInfo.w;
   vec3 base=lightSurface(color*lighting.rgb);
   if(lighting.r>0.999 && lighting.a<0.5 && lampCount==0){
@@ -4121,7 +4126,7 @@ $('shadeLevel').onchange=()=>{
  try{localStorage.setItem('mtShadeLevel',String(shadeLevel));}catch{}
  mirrorReady=false;sceneStill=null;
 };
-const MAT={road:1,slick:2,grass:3,paint:4,wall:5,roof:6,glass:7,body:8,windshield:9,structure:10,water:11,tunnel:12};
+const MAT={road:1,slick:2,grass:3,paint:4,wall:5,roof:6,glass:7,body:8,windshield:9,structure:10,water:11,tunnel:12,beaconLamp:21,beaconRay:22};
 const asphalt=new Map([[surfaces.dry.color,1],[surfaces.dry.yard,1],[surfaces.snow.color,1],[surfaces.snow.yard,1],
  [surfaces.wet.color,2],[surfaces.wet.yard,2],[surfaces.ice.color,2],[surfaces.ice.yard,2],['#9b8567',1],['#565c60',12]]);
 for(let key of ['dry','wet'])for(let m of byWeather[key])asphalt.set(m.color,m.mat);
@@ -4278,7 +4283,8 @@ function packFace(buf,bytes,i,f,indices,cam=null){
   bytes[k]=R;bytes[k+1]=G;bytes[k+2]=B;bytes[k+3]=mat;
   bytes[k+4]=nx;bytes[k+5]=ny;bytes[k+6]=nz;bytes[k+7]=f.retro?1:0;
   let value=0;
-  if(mat===MAT.wall||mat===MAT.glass||mat===MAT.windshield){
+  if(mat===MAT.beaconRay)value=v.beamAlpha??0;
+  else if(mat===MAT.wall||mat===MAT.glass||mat===MAT.windshield){
    const h=cam?cam.h+v.y*cam.cp+v.z*cam.sp:v.h;
    value=h-(f.base??p[0].h);
   }else if(f.shoulders)value=j===0||j===3?-1:1;
@@ -4390,8 +4396,18 @@ function signPatchBatches(batches,cam,p){let left=p.x/p.sx,right=(p.x+p.w)/p.sx,
 function saveSignBackdrop(p){if(!p)return;let cv=signPatchBackdrop;if(cv.width!==p.w)cv.width=p.w;if(cv.height!==p.h)cv.height=p.h;let g=cv.getContext('2d');g.clearRect(0,0,p.w,p.h);g.drawImage(ctx.canvas,p.x,p.y,p.w,p.h,0,0,p.w,p.h);}
 function restoreSignBackdrop(p){ctx.drawImage(signPatchBackdrop,p.x/p.sx,p.y/p.sy,p.w/p.sx,p.h/p.sy);}
 function rasterDepth(cam,faces,key,w,h,sx,sy,ox=0,oy=0,patch=false){let target=cpuDepthTargets.get(key);if(!target){target={canvas:document.createElement('canvas')};cpuDepthTargets.set(key,target);}let cpuDepthCanvas=target.canvas,g=cpuDepthCanvas.getContext('2d');if(cpuDepthCanvas.width!==w||cpuDepthCanvas.height!==h||!target.pixels){cpuDepthCanvas.width=w;cpuDepthCanvas.height=h;target.pixels=g.createImageData(w,h);target.buffer=new Float32Array(w*h);}let cpuDepthPixels=target.pixels,cpuDepthBuffer=target.buffer;let pixels=cpuDepthPixels.data,depth=cpuDepthBuffer;pixels.fill(0);depth.fill(0);if(shadeLevel){if(target.walls?.length!==w*h)target.walls=new Float32Array(w*h);cam.wallHeights=target.walls;}
- for(let f of faces){if(ox||oy||patch){let left=ox/sx,right=(ox+w)/sx,top=oy/sy,bottom=(oy+h)/sy;if(f.s.every(q=>q.x<left)||f.s.every(q=>q.x>right)||f.s.every(q=>q.y<top)||f.s.every(q=>q.y>bottom))continue;}let rgb=cpuTint(f,cam),R=Math.round(rgb[0]*255),G=Math.round(rgb[1]*255),B=Math.round(rgb[2]*255),idx=trianglesFor(f.p),p=f.s.map((q,i)=>[q.x*sx-ox,q.y*sy-oy,1/f.p[i].z]);for(let k=0;k<idx.length;k+=3){let a=p[idx[k]],b=p[idx[k+1]],c=p[idx[k+2]],den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-8)continue;let minx=Math.max(0,Math.ceil(Math.min(a[0],b[0],c[0])-.5)),maxx=Math.min(w-1,Math.floor(Math.max(a[0],b[0],c[0])-.5)),miny=Math.max(0,Math.ceil(Math.min(a[1],b[1],c[1])-.5)),maxy=Math.min(h-1,Math.floor(Math.max(a[1],b[1],c[1])-.5));if(minx>maxx||miny>maxy)continue;let ax=(b[1]-c[1])/den,ay=(c[0]-b[0])/den,bx=(c[1]-a[1])/den,by=(a[0]-c[0])/den;for(let y=miny;y<=maxy;y++){let A=ax*(minx+.5-c[0])+ay*(y+.5-c[1]),B0=bx*(minx+.5-c[0])+by*(y+.5-c[1]),i=y*w+minx;for(let x=minx;x<=maxx;x++,i++,A+=ax,B0+=bx){let C=1-A-B0;if(A>=-1e-7&&B0>=-1e-7&&C>=-1e-7){let z=A*a[2]+B0*b[2]+C*c[2];if(z>=depth[i]){depth[i]=z;let j=i*4;pixels[j]=R;pixels[j+1]=G;pixels[j+2]=B;pixels[j+3]=f.retro&&beamMode()?254:shadeLevel&&f.mat?f.mat:255;if(shadeLevel&&f.mat===MAT.wall)cam.wallHeights[i]=f.base??f.world[0].h;}}}}}}
- cpuLights(cam,pixels,depth,w,h,sx,sy,ox,oy);g.putImageData(cpuDepthPixels,0,0);return cpuDepthCanvas;}
+ function rasterFaces(list,transparent=false){for(let f of list){if(ox||oy||patch){let left=ox/sx,right=(ox+w)/sx,top=oy/sy,bottom=(oy+h)/sy;if(f.s.every(q=>q.x<left)||f.s.every(q=>q.x>right)||f.s.every(q=>q.y<top)||f.s.every(q=>q.y>bottom))continue;}let rgb=cpuTint(f,cam),R=Math.round(rgb[0]*255),G=Math.round(rgb[1]*255),B=Math.round(rgb[2]*255),idx=trianglesFor(f.p),p=f.s.map((q,i)=>[q.x*sx-ox,q.y*sy-oy,1/f.p[i].z,f.p[i].beamAlpha??0]);for(let k=0;k<idx.length;k+=3){let a=p[idx[k]],b=p[idx[k+1]],c=p[idx[k+2]],den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-8)continue;let minx=Math.max(0,Math.ceil(Math.min(a[0],b[0],c[0])-.5)),maxx=Math.min(w-1,Math.floor(Math.max(a[0],b[0],c[0])-.5)),miny=Math.max(0,Math.ceil(Math.min(a[1],b[1],c[1])-.5)),maxy=Math.min(h-1,Math.floor(Math.max(a[1],b[1],c[1])-.5));if(minx>maxx||miny>maxy)continue;let ax=(b[1]-c[1])/den,ay=(c[0]-b[0])/den,bx=(c[1]-a[1])/den,by=(a[0]-c[0])/den;for(let y=miny;y<=maxy;y++){let A=ax*(minx+.5-c[0])+ay*(y+.5-c[1]),B0=bx*(minx+.5-c[0])+by*(y+.5-c[1]),i=y*w+minx;for(let x=minx;x<=maxx;x++,i++,A+=ax,B0+=bx){let C=1-A-B0;if(A>=-1e-7&&B0>=-1e-7&&C>=-1e-7){let z=A*a[2]+B0*b[2]+C*c[2];if(z>=depth[i]){let j=i*4;
+ if(transparent){
+  const a0=clamp((A*a[2]*a[3]+B0*b[2]*b[3]+C*c[2]*c[3])/z,0,1);
+  const old=pixels[j+3]/255,out=a0+old*(1-a0);
+  if(out>0){const beta=old*(1-a0);pixels[j]=(R*a0+pixels[j]*beta)/out;pixels[j+1]=(G*a0+pixels[j+1]*beta)/out;pixels[j+2]=(B*a0+pixels[j+2]*beta)/out;pixels[j+3]=out*255;}
+  continue;
+ }
+ depth[i]=z;pixels[j]=R;pixels[j+1]=G;pixels[j+2]=B;pixels[j+3]=f.mat===MAT.beaconLamp?MAT.beaconLamp:f.retro&&beamMode()?254:shadeLevel&&f.mat?f.mat:255;if(shadeLevel&&f.mat===MAT.wall)cam.wallHeights[i]=f.base??f.world[0].h;}}}}}}
+ }
+ rasterFaces(faces);cpuLights(cam,pixels,depth,w,h,sx,sy,ox,oy);
+ if(sceneBeaconRays.length)rasterFaces(sceneBeaconRays,true);
+ g.putImageData(cpuDepthPixels,0,0);return cpuDepthCanvas;}
 function softwareDepth(faces,cam){let quality=cam.lowDetail?1:adaptiveSceneScale(performance.now(),renderCostEMA),scale=Math.min(1,(ultra?420:720)/viewW,(ultra?260:500)/viewH)*quality,w=Math.max(1,Math.round(viewW*scale)),h=Math.max(1,Math.round(viewH*scale)),key=cam.lowDetail?(viewW>=200?'room':'door'):'main';let p=signPatch(cam,w,h);saveSignBackdrop(p);ctx.drawImage(rasterDepth(cam,faces,key,w,h,w/viewW,h/viewH),0,0,viewW,viewH);if(p){let cv=rasterDepth(cam,faces,'signPatch',p.w,p.h,p.sx,p.sy,p.x,p.y,true);restoreSignBackdrop(p);ctx.drawImage(cv,p.x/p.sx,p.y/p.sy,p.w/p.sx,p.h/p.sy);}}
 let sceneVertexBuffer=new Float32Array(65536),sceneScale=1,lastScaleChange=-Infinity;
 function adaptiveSceneScale(now,cost){if(now-lastScaleChange<1000)return sceneScale;let next=sceneScale;if(cost>40)next=.72;else if(cost>27&&sceneScale===1)next=.86;else if(cost<17)next=1;else if(cost<23&&sceneScale===.72)next=.86;if(next!==sceneScale){sceneScale=next;lastScaleChange=now;}return sceneScale;}
@@ -4401,14 +4417,14 @@ function flushScene(cam){
  if(!r){softwareDepth(faces,cam);return;}
  if(r.gl.isContextLost()){delaySceneGPU();throw Error('WebGL context lost during render');}
  let {gl,canvas}=r,scale=cam.lowDetail?1:adaptiveSceneScale(performance.now(),renderCostEMA)*(ultra?.68:1),w=Math.max(1,Math.round(viewW*Math.min(dpr,ultra?1:2)*scale)),h=Math.max(1,Math.round(viewH*Math.min(dpr,ultra?1:2)*scale));if(!w||!h)return;let patch=signPatch(cam,w,h);saveSignBackdrop(patch);let needW=Math.max(w,patch?.w||0),needH=Math.max(h,patch?.h||0);if(canvas.width<needW||canvas.height<needH){canvas.width=Math.max(canvas.width,needW);canvas.height=Math.max(canvas.height,needH);}
- let used=0,bytes=new Uint8Array(sceneVertexBuffer.buffer);
- for(let f of faces){
+ let used=0,opaqueCount=0,bytes=new Uint8Array(sceneVertexBuffer.buffer);
+ for(let f of sceneBeaconRays.length?[...faces,...sceneBeaconRays]:faces){
   const idx=trianglesFor(f.p),need=used+idx.length*6;
   if(need>sceneVertexBuffer.length){
    const next=new Float32Array(Math.max(need,sceneVertexBuffer.length*2));
    const raw=new Uint8Array(next.buffer);raw.set(bytes);bytes=raw;sceneVertexBuffer=next;
   }
-  used=packFace(sceneVertexBuffer,bytes,used,f,idx,cam);
+  used=packFace(sceneVertexBuffer,bytes,used,f,idx,cam);if(f.mat!==MAT.beaconRay)opaqueCount=used/6;
  }
  let data=sceneVertexBuffer.subarray(0,used);
 
@@ -4422,7 +4438,12 @@ function flushScene(cam){
  if(beam||cam.street.length||shadeLevel&&cam.showVehicle){const rows=lightFrame(cam);for(let i=0;i<3;i++)gl.uniform4fv(r.lightLoc[i],rows[i]);}
  gl.uniform4f(r.lightLoc[3],...periods[period].rgb,beam);meshFrame++;
  if(data.length){bindMesh(r,r.buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);}
- function pass(W,H,sx,sy,ox=0,oy=0,patchOnly=false){gl.viewport(0,0,W,H);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.SCISSOR_TEST);gl.uniform4f(r.proj,2*cam.f*sx/W,2*cam.f*sy/H,2*(cam.ox*sx-ox)/W-1,1-2*(cam.oy*sy-oy)/H);gl.uniform1f(r.maxDepth,cam.far);drawStaticMeshes(r,patchOnly?signPatchBatches(staticBatches,cam,patch):staticBatches);gl.uniform1f(r.maxDepth,far);drawStaticMeshes(r,patchOnly?signPatchBatches(prioritySignBatches,cam,patch):prioritySignBatches);if(data.length){bindMesh(r,r.buf);gl.drawArrays(gl.TRIANGLES,0,data.length/6);}}
+ function pass(W,H,sx,sy,ox=0,oy=0,patchOnly=false){gl.viewport(0,0,W,H);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.SCISSOR_TEST);gl.uniform4f(r.proj,2*cam.f*sx/W,2*cam.f*sy/H,2*(cam.ox*sx-ox)/W-1,1-2*(cam.oy*sy-oy)/H);gl.uniform1f(r.maxDepth,cam.far);drawStaticMeshes(r,patchOnly?signPatchBatches(staticBatches,cam,patch):staticBatches);gl.uniform1f(r.maxDepth,far);drawStaticMeshes(r,patchOnly?signPatchBatches(prioritySignBatches,cam,patch):prioritySignBatches);if(data.length){bindMesh(r,r.buf);if(opaqueCount)gl.drawArrays(gl.TRIANGLES,0,opaqueCount);}
+ if(data.length/6>opaqueCount){
+  gl.uniform1f(r.maxDepth,cam.far);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  gl.drawArrays(gl.TRIANGLES,opaqueCount,data.length/6-opaqueCount);
+  gl.depthMask(true);gl.disable(gl.BLEND);
+ }}
  pass(w,h,w/viewW,h/viewH);ctx.drawImage(canvas,0,canvas.height-h,w,h,0,0,viewW,viewH);
  if(patch){pass(patch.w,patch.h,patch.sx,patch.sy,patch.x,patch.y,true);restoreSignBackdrop(patch);ctx.drawImage(canvas,0,canvas.height-patch.h,patch.w,patch.h,patch.x/patch.sx,patch.y/patch.sy,patch.w/patch.sx,patch.h/patch.sy);}
  if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR){delaySceneGPU();throw Error('WebGL scene draw failed');}
@@ -4900,20 +4921,75 @@ function venueFacade(v,L,H,main,p,face,rect,labelSign){
   face([p(u+.09,0,n),p(u+.09,0,n-.18),p(u+.09,base-.16,n-.18),p(u+.09,base-.16,n)],'#949b9c');
  }
 }
+// Two opposing rotating beams with soft cross-section and distance fade.
+// Generate a handful of intersecting radial sheets rather than opaque cones.
+function beaconRayFace(cam,points,color='#fff4cd'){
+ let p=points.map(q=>({...camPoint(q,cam),beamAlpha:q.beamAlpha}));
+ p=clipPlane(p,cam.near,true);if(p.length<3)return;
+ p=clipPlane(p,cam.far,false);if(p.length<3)return;
+ for(const q of p)q.beamAlpha*=fadeLight((cam.far-q.z)/Math.max(12,cam.far*.18));
+ const screen=p.map(q=>project(q,cam));
+ if(screen.every(q=>q.x<0)||screen.every(q=>q.x>viewW)||screen.every(q=>q.y<0)||screen.every(q=>q.y>viewH))return;
+ sceneBeaconRays.push({p,s:screen,color,world:points,mat:MAT.beaconRay});
+}
+function beaconDirection(x,y,now){return (now%12000)/12000*Math.PI*2+((x*.017+y*.023)% (2*Math.PI));}
+function drawBeaconLight(cam,x,y,z,r,now=performance.now()){
+ const angle=beaconDirection(x,y,now),nx=Math.cos(angle),ny=Math.sin(angle);
+ const sheets=cam.lowDetail?2:3,range=cam.lowDetail?115:285;
+ for(const direction of [-1,1]){
+  const dx=nx*direction,dy=ny*direction,start=r*.53+.04;
+  const stations=[[0,.22],[.18,.15],[.63,.065],[1,0]];
+  for(let j=0;j<sheets;j++){
+   const spin=j*Math.PI/sheets,cs=Math.cos(spin),sn=Math.sin(spin);
+   const point=(d,w,a)=>({x:x+dx*d-dy*w*cs,y:y+dy*d+dx*w*cs,h:z+w*sn,beamAlpha:a});
+   for(let k=0;k<stations.length-1;k++){
+    const [f,a]=stations[k],[F,A]=stations[k+1],d=start+f*range,D=start+F*range,W=r*.20+.047*d,V=r*.20+.047*D;
+    for(const side of [-1,1])beaconRayFace(cam,[point(d,0,a),point(D,0,A),point(D,side*V,0),point(d,side*W,0)]);
+   }
+  }
+ }
+ // A small camera-facing bloom in front of the glazing, strongest as the
+ // rotating lens points toward the driver. Depth still hides it behind buildings.
+ const ox=cam.x-x,oy=cam.y-y,dist=Math.hypot(ox,oy);
+ if(dist>.1){
+  const ux=ox/dist,uy=oy/dist,align=Math.abs(ux*nx+uy*ny),pulse=fadeLight((align-.992)/.008);
+  const shift=r*.54+.09,rad=r*(.58+.58*pulse),cx=x+ux*shift,cy=y+uy*shift;
+  const center={x:cx,y:cy,h:z,beamAlpha:.22+.48*pulse};
+  for(let i=0;i<12;i++){
+   const a=i*Math.PI/6,b=(i+1)*Math.PI/6;
+   const point=t=>({x:cx-uy*Math.cos(t)*rad,y:cy+ux*Math.cos(t)*rad,h:z+Math.sin(t)*rad,beamAlpha:0});
+   beaconRayFace(cam,[center,point(a),point(b)]);
+  }
+ }
+}
+let beaconAnimationProbe=null;
+function beaconAnimationTick(range=480){
+ const d=courses[mode];
+ if(period!==2||!$('showBuildings').checked||!d)return 0;
+ const now=performance.now(),old=beaconAnimationProbe;
+ if(!old||old.d!==d||old.grid!==d.beaconGrid||old.buildings!==d.buildingGrid||now-old.time>350||Math.hypot(car.x-old.x,car.y-old.y)>12){
+  let distance=Infinity;
+  if(d.beaconGrid?.size)for(const q of nearbyGrid(d.beaconGrid,96,car.x,car.y,520))distance=Math.min(distance,Math.hypot(q.x-car.x,q.y-car.y));
+  else if(d.chunkPack&&!d.jp&&d.buildingGrid)for(const o of nearbyBuildings(d,car.x,car.y,135))if(!o.clipFragment&&venueFor(d,o)?.kind==='beacon')distance=Math.min(distance,Math.hypot(o.x-car.x,o.y-car.y));
+  beaconAnimationProbe={d,grid:d.beaconGrid,buildings:d.buildingGrid,time:now,x:car.x,y:car.y,distance};
+ }
+ return beaconAnimationProbe.distance<range?1+Math.floor(now/55):0;
+}
 function drawBeacon(cam,x,y,t){
  const h=terrainHeight(x,y),H=clamp(parseFloat(t.height)||18,6,75),r=clamp(H*.115,1.4,4.5),N=12;
  const pt=(i,R,z)=>v3(x+R*Math.cos(i*2*Math.PI/N),y+R*Math.sin(i*2*Math.PI/N),h+z*H);
- function ring(z,Z,R,S,c){
-  for(let i=0;i<N;i++)perspectivePoly([pt(i,R,z),pt(i+1,R,z),pt(i+1,S,Z),pt(i,S,Z)],shadeColor(c,.14*Math.cos(i*2*Math.PI/N)),cam);
+ function ring(z,Z,R,S,c,mat=0){
+  for(let i=0;i<N;i++)perspectivePoly([pt(i,R,z),pt(i+1,R,z),pt(i+1,S,Z),pt(i,S,Z)],shadeColor(c,.14*Math.cos(i*2*Math.PI/N)),cam,null,1,false,mat);
  }
  ring(-.06,.36,r,r*.87,'#efeee6');ring(.36,.52,r*.87,r*.81,'#c54232');ring(.52,.79,r*.81,r*.68,'#f7f6f0');
  ring(.79,.82,r*.99,r*.99,'#35434c');ring(.82,.821,r*.99,r*.52,'#afb6b6');
- ring(.82,.94,r*.52,r*.52,'#ffe595');ring(.94,1,r*.66,0,'#ab352a');
+ ring(.82,.94,r*.52,r*.52,period===2?'#fff4d2':'#ffe595',period===2?MAT.beaconLamp:0);ring(.94,1,r*.66,0,'#ab352a');
  ring(.869,.879,r*.96,r*.96,'#394855');
  for(let i=0;i<N;i+=2){
   scenicBeam(cam,pt(i,r*.96,.82),pt(i,r*.96,.87),.05,'#42515b');
   scenicBeam(cam,pt(i,r*.53,.82),pt(i,r*.53,.94),.085,'#34434b');
  }
+ if(period===2)drawBeaconLight(cam,x,y,h+H*.882,r);
  if(Math.hypot(cam.x-x,cam.y-y)<125){
   scenicBox(cam,x,y+r,h,1.06,.19,1.97,'#37454d');
   scenicBox(cam,x,y+r,h+2.28,2.08,.21,.78,'#f8f4e6');
@@ -5585,7 +5661,7 @@ let mirrorTime=-Infinity,mirrorMode=null,mirrorSurface=null,mirrorNext=0,mirrorR
 let mirrorPosition=null,mirrorCycle=0;
 function updateMirror(){
  let mw=ultra?192:288,mh=Math.max(32,Math.round(mw*(viewH*.075)/(viewW*.224))),now=performance.now(),fresh=mirrorMode!==mode||mirrorSurface!==surface||mirrorCanvas.width!==mw||mirrorCanvas.height!==mh||!mirrorReady;
- let pos=[vehicle.id,car.trailerA,car.x,car.y,car.h,car.a,car.roadView?.p,viewRoll(car),courses[mode],$('showBuildings').checked,$('showWater').checked,$('showRailways').checked];if(!fresh&&mirrorPosition&&pos.every((v,i)=>v===mirrorPosition[i])&&mirrorCycle>=3)return;if(!fresh&&now-mirrorTime<(ultra?(renderCostEMA>46?300:renderCostEMA>36?195:renderCostEMA>26?105:65):(renderCostEMA>46?240:renderCostEMA>36?145:renderCostEMA>26?85:50)))return;if(fresh||!mirrorPosition||!pos.every((v,i)=>v===mirrorPosition[i]))mirrorCycle=0;mirrorPosition=pos;
+ let pos=[vehicle.id,car.trailerA,car.x,car.y,car.h,car.a,car.roadView?.p,viewRoll(car),courses[mode],$('showBuildings').checked,$('showWater').checked,$('showRailways').checked,beaconAnimationTick(115)];if(!fresh&&mirrorPosition&&pos.every((v,i)=>v===mirrorPosition[i])&&mirrorCycle>=3)return;if(!fresh&&now-mirrorTime<(ultra?(renderCostEMA>46?300:renderCostEMA>36?195:renderCostEMA>26?105:65):(renderCostEMA>46?240:renderCostEMA>36?145:renderCostEMA>26?85:50)))return;if(fresh||!mirrorPosition||!pos.every((v,i)=>v===mirrorPosition[i]))mirrorCycle=0;mirrorPosition=pos;
  const old=[ctx,viewW,viewH,dpr];
  function renderOne(i){let cv=i===0?mirrorCanvas:sideMirrors[i-1],w=i===0?mw:ultra?112:160,h=i===0?mh:ultra?53:76;if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;ctx=cv.getContext('2d');viewW=w;viewH=h;dpr=1;let cam=cameraFor(car,true);
  const grade=courses[mode]?.elevation?(car.roadView?Math.tan(car.roadView.p):vehiclePose(car).grade):0;
@@ -5611,9 +5687,9 @@ function updateMirror(){
  finally{[ctx,viewW,viewH,dpr]=old;sceneFaces=null;}
 }
 let sceneStill=null,stillCanvas=document.createElement('canvas');
-function drawPerspective(){if(!rearView&&!renderLayer('mirrors',()=>updateMirror())){resetRenderSubmission();mirrorReady=false;mirrorPosition=null;}let pose=['first',mode,courses[mode],surface,rearView,car.x,car.y,car.h,car.a,car.roadView?.p,viewRoll(car),Math.round((car.heave||0)*10000),Math.round((car.surfacePitch||0)*10000),viewW,viewH,dpr,$('showBuildings').checked,$('showWater').checked,$('showRailways').checked,ultra,skidMarks.length,progress.index];let stationary=Math.hypot(car.v,car.u)<.001&&Math.abs(car.yaw)<.001&&!car.debris?.length&&Math.abs(car.wf*radius)<.05&&Math.abs(car.wr*radius)<.05;if(stationary&&sceneStill&&pose.every((v,i)=>v===sceneStill[i])){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(stillCanvas,0,0,viewW,viewH);}else{renderPerspective();sceneStill=null;if(stationary){if(stillCanvas.width!==world.width||stillCanvas.height!==world.height){stillCanvas.width=world.width;stillCanvas.height=world.height;}stillCanvas.getContext('2d').drawImage(world,0,0);sceneStill=pose;}}drawCockpit(car);}
+function drawPerspective(){if(!rearView&&!renderLayer('mirrors',()=>updateMirror())){resetRenderSubmission();mirrorReady=false;mirrorPosition=null;}let pose=['first',mode,courses[mode],surface,rearView,car.x,car.y,car.h,car.a,car.roadView?.p,viewRoll(car),Math.round((car.heave||0)*10000),Math.round((car.surfacePitch||0)*10000),viewW,viewH,dpr,$('showBuildings').checked,$('showWater').checked,$('showRailways').checked,ultra,skidMarks.length,progress.index,beaconAnimationTick(ultra?165:480)];let stationary=Math.hypot(car.v,car.u)<.001&&Math.abs(car.yaw)<.001&&!car.debris?.length&&Math.abs(car.wf*radius)<.05&&Math.abs(car.wr*radius)<.05;if(stationary&&sceneStill&&pose.every((v,i)=>v===sceneStill[i])){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(stillCanvas,0,0,viewW,viewH);}else{renderPerspective();sceneStill=null;if(stationary){if(stillCanvas.width!==world.width||stillCanvas.height!==world.height){stillCanvas.width=world.width;stillCanvas.height=world.height;}stillCanvas.getContext('2d').drawImage(world,0,0);sceneStill=pose;}}drawCockpit(car);}
 
-function drawChase(){let c=car,heading=chaseHeading(c),pose=['chase',mode,courses[mode],surface,c.x,c.y,c.h,c.a,c.roll,c.bank,c.roadView?.p,c.roadView?.b,Math.round((c.heave||0)*10000),Math.round((c.surfacePitch||0)*10000),heading,c.steer,c.brake>.05,c.gear,c.front?.spin,c.front?.lock,c.front?.side,c.rear?.spin,c.rear?.lock,c.rear?.side,viewW,viewH,dpr,$('showBuildings').checked,$('showWater').checked,$('showRailways').checked,ultra,skidMarks.length,progress.index],stationary=Math.hypot(c.v,c.u)<.001&&Math.abs(c.yaw)<.001&&!c.debris?.length&&Math.abs(c.wf*radius)<.05&&Math.abs(c.wr*radius)<.05;if(stationary&&sceneStill&&pose.length===sceneStill.length&&pose.every((v,i)=>v===sceneStill[i])){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(stillCanvas,0,0,viewW,viewH);return;}renderPerspective(false,false,chaseCamera(c,heading));sceneStill=null;if(stationary){if(stillCanvas.width!==world.width||stillCanvas.height!==world.height){stillCanvas.width=world.width;stillCanvas.height=world.height;}stillCanvas.getContext('2d').drawImage(world,0,0);sceneStill=pose;}}
+function drawChase(){let c=car,heading=chaseHeading(c),pose=['chase',mode,courses[mode],surface,c.x,c.y,c.h,c.a,c.roll,c.bank,c.roadView?.p,c.roadView?.b,Math.round((c.heave||0)*10000),Math.round((c.surfacePitch||0)*10000),heading,c.steer,c.brake>.05,c.gear,c.front?.spin,c.front?.lock,c.front?.side,c.rear?.spin,c.rear?.lock,c.rear?.side,viewW,viewH,dpr,$('showBuildings').checked,$('showWater').checked,$('showRailways').checked,ultra,skidMarks.length,progress.index,beaconAnimationTick(ultra?165:480)],stationary=Math.hypot(c.v,c.u)<.001&&Math.abs(c.yaw)<.001&&!c.debris?.length&&Math.abs(c.wf*radius)<.05&&Math.abs(c.wr*radius)<.05;if(stationary&&sceneStill&&pose.length===sceneStill.length&&pose.every((v,i)=>v===sceneStill[i])){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(stillCanvas,0,0,viewW,viewH);return;}renderPerspective(false,false,chaseCamera(c,heading));sceneStill=null;if(stationary){if(stillCanvas.width!==world.width||stillCanvas.height!==world.height){stillCanvas.width=world.width;stillCanvas.height=world.height;}stillCanvas.getContext('2d').drawImage(world,0,0);sceneStill=pose;}}
 
 let shiftVisual=null;
 function animateShift(c,pos,now){
