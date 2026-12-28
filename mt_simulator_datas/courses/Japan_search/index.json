@@ -1,0 +1,106 @@
+{
+  "format": "mt-destination-index-v1",
+  "mapFile": "Japan.mtmap",
+  "mapSize": 4581661828,
+  "mapIndexHash": "e188f390",
+  "rows": 1937218,
+  "parts": [
+    {
+      "file": "part-00001-daa98b6485b27250.mtidx",
+      "bytes": 2121774,
+      "raw": 8388572,
+      "rows": 117436
+    },
+    {
+      "file": "part-00002-2ac4b335521fd442.mtidx",
+      "bytes": 2170852,
+      "raw": 8388575,
+      "rows": 120255
+    },
+    {
+      "file": "part-00003-09a5aa2871d63c61.mtidx",
+      "bytes": 2180785,
+      "raw": 8388569,
+      "rows": 121116
+    },
+    {
+      "file": "part-00004-706069e8b7474d9d.mtidx",
+      "bytes": 2270777,
+      "raw": 8388562,
+      "rows": 130675
+    },
+    {
+      "file": "part-00005-05dd4e5303fc9e08.mtidx",
+      "bytes": 1472050,
+      "raw": 8388607,
+      "rows": 110345
+    },
+    {
+      "file": "part-00006-1596e502ca8c9cdd.mtidx",
+      "bytes": 2282248,
+      "raw": 8388566,
+      "rows": 131569
+    },
+    {
+      "file": "part-00007-8f62e7f45dc9ae80.mtidx",
+      "bytes": 2243661,
+      "raw": 8388566,
+      "rows": 125998
+    },
+    {
+      "file": "part-00008-b70f10d85fa52b96.mtidx",
+      "bytes": 2172335,
+      "raw": 8388574,
+      "rows": 121105
+    },
+    {
+      "file": "part-00009-595b38bb682f93b4.mtidx",
+      "bytes": 2230429,
+      "raw": 8388571,
+      "rows": 125025
+    },
+    {
+      "file": "part-00010-b0170d7193aa7608.mtidx",
+      "bytes": 2369637,
+      "raw": 8388590,
+      "rows": 127310
+    },
+    {
+      "file": "part-00011-1747465b08a8544e.mtidx",
+      "bytes": 2202690,
+      "raw": 8388587,
+      "rows": 127263
+    },
+    {
+      "file": "part-00012-93ba58589cde7edc.mtidx",
+      "bytes": 2268315,
+      "raw": 8388600,
+      "rows": 130727
+    },
+    {
+      "file": "part-00013-fa8a5012333e9fb6.mtidx",
+      "bytes": 2332200,
+      "raw": 8388584,
+      "rows": 136660
+    },
+    {
+      "file": "part-00014-4fa6f90baadb253d.mtidx",
+      "bytes": 2149191,
+      "raw": 8388578,
+      "rows": 123939
+    },
+    {
+      "file": "part-00015-12d0dc8964e5ebe4.mtidx",
+      "bytes": 2252040,
+      "raw": 8388595,
+      "rows": 128310
+    },
+    {
+      "file": "part-00016-214bcf29106a560b.mtidx",
+      "bytes": 1029702,
+      "raw": 3861205,
+      "rows": 59485
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors / ODbL"
+}
