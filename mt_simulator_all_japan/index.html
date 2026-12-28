@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.82</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.86</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#10151a;--panel:#1b242c;--line:#34414a;--text:#e8eff2;--muted:#9babb5;--accent:#64d7c2;--warn:#ffb35b}body{margin:0;background:var(--bg);font:14px system-ui,sans-serif;color:var(--text);user-select:none}button,input{font:inherit}button{cursor:pointer;touch-action:none;border:1px solid var(--line);background:#29343e;color:var(--text);border-radius:7px;padding:9px 12px}button:hover{background:#354653}button.active{background:#245b53;border-color:var(--accent);color:#fff}button:focus-visible{outline:2px solid var(--accent)}header{max-width:1250px;margin:auto;padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:.12em;margin:0}header small,.muted{color:var(--muted)}.toolbar{display:flex;gap:7px;flex-wrap:wrap}main{max-width:1250px;margin:auto;padding:0 18px 20px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.scene{position:relative;min-height:410px;aspect-ratio:1.45}#world{width:100%;height:100%;display:block;background:#526954}.hud{position:absolute;left:12px;top:12px;background:#10191de8;padding:10px 13px;border:1px solid #ffffff25;border-radius:8px;pointer-events:none}.hud b{font-size:14px}.hud div{margin-top:4px;color:#c9d6d9;font-size:12px}.notice{min-height:52px;padding:11px 14px;display:flex;align-items:center;gap:10px}.notice:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.notice.warn:before{background:var(--warn)}.notice.warn{color:#ffd3a3}.instrument{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.dial{position:relative;min-width:0;text-align:center}.dial canvas{width:100%;height:auto;display:block}.readout{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:-12px;font-variant-numeric:tabular-nums}.readout strong{font-size:30px;line-height:1}.readout span{font-size:11px;color:var(--muted)}.status{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}.status>div{background:var(--panel);padding:10px;text-align:center}.status small{display:block;color:var(--muted);font-size:11px}.status strong{font-size:18px;font-variant-numeric:tabular-nums}.controls{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.section-title{font-size:11px;color:var(--muted);letter-spacing:.13em;margin:0 0 8px}.shifter{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;position:relative}.shifter button{padding:5px 3px;min-height:43px;font-weight:700;font-size:17px;line-height:1.1}.shifter small{display:block;font-size:10px;font-weight:400;color:#b5c6ce}.shifter .neutral{grid-column:1/-1;min-height:30px;font-size:14px}.shifter .neutral small{display:inline;margin-left:6px}.pedals{display:flex;gap:7px;align-items:stretch;justify-content:space-between}.pedal{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none!important}.pedal .track{width:100%;height:91px;border-radius:6px;background:#10171c;border:1px solid var(--line);position:relative;overflow:hidden}.fill{position:absolute;bottom:0;left:0;right:0;height:0;background:var(--accent);transition:height .04s linear;opacity:.8}.pedal:nth-child(2) .fill{background:#ef8a79}.pedal:nth-child(3) .fill{background:#e7c374}.pedal .track:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18px,#ffffff14 18px 19px)}.pedal small{font-size:10px;white-space:nowrap;color:var(--muted)}.pedal b{font-size:11px;white-space:nowrap}.pedal .pct{font-size:11px;font-variant-numeric:tabular-nums;line-height:16px;height:16px;white-space:nowrap}
 .pedal .holdBadge{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-size:11px;line-height:16px;font-weight:700;padding:0 6px;color:#90f6df;background:#0b242b;border-radius:4px;box-shadow:0 0 0 1px #64d7c288}.steer{display:flex;align-items:center;gap:8px;grid-column:1/-1}.steer button{flex:1;min-width:0;padding:6px 2px;line-height:1.3}.steer button small{font-size:10px;color:var(--muted)}.steer .wheel{flex:none}.wheel{width:44px;height:44px;border:5px solid #91a3ac;border-radius:50%;position:relative;transition:transform .05s linear}.wheel:before{content:'';height:4px;background:#91a3ac;position:absolute;left:0;right:0;top:14px}.wheel:after{content:'';width:4px;background:#91a3ac;position:absolute;top:14px;bottom:0;left:15px}.detail{padding:12px 14px}.detail h2{font-size:13px;margin:0 0 8px}.detail p{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.6}.detail input{width:100%;accent-color:var(--accent)}.detail label{font-size:12px}.left,.right{display:flex;flex-direction:column;gap:12px}.practice{display:flex;gap:6px;flex-wrap:wrap}.practice button{font-size:12px;padding:6px 9px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:0 12px 10px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.warntext{color:var(--warn)!important}@media(max-width:800px){main{grid-template-columns:1fr;padding:0 9px 12px}header{padding:12px 9px}.scene{min-height:290px}.controls{gap:10px}.dial canvas{max-height:160px}} 
@@ -435,7 +435,7 @@ body.drive-mode{scrollbar-gutter:stable}
 #driveScreen #courseReloadBtn:hover{background:#ffd28a}
 #driveScreen #courseReloadBtn:disabled{opacity:.6;cursor:wait}
 </style></head>
-<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.82</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>../mt_simulator_datas/courses/ から読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [B]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [N]</button><button id="fullscreen">全画面・キー優先</button></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div id="steerModeHud" data-mode="angle" role="status" aria-live="polite" aria-atomic="true" title="Mキーで操舵モード切替 / H・L 2連打で急操舵"><span class="steerModeHudLabel">操舵</span><strong id="steerModeHudValue">角度保持</strong><kbd aria-label="Mキーで切替">M</kbd></div><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
+<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.86</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>../mt_simulator_datas/courses/ から読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [B]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [N]</button><button id="fullscreen">全画面・キー優先</button></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div id="steerModeHud" data-mode="angle" role="status" aria-live="polite" aria-atomic="true" title="Mキーで操舵モード切替 / H・L 2連打で急操舵"><span class="steerModeHudLabel">操舵</span><strong id="steerModeHudValue">角度保持</strong><kbd aria-label="Mキーで切替">M</kbd></div><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
 <svg class="allowedSign" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="#075eb1" stroke="#f3faff" stroke-width="1.7"/><path id="oneWayArrow" d="M16 4 27 16H19.5V27H12.5V16H5Z" fill="#fff"/></svg>
 <svg class="wrongSign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dc2632" stroke="#fff" stroke-width="1.7"/><path fill="#fff" d="M5 13H27V19H5Z"/></svg>
 <span id="oneWayLabel">一方通行</span></div><div id="speedLimitHud" hidden aria-label="現在の制限速度"><small>制限速度</small><svg viewBox="0 0 60 60" role="img" aria-label="制限速度"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c5c9cc" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="#fff" stroke="#d42c35" stroke-width="6"/><text id="speedLimitValue" x="30" y="31" dominant-baseline="central" text-anchor="middle" fill="#16438a" font-size="26" font-weight="800">--</text></svg></div></div></div><div id="chunkHud" hidden></div></div><div class="driveLayout"><div class="scene"><canvas id="world"></canvas><div id="brakeAlert" role="alert" hidden>⚠ サイドブレーキ作動中　B で解除</div></div><div id="mapStack" aria-label="走行マップ"><aside id="courseReloadNotice" hidden role="status" aria-live="polite"><div class="courseReloadTop"><span class="courseReloadIcon" aria-hidden="true">!</span><strong>コースの再読み込みが必要</strong></div><p id="courseReloadReason"></p><button type="button" id="courseReloadBtn">現在地からコースを再読み込み</button></aside><div class="mapCard"><div class="mapHeading"><span id="overviewTitle">全域マップ</span><button id="destOpen" type="button" aria-haspopup="dialog" title="停車中に地名・道路名・座標から移動先を検索">検索</button><button id="mapFit" type="button" title="全域倍率に戻す（走行中の追従ON時は車両中心）">全域</button><button id="mapCenter" type="button" title="車両位置を中心にする">現在地</button></div><div class="mapViewport"><canvas id="courseMap" width="480" height="352" aria-label="コース全域：ホイールで拡大縮小、ドラッグで移動"></canvas></div><div class="mapHelp"><span id="mapZoomLabel">1.0×</span><br><button id="mapFollow" type="button" aria-pressed="true" title="走行中に車両位置を自動追従する">自動追従 ON</button> <span id="mapFollowHint">ホイール：拡大縮小 / ドラッグ：移動</span></div></div><div class="mapCard"><span>現在地周辺 <small id="parkingCount">北↑</small></span><div class="mapViewport"><canvas id="localMap" width="480" height="352" aria-label="現在地周辺の拡大マップ"></canvas></div></div></div></div><div class="driveNoticeRow"><div class="notice" id="notice">ニュートラルでエンジン始動中　クラッチを踏んで1速に入れよう</div><button type="button" id="timeMode" aria-keyshortcuts="T" title="Tで昼・夕方・夜・明け方を切替"></button><button type="button" id="lamps" aria-keyshortcuts="F" title="Fで自動・ロー・ハイ・消灯を切替"></button><button type="button" id="driveGoogleMap"  disabled title="実在する道路コースで利用可能">Googleマップで実際の道路を見る ↗</button><button type="button" id="driveReset" title="現在のコースの開始地点に戻る">↻ リセット</button></div></section>
@@ -981,54 +981,184 @@ function indexLaneGeometry(d){
  function get(n){let q=junction.get(n);if(!q){q={in:[],out:[]};junction.set(n,q);}return q;}
  for(let z of d.segments){let tags=z.osm?.signTags;if(tags){let widths=layouts.get(tags);if(!widths)layouts.set(tags,widths=new Map());let key=z.w+":"+z.osm.highway;if(!widths.has(key))widths.set(key,laneLayout(z));z.laneModel=widths.get(key);}else z.laneModel=laneLayout(z);let kind=expressKind(z);if(!kind)continue;for(let dir of dirs(z)){let a=dir===1?z.a:z.b,b=dir===1?z.b:z.a,e={z,dir,kind,a,b,ux:z.dx/z.l*dir,uy:z.dy/z.l*dir};get(a).out.push(e);get(b).in.push(e);}}
  function next(e,back){let n=junction.get(back?e.a:e.b),arr=back?n?.in:n?.out,best=null,bscore=-Infinity,second=-Infinity;for(let q of arr||[]){if(q.kind!=='main'||q.z===e.z)continue;let dot=q.ux*e.ux+q.uy*e.uy;if(dot<.55)continue;let score=dot+(q.z.osm?.wayId!=null&&q.z.osm.wayId===e.z.osm?.wayId?2:0)+(q.z.osm?.signTags?.ref&&q.z.osm.signTags.ref===e.z.osm?.signTags?.ref?1:0);if(score>bscore){second=bscore;bscore=score;best=q;}else second=Math.max(second,score);}return bscore-second<.04?null:best;}
- function set(e,atStart,value){let z=e.z,side=e.dir===1?0:1,end=(atStart===(e.dir===1))?0:1;let a=z.auxWidths||(z.auxWidths=[[0,0],[0,0]]);a[side][end]=Math.max(a[side][end],value);}
- function walk(first,back,length,taper,width=3.3){let e=first,dist=0,visited=new Set();const f=x=>width*Math.max(0,Math.min(1,(length-x)/taper));while(e&&dist<length&&!visited.has(e.z)){visited.add(e.z);set(e,!back,f(dist));set(e,back,f(dist+e.z.l));dist+=e.z.l;e=next(e,back);}}
- // Existing explicitly marked auxiliary lane: do not add a second one at this branch.
- function already(e,entry){let m=e.z.laneModel,first=e.dir===1?m.lanes[0]:m.lanes.at(-1);return !!first&&(entry?/merge_to_right/.test(first.turn):/^(left|slight_left)(;|$)/.test(first.turn));}
- function leftBranch(main,ramp,entry){let side=main.ux*(ramp.uy*(entry?-1:1))-main.uy*(ramp.ux*(entry?-1:1));return side<.06;}
- let entries=0,exits=0,joins=[];
- for(let n of junction.values()){
-  for(let e of n.in){if(e.kind!=='main')continue;let forward=next(e,false);if(!forward)continue;for(let r of n.out){if(r.kind!=='ramp'||!leftBranch(e,r,false)||e.ux*r.ux+e.uy*r.uy<.25)continue;let existing=already(e,false),width=Math.max(3.3,r.z.w);if(!existing){walk(e,true,220,70,width);walk(forward,false,45,45,width);exits++;}joins.push({main:e,ramp:r,entry:false,existing,width});}}
-  for(let e of n.out){if(e.kind!=='main')continue;let back=next(e,true);if(!back)continue;for(let r of n.in){if(r.kind!=='ramp'||!leftBranch(e,r,true)||e.ux*r.ux+e.uy*r.uy<.25)continue;let existing=already(e,true),width=Math.max(3.3,r.z.w);if(!existing){walk(e,false,260,90,width);walk(back,true,45,45,width);entries++;}joins.push({main:e,ramp:r,entry:true,existing,width});}}
+ function set(e,atStart,value,branch=-1){let z=e.z,side=branch*e.dir<0?0:1,end=(atStart===(e.dir===1))?0:1;let a=z.auxWidths||(z.auxWidths=[[0,0],[0,0]]);a[side][end]=Math.max(a[side][end],value);}
+ function walk(first,back,length,taper,width=3.3,branch=-1){let e=first,dist=0,visited=new Set();const f=x=>width*Math.max(0,Math.min(1,(length-x)/taper));while(e&&dist<length&&!visited.has(e.z)){visited.add(e.z);set(e,!back,f(dist),branch);set(e,back,f(dist+e.z.l),branch);dist+=e.z.l;e=next(e,back);}}
+ // Join only true ramp endpoints. Match a near-coincident height-keyed
+ // endpoint as well, but never a crossing part of an unrelated elevated road.
+ let entries=0,exits=0,joins=[],mainAnchors=new Set();
+ const sideLane=(e,branch)=>branch*e.dir<0?e.z.laneModel.lanes[0]:e.z.laneModel.lanes.at(-1);
+ for(let [anchor,at] of junction){
+  let ramps=[...new Set([...at.in,...at.out].filter(e=>e.kind==='ramp').map(e=>e.z))];
+  if(ramps.length!==1)continue;
+  let rz=ramps[0],entry=!at.out.some(e=>e.z===rz),r=(entry?at.in:at.out).find(e=>e.z===rz);if(!r)continue;
+  let mainNode=anchor,mains=at;
+  if(![...at.in,...at.out].some(e=>e.kind==='main')){
+   let best=Infinity;
+   for(let q of expressNeighbors(d,anchor.x,anchor.y))if(expressKind(q)==='main')for(let n of [q.a,q.b]){
+    let dist=Math.hypot(n.x-anchor.x,n.y-anchor.y),dh=Math.abs(n.h-anchor.h),v=dist+dh*.05;
+    if((dist<.25&&dh<1.8||dist<1.2&&dh<.65)&&v<best){mainNode=n;mains=junction.get(n);best=v;}
+   }
+  }
+  let candidates=(entry?mains?.out:mains?.in)||[];
+  let options=candidates.filter(e=>e.kind==='main'&&e.ux*r.ux+e.uy*r.uy>.15).map(e=>({e,other:next(e,entry),dot:e.ux*r.ux+e.uy*r.uy}));
+  options.sort((a,b)=>(b.dot+(b.other?.z?.osm?.wayId===b.e.z.osm?.wayId ? .1 : 0))-(a.dot+(a.other?.z?.osm?.wayId===a.e.z.osm?.wayId ? .1 : 0)));
+  if(!options.length)continue;
+  let {e,other}=options[0],direct=!other;
+  // On bends use the through-road direction rather than assuming every exit is left.
+  let ux=e.ux+(other?.ux??e.ux),uy=e.uy+(other?.uy??e.uy),l=Math.hypot(ux,uy);ux/=l;uy/=l;
+  let cross=(ux*r.uy-uy*r.ux)*(entry?-1:1),branch=Math.abs(cross)>.035?Math.sign(cross):-1;
+  const corridor=[];
+  function follow(first,back){let q=first,dist=0,seen=new Set();while(q&&dist<210&&!seen.has(q.z)){seen.add(q.z);corridor.push({e:q,back,dist});dist+=q.z.l;q=next(q,back);}}
+  follow(e,!entry);if(other)follow(other,entry);
+  // A tangent first segment is ambiguous; inspect the first meaningful divergence
+  // along the actual through carriageway before choosing the auxiliary-lane side.
+  let rr=r,atDist=0,seenR=new Set();while(rr&&!seenR.has(rr.z)&&atDist<70){seenR.add(rr.z);atDist+=rr.z.l;let n=entry?rr.a:rr.b,best=null;
+   for(let p of corridor){let q=p.e.z,t=clamp(((n.x-q.x)*q.dx+(n.y-q.y)*q.dy)/(q.l*q.l),0,1),x=q.x+q.dx*t,y=q.y+q.dy*t,dd=Math.hypot(n.x-x,n.y-y),lat=(n.y-y)*p.e.ux-(n.x-x)*p.e.uy;if(!best||dd<best.dd)best={dd,lat};}
+   if(best&&Math.abs(best.lat)>2.5){branch=Math.sign(best.lat);break;}
+   let a=junction.get(n),list=(entry?a?.in:a?.out)||[];let ns=list.filter(q=>q.kind==='ramp'&&q.z!==rr.z&&q.ux*rr.ux+q.uy*rr.uy>.25);rr=ns.length===1?ns[0]:null;
+  }
+  let lane=sideLane(e,branch),width=Math.max(3.3,rz.w+.8);
+  let existing=!direct&&lane?.width>=rz.w-.15&&(entry?new RegExp(branch<0?'merge_to_right':'merge_to_left').test(lane.turn):new RegExp(branch<0?'^(left|slight_left)(;|$)':'^(right|slight_right)(;|$)').test(lane.turn));
+  if(!direct&&!existing){if(entry){walk(e,false,260,90,width,branch);walk(other,true,45,45,width,branch);entries++;}else{walk(e,true,220,70,width,branch);walk(other,false,45,45,width,branch);exits++;}}
+  mainNode.expressRampNode=true;let forkId=joins.length+1;for(let p of corridor)(p.e.z.highwayForkIds||(p.e.z.highwayForkIds=[])).push(forkId);joins.push({main:e,ramp:r,entry,existing,width,branch,direct,mainNode,corridor,forkId});mainAnchors.add(anchor);
  }
- d.auxLaneStats={entries,exits,shifted:0};
- return realignRampJoins(d,junction,joins);
+ let local=localRampPlans(d,junction,mainAnchors);
+ d.auxLaneStats={entries,exits,shifted:0,local:local.length};
+ return realignRampJoins(d,junction,[...joins,...local]);
 }
 // Keep OSM topology for destination signs, but build the drivable ramp geometry
 // on the auxiliary lane instead of on the mainline's centerline.
+// Local-road slip lane: widen the approach on the physical side of the ramp.
+// Do not move the ordinary-road centerline or treat an unrelated overpass as a join.
+function localRampPlans(d,junction,mainAnchors=new Set()){
+ const plans=[],used=new Set();
+ const arms=(n,exclude)=>expressNeighbors(d,n.x,n.y).filter(z=>z!==exclude&&!expressKind(z)&&z.kind!=='tunnel'&&(z.a===n||z.b===n)).map(z=>{let sign=z.a===n?1:-1;return {z,n,sign,ux:z.dx/z.l*sign,uy:z.dy/z.l*sign};});
+ const chain=(e,len)=>{let out=[],dist=0,seen=new Set();while(e&&dist<len&&!seen.has(e.z)){seen.add(e.z);out.push({...e,dist});dist+=e.z.l;let n=e.sign===1?e.z.b:e.z.a;if(n.n>3)break;let next=arms(n,e.z).filter(q=>q.ux*e.ux+q.uy*e.uy>.48&&Math.abs(q.z.w-e.z.w)<5);next.sort((a,b)=>(b.ux*e.ux+b.uy*e.uy+(b.z.osm?.wayId===e.z.osm?.wayId?1:0))-(a.ux*e.ux+a.uy*e.uy+(a.z.osm?.wayId===e.z.osm?.wayId?1:0)));e=next[0];}return out;};
+ const widen=(list,side,length,width,forward)=>{for(let e of list){let z=e.z,physical=side*e.sign*(forward?1:-1),v=z.auxWidths||(z.auxWidths=[[0,0],[0,0]]),a=v[physical<0?0:1],f=x=>width*clamp(1-x/length,0,1);let a0=e.sign===1?0:1,b0=1-a0;a[a0]=Math.max(a[a0],f(e.dist));a[b0]=Math.max(a[b0],f(e.dist+z.l));z.localRampAux=true;}};
+ for(let [n,at] of junction){
+  if(at.in.some(e=>e.kind==='main')||at.out.some(e=>e.kind==='main')||used.has(n)||mainAnchors.has(n))continue;
+  const ramps=[...new Set([...at.in,...at.out].filter(e=>e.kind==='ramp').map(e=>e.z))];if(ramps.length!==1)continue;
+  const rz=ramps[0],entry=!at.out.some(e=>e.z===rz),r=(entry?at.in:at.out).find(e=>e.z===rz);if(!r||rz.kind==='tunnel')continue;
+  const ru=r.ux*(entry?-1:1),rv=r.uy*(entry?-1:1);
+  let roadNode=n,ordinary=arms(n,rz);
+  // OSM bridge transitions can create two height-keyed nodes at one XY point.
+  // Only accept a near-coincident ordinary-road endpoint, never a crossing span.
+  if(!ordinary.length){
+   let nearby=new Set();for(let q of expressNeighbors(d,n.x,n.y))if(!expressKind(q)&&q.kind!=='tunnel')for(let a of [q.a,q.b])if(Math.hypot(a.x-n.x,a.y-n.y)<.25&&Math.abs(a.h-n.h)<1.6)nearby.add(a);
+   for(let a of nearby){let list=arms(a,rz);if(list.length>=2&&list.length>ordinary.length){roadNode=a;ordinary=list;}}
+  }
+  if(!ordinary.length)continue;
+  // The arm leading toward the fork must be approximately aligned with the ramp.
+  const ranked=ordinary.map(a=>({a,dot:-a.ux*ru-a.uy*rv})).sort((a,b)=>b.dot-a.dot);
+  if(ranked[0].dot<.48)continue; // perpendicular mouths remain true junctions
+  let approach=ranked[0].a,ux=-approach.ux,uy=-approach.uy;
+  let continuation=ordinary.filter(a=>a!==approach&&a.ux*ux+a.uy*uy>.18).sort((a,b)=>(b.ux*ux+b.uy*uy+(b.z.osm?.wayId===approach.z.osm?.wayId ? .5 : 0))-(a.ux*ux+a.uy*uy+(a.z.osm?.wayId===approach.z.osm?.wayId ? .5 : 0)))[0];
+  if(!continuation)continue; // not an ordinary through road
+  // Use the through-road tangent, including a bend at the fork.
+  let tx=ux+continuation.ux,ty=uy+continuation.uy,tl=Math.hypot(tx,ty);tx/=tl;ty/=tl;
+  let cross=tx*rv-ty*ru;
+  if(Math.abs(cross)<.035)cross=ux*rv-uy*ru;
+  let side=Math.abs(cross)>.035?Math.sign(cross):(entry?1:-1);
+  const back=chain(approach,58),ahead=chain(continuation,65);
+  const width=rz.w+.85,main=approach.z,physical=-side*approach.sign;
+  roadNode.localRampNormal=[-ty,tx];
+  // The arm opposite the outward ramp is upstream for an exit and downstream
+  // for an entry. Both require the longer taper on that arm.
+  widen(back,side,50,width,false);widen(ahead,side,24,width,true);
+  if(roadNode!==n)n.h=roadNode.h;
+  let offset=side*(main.w/2+width/2),ax=roadNode.x-ty*offset,ay=roadNode.y+tx*offset;
+  plans.push({local:true,ramp:r,entry,width,anchor:n,ax,ay,tx,ty,side,corridor:[...back,...ahead],normal:[-ty*r.dir*(entry?-1:1),tx*r.dir*(entry?-1:1)]});
+  used.add(n);
+ }
+ return plans;
+}
+
 function realignRampJoins(d,junction,joins){
  if(!joins.length)return;
  let changes=new Map(),anchors=new Set(joins.map(j=>j.entry?j.ramp.b:j.ramp.a));
  const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
- const store=(n,x,y,h,dist,normal=null)=>{let prev=changes.get(n);if(!prev||dist<prev.dist)changes.set(n,{x,y,h,dist,normal});};
- for(let j of joins){let {main:m,ramp:r,entry,existing,width}=j,anchor=entry?r.b:r.a,side=-m.dir;
-  // On an explicitly mapped auxiliary lane, use its lane center. Otherwise use
-  // the newly added lane, sized to include the original ramp shoulders.
-  let lane=m.dir===1?m.z.laneModel.lanes[0]:m.z.laneModel.lanes.at(-1),end=entry?(m.dir===1?0:1):(m.dir===1?1:0),offset=existing?lane.offset:side*(m.z.w/2+auxWidth(m.z,side,end)/2);
-  let [ax,ay]=roadCrossPoint(d,m.z,end,offset),normal=[-m.uy*r.dir,m.ux*r.dir];
-  store(anchor,ax,ay,anchor.h,0,normal);
-  let e=r,dist=0,visited=new Set();
-  while(e&&!visited.has(e.z)&&dist<140){visited.add(e.z);dist+=e.z.l;let n=entry?e.a:e.b;if(anchors.has(n))break;
+ const store=(n,x,y,h,dist,normal=null,base=null,profile=null)=>{let prev=changes.get(n);if(!prev||dist<prev.dist)changes.set(n,{x,y,h,dist,normal,base,profile});};
+ for(let j of joins){
+  if(j.local){
+   let {ramp:r,entry,anchor,ax,ay,tx,ty,side,corridor,normal}=j;
+   store(anchor,ax,ay,anchor.h,0,normal);
+   let e=r,dist=0,visited=new Set();
+   while(e&&!visited.has(e.z)&&dist<95){
+    visited.add(e.z);dist+=e.z.l;let n=entry?e.a:e.b;if(anchors.has(n))break;
+    let f=smooth(1-dist/75),x=n.x+(ax-anchor.x)*f,y=n.y+(ay-anchor.y)*f,h=n.h;
+    // Keep the full ramp width outside the ordinary-road core, following its bend.
+    // Use an outward normal for this side consistently along the through corridor.
+    let best=null;
+    for(let p of corridor){let q=p.z,raw=((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),u=clamp(raw,0,1);
+     if(Math.abs(raw-u)*q.l>4)continue;let px=q.x+q.dx*u,py=q.y+q.dy*u,hh=q.h0+(q.h1-q.h0)*u;
+     let dir=(q.dx*tx+q.dy*ty)>=0?1:-1,nx=-q.dy/q.l*dir*side,ny=q.dx/q.l*dir*side,lat=(x-px)*nx+(y-py)*ny;
+     if(Math.abs(lat)>q.w/2+e.z.w+12||Math.abs(hh-n.h)>Math.max(2.2,dist*.075))continue;
+     let score=Math.hypot(x-px,y-py)+Math.abs(raw-u)*q.l*2;
+     if(!best||score<best.score)best={q,u,nx,ny,lat,hh,score};
+    }
+    if(best){let shift=Math.max(0,best.q.w/2+e.z.w/2+.55-best.lat);
+     x+=best.nx*shift;y+=best.ny*shift;
+     // The ramp may climb after it is outside the ordinary carriageway.
+     let blend=smooth(Math.max(0,1-dist/22));h=n.h+(best.hh-n.h)*blend;
+    }
+    if(Math.hypot(x-n.x,y-n.y)>1e-4||Math.abs(h-n.h)>1e-4)store(n,x,y,h,dist);
+    let at=junction.get(n),list=(entry?at?.in:at?.out)||[],candidates=list.filter(q=>q.kind==='ramp'&&q.z!==e.z&&q.ux*e.ux+q.uy*e.uy>.35);
+    if(candidates.length!==1)break;e=candidates[0];
+   }
+   continue;
+  }
+  let {main:m,ramp:r,entry,existing,width,branch,direct,mainNode,corridor,forkId}=j,anchor=entry?r.b:r.a,side=branch*m.dir;
+  let lane=side<0?m.z.laneModel.lanes[0]:m.z.laneModel.lanes.at(-1),end=entry?(m.dir===1?0:1):(m.dir===1?1:0),offset=direct?0:existing?lane.offset:side*(m.z.w/2+auxWidth(m.z,side,end)/2);
+  let [ax,ay]=roadCrossPoint(d,m.z,end,offset),sec=expressSection(d,m.z,end),normal=sec.map(v=>v*m.dir*r.dir);
+  store(anchor,ax,ay,mainNode.h,0,normal,mainNode);
+  const mark=z=>{let a=z.highwayForkIds||(z.highwayForkIds=[]);if(!a.includes(forkId))a.push(forkId);z.highwayForkRamp=true;};
+  mark(r.z);if(direct)continue;
+  let e=r,dist=0,visited=new Set(),prevNode=anchor,prevX=ax,prevY=ay,prevH=mainNode.h;
+  while(e&&!visited.has(e.z)&&dist<280){
+   mark(e.z);visited.add(e.z);dist+=e.z.l;let n=entry?e.a:e.b;if(anchors.has(n))break;
+   // Search only this junction's through road, even if another carriageway is closer.
    let best=null,score=Infinity;
-   for(let q of expressNeighbors(d,n.x,n.y)){if(expressKind(q)!=='main')continue;let dir=q.laneModel.one||m.dir,ux=q.dx/q.l*dir,uy=q.dy/q.l*dir;if(ux*m.ux+uy*m.uy<.55)continue;let raw=((n.x-q.x)*q.dx+(n.y-q.y)*q.dy)/(q.l*q.l),t=clamp(raw,0,1);if(Math.abs(raw-t)*q.l>3)continue;let h=q.h0+(q.h1-q.h0)*t;if(Math.abs(h-n.h)>Math.max(1.5,dist*.06))continue;
-    let x=q.x+q.dx*t,y=q.y+q.dy*t,lat=(n.x-x)*uy-(n.y-y)*ux,dd=Math.hypot(n.x-x,n.y-y);if(lat< -2||dd>q.w/2+e.z.w+12)continue;let route=q.osm?.wayId===m.z.osm?.wayId||q.osm?.signTags?.ref&&q.osm.signTags.ref===m.z.osm?.signTags?.ref;let v=dd+(route?0:4)+Math.abs(h-n.h)*2;if(v<score){score=v;best={q,dir,ux,uy,t,x,y,h,lat};}}
-   let x=n.x,y=n.y,h=n.h;
-   if(best){let {q,dir,ux,uy,t,lat}=best,edge=q.w/2,aux=auxWidth(q,-dir,t),target=existing?Math.max(0,edge-lane.width/2):edge+e.z.w/2;let delta=target-lat;
-    // Smooth the transition out of the parallel section, with no intrusion into
-    // the core carriageway near the join. Beyond 140m leave OSM unchanged.
-    let correction=delta>=1?delta:delta<=-1?0:(delta+1)**2/4;
-    correction*=smooth((140-dist)/35);x+=uy*correction;y-=ux*correction;
-    let finalLat=lat+correction,within=existing?Math.abs(finalLat-target):Math.max(0,finalLat-(edge+aux-e.z.w/2));
-    let align=smooth((5-within)/5)*smooth((140-dist)/35);h=n.h+(best.h-n.h)*align;
-   }else if(dist<45){let f=smooth(1-dist/45);x+=(ax-anchor.x)*f;y+=(ay-anchor.y)*f;}
-   if(Math.hypot(x-n.x,y-n.y)>1e-4||Math.abs(h-n.h)>1e-4)store(n,x,y,h,dist);
-   let at=junction.get(n),list=(entry?at?.in:at?.out)||[],candidates=list.filter(q=>q.kind==='ramp'&&q.z!==e.z&&q.ux*e.ux+q.uy*e.uy>.35);if(candidates.length!==1)break;e=candidates[0];
+   for(let p of corridor){let q=p.e.z,ux=p.e.ux,uy=p.e.uy,raw=((n.x-q.x)*q.dx+(n.y-q.y)*q.dy)/(q.l*q.l),t=clamp(raw,0,1);
+    if(Math.abs(raw-t)*q.l>9)continue;
+    let x=q.x+q.dx*t,y=q.y+q.dy*t,lat=((n.y-y)*ux-(n.x-x)*uy)*branch,dd=Math.hypot(n.x-x,n.y-y),hh=q.h0+(q.h1-q.h0)*t;
+    let station=(p.back?-1:1)*(p.dist+(p.back?(p.e.dir===1?1-t:t):(p.e.dir===1?t:1-t))*q.l)*(entry?-1:1);
+    // Do not snap to the other side of a loop or a genuine distant elevated crossing.
+    if(dd>q.w/2+e.z.w+30||station<-13)continue;
+    let v=dd+Math.abs(raw-t)*q.l*1.3+Math.max(0,-station)*1.5+Math.abs(station-dist)*.055;
+    if(v<score){score=v;best={q,dir:p.e.dir,ux,uy,t,x,y,h:hh,lat};}
+   }
+   let f=smooth(1-dist/75),x=n.x+(ax-anchor.x)*f,y=n.y+(ay-anchor.y)*f,h=n.h,profile=null;
+   if(best){
+    let {q,dir,ux,uy,t,lat}=best,edge=q.w/2,aux=auxWidth(q,branch*dir,t),half=e.z.w/2;
+    // Initially use the auxiliary lane, then peel away past the core carriageway.
+    // The offset has a physical deck clearance margin, not just a centerline margin.
+    let core=edge+half+1.2,inside=existing?Math.max(0,edge-lane.width/2):edge+Math.max(half,aux*.5);
+    let want=inside+(Math.max(core,inside)-inside)*smooth(dist/22);
+    if(dist>22)want=Math.max(want,core);
+    let actual=lat+((x-n.x)*(-uy)+(y-n.y)*ux)*branch;
+    // Keep genuine high-clearance crossings away from the merge unchanged.
+    let separateLevel=false; // connected approach remains separated laterally until it leaves this corridor
+    if(!separateLevel){
+     let correction=Math.max(0,want-actual);x-=uy*correction*branch;y+=ux*correction*branch;actual+=correction;
+     // No descent/climb through the main deck: both share one plane while their
+     // deck footprints overlap, then smoothly regain the surveyed ramp grade.
+     let gap=actual-half-(edge+aux+1.04),blend=1-smooth(Math.max(0,gap)/10);
+     if(dist<14)blend=Math.max(blend,smooth(1-dist/18));
+     h=n.h+(best.h-n.h)*blend;profile={q,t,blend,original:n.h};
+    }else{x=n.x;y=n.y;}
+   }
+   if(!profile)profile={q:null,t:0,blend:0,original:n.h};
+   profile.prev=prevNode;profile.dist=dist;
+   if(profile.blend<.999){let rise=.085*Math.max(1,Math.hypot(x-prevX,y-prevY));h=clamp(h,prevH-rise,prevH+rise);}
+   store(n,x,y,h,dist,null,null,profile);prevNode=n;prevX=x;prevY=y;prevH=h;
+   let at=junction.get(n),list=(entry?at?.in:at?.out)||[],candidates=list.filter(q=>q.kind==='ramp'&&q.z!==e.z&&q.ux*e.ux+q.uy*e.uy>.25);if(candidates.length!==1)break;e=candidates[0];
   }
  }
  if(!changes.size)return;
  // Detach ramp nodes from mainline nodes, retaining an exact common endpoint
  // between neighboring ramp segments and rebuilding all spatial indexes.
- let moved=new Map();for(let [n,c] of changes)moved.set(n,{...n,x:c.x,y:c.y,h:c.h,n:0,rampJoinNormal:c.normal});
+ let moved=new Map();for(let [n,c] of changes)moved.set(n,{...n,x:c.x,y:c.y,h:c.h,n:0,rampJoinNormal:c.normal,rampJoinBase:c.base,rampJoinProfile:c.profile});
+ for(let n of moved.values())if(n.rampJoinProfile)n.rampJoinProfile.prev=moved.get(n.rampJoinProfile.prev)||n.rampJoinProfile.prev;
  for(let z of d.segments){if(expressKind(z)!=='ramp')continue;if(!moved.has(z.a)&&!moved.has(z.b))continue;z.a=moved.get(z.a)||z.a;z.b=moved.get(z.b)||z.b;z.x=z.a.x;z.y=z.a.y;z.x2=z.b.x;z.y2=z.b.y;z.h0=z.a.h;z.h1=z.b.h;z.dx=z.x2-z.x;z.dy=z.y2-z.y;z.l=Math.max(.001,Math.hypot(z.dx,z.dy));z.rampAligned=true;}
  let nodes=new Set();for(let z of d.segments){nodes.add(z.a);nodes.add(z.b);}for(let n of nodes)n.n=0;
  d.grid.clear();d.coarseGrid?.clear();let total=0,wayAt=new Map();for(let z of d.segments){z.a.n++;z.b.n++;z.at=total;total+=z.l;if(z.osm?.wayId!=null){z.wayAt=wayAt.get(z.osm.wayId)||0;wayAt.set(z.osm.wayId,z.wayAt+z.l);}let pad=z.w/2+12+Math.max(auxWidth(z,-1,0),auxWidth(z,-1,1),auxWidth(z,1,0),auxWidth(z,1,1)),cell=d.cell;for(let i=Math.floor((Math.min(z.x,z.x2)-pad)/cell);i<=Math.floor((Math.max(z.x,z.x2)+pad)/cell);i++)for(let j=Math.floor((Math.min(z.y,z.y2)-pad)/cell);j<=Math.floor((Math.max(z.y,z.y2)+pad)/cell);j++){let k=i+','+j;if(!d.grid.has(k))d.grid.set(k,[]);d.grid.get(k).push(z);}if(d.coarseGrid){let c=d.coarseCell,k=Math.floor((z.x+z.x2)/2/c)+','+Math.floor((z.y+z.y2)/2/c);if(!d.coarseGrid.has(k))d.coarseGrid.set(k,[]);d.coarseGrid.get(k).push(z);}}
@@ -1045,6 +1175,13 @@ function roadHitDistance(z,t,dx,dy){if(!z.auxWidths)return dx*dx+dy*dy;let side=
 
 // A DEM measures the outside surface. Never propagate grade corrections from
 // distant summits or the bottom of a valley into the surrounding streets.
+function syncHighwayRampProfiles(moved){
+ if(!moved)return;
+ for(let n of [...moved.values()].filter(n=>n.rampJoinProfile).sort((a,b)=>a.rampJoinProfile.dist-b.rampJoinProfile.dist)){
+  let p=n.rampJoinProfile,desired=p.q?p.original+(p.q.a.h+(p.q.b.h-p.q.a.h)*p.t-p.original)*p.blend:p.original;
+  if(p.blend<.999&&p.prev){let rise=.085*Math.max(1,Math.hypot(n.x-p.prev.x,n.y-p.prev.y));desired=clamp(desired,p.prev.h-rise,p.prev.h+rise);}n.h=desired;
+ }
+}
 function fitSurveyedRoads(d,segments,moved){
  const pairs=new Map(),adjusted=new Map(),links=new Map();
  function groundEnd(z,n){
@@ -1075,7 +1212,7 @@ function fitSurveyedRoads(d,segments,moved){
   }
  }
  for(const [n,h] of adjusted)n.h=h;
- if(moved)for(const [main,ramp] of moved)if(ramp.rampJoinNormal)ramp.h=main.h;
+ if(moved)for(const [main,ramp] of moved)if(ramp.rampJoinNormal)ramp.h=(ramp.rampJoinBase||main).h;
  // Trace each unbranched span between its actual connections. Inside a
  // mountain the summit isn't a road height, nor is the river below a bridge.
  const visited=new Set();
@@ -1102,6 +1239,14 @@ function fitSurveyedRoads(d,segments,moved){
    p.h=first.kind==='tunnel'?Math.min(p.h,line):Math.max(p.h,line);
   }
  }
+ // The mainline bridge profile may have changed after the first synchronization.
+ // Propagate its final height delta into the aligned ramp, not into unrelated decks.
+ if(moved){let links=new Map();for(let z of segments)if(z.rampAligned)for(let n of [z.a,z.b]){let list=links.get(n);if(!list)links.set(n,list=[]);list.push(z);}
+  for(let [main,ramp] of moved){if(!ramp.rampJoinNormal)continue;let delta=(ramp.rampJoinBase||main).h-ramp.h;if(Math.abs(delta)<1e-7)continue;ramp.h+=delta;
+   let path=[{n:ramp,dist:0}],seen=new Set([ramp]);for(let i=0;i<path.length;i++){let {n,dist}=path[i];for(let z of links.get(n)||[]){let q=z.a===n?z.b:z.a,len=dist+z.l;if(seen.has(q)||q.rampJoinNormal||len>=45)continue;seen.add(q);let t=1-len/45;q.h+=delta*t*t*(3-2*t);path.push({n:q,dist:len});}}
+  }
+ }
+ syncHighwayRampProfiles(moved);
  for(const z of segments){z.h0=z.a.h;z.h1=z.b.h;}
 }
 
@@ -1123,8 +1268,8 @@ function limitRoadGrades(segments,moved){
  }
  // Zero-length vertical constraints keep the ramp and its merge at one level.
  if(moved)for(const [main,ramp] of moved){
-  if(!ramp.rampJoinNormal||!graph.has(main)||!graph.has(ramp))continue;
-  const a=graph.get(main),b=graph.get(ramp);
+  let base=ramp.rampJoinBase||main;if(!ramp.rampJoinNormal||!graph.has(base)||!graph.has(ramp))continue;
+  const a=graph.get(base),b=graph.get(ramp);
   a.edges.push(b,0);b.edges.push(a,0);
  }
  // Suppress isolated peaks and pits before their errors spread to adjacent roads.
@@ -1188,6 +1333,7 @@ function limitRoadGrades(segments,moved){
   const safe=Math.min(Math.min(a.h+grade*l,b.h+grade*r),Math.max(Math.max(a.h-grade*l,b.h-grade*r),target));
   n.h=(v.h+safe)*.5;
  }
+ syncHighwayRampProfiles(moved);
  for(const z of segments){
   if(Math.max(Math.abs(z.h0-z.a.h),Math.abs(z.h1-z.b.h))>.001)z.gradeAdjusted=true;
   z.h0=z.a.h;z.h1=z.b.h;
@@ -1980,7 +2126,7 @@ function updateCourse(dt,c){let d=courses[mode];if(!d)return;if(d.network){if(c.
 function courseUI(){let d=courses[mode];if(d?.network){let n=nearestRoad(car.x,car.y);updateRouteHud(n);updateSpeedLimitHud(n,car.a);$('courseProgress').textContent='自由走行 / '+(paved(car.x,car.y)?n.z.name||'街路':'路外')+' / '+(n?.z.kind==='bridge'?'高架':n?.z.kind==='tunnel'?'地下道':'地上')+' '+car.h.toFixed(1)+' m';$('courseStats').textContent='道路総延長 '+formatDistance(d.total)+' / 分岐 '+d.junctions.length+'か所'+(d.hasLevels?' / 橙：高架・青：地下':'');$('courseBest').textContent=progress.time.toFixed(1)+' s';return;}updateRouteHud(null);updateSpeedLimitHud(null,car.a);$('courseProgress').textContent=d?`${progress.done?'完走':'CP'} ${progress.index}/${d.gates.length}　${progress.time.toFixed(1)} s`:'';$('courseStats').textContent=d?`コース長 ${formatDistance(d.total)}${d.loop?' / 周回':''}${d.cones.length?' / 接触 '+progress.hits+' 回':''}`:'フリー練習';if(d?.long){let n=nearestRoad(car.x,car.y),g=d.gates[progress.index],along=n?routeFraction(n,d)*d.total:null;if(along!==null&&d.loop&&progress.index===0&&along>d.total*.9)along=0;if(progress.done)$('courseProgress').textContent+=' / ゴール';else if(g&&along!==null){$('courseProgress').textContent+=` / 残り ${formatDistance(Math.max(0,d.total-along))}`;}}$('courseBest').textContent=d&&bestTimes[mode]?`ベスト ${bestTimes[mode].toFixed(1)} s`:'';}
 function localSegments(d,x,y,r){if(!d.coarseGrid)return d.segments;let c=d.coarseCell,out=[];for(let i=Math.floor((x-r-20)/c);i<=Math.floor((x+r+20)/c);i++)for(let j=Math.floor((y-r-20)/c);j<=Math.floor((y+r+20)/c);j++)for(let z of d.coarseGrid.get(i+','+j)||[])if(Math.abs((z.x+z.x2)/2-x)<=r+20&&Math.abs((z.y+z.y2)/2-y)<=r+20)out.push(z);return out;}
 function drawNetworkTop(d){let sf=finishFor(d),local=localSegments(d,car.x,car.y,180).filter(z=>Math.abs((z.x+z.x2)/2-car.x)<190&&Math.abs((z.y+z.y2)/2-car.y)<190);
- function band(z,a,b,color,lo=0,hi=1){ctx.fillStyle=topFinish(color);ctx.beginPath();for(let [t,w] of [[lo,a(lo)],[lo,b(lo)],[hi,b(hi)],[hi,a(hi)]]){let [x,y]=roadCrossPoint(d,z,t,w);ctx.lineTo(x,y);}ctx.closePath();ctx.fill();}
+ function band(z,a,b,color,lo=0,hi=1){ctx.fillStyle=topFinish(color);let pts=[[lo,a(lo)],[lo,b(lo)],[hi,b(hi)],[hi,a(hi)]].map(([t,w])=>{let p=roadCrossPoint(d,z,t,w);prepareCross(d,z);return [...p,z.h0+(z.h1-z.h0)*t+crossAt(z,t)*w];});for(let p of highwayForkPieces(d,z,pts)){ctx.beginPath();for(let [x,y] of p)ctx.lineTo(x,y);ctx.closePath();ctx.fill();}}
  function line(z,lo,hi,offset,color,width,dash=[]){if(hi<=lo)return;ctx.strokeStyle=topFinish(color);ctx.lineWidth=width;ctx.setLineDash(dash);ctx.lineDashOffset=-(z.wayAt??z.at)-lo;ctx.beginPath();ctx.moveTo(...roadCrossPoint(d,z,lo/z.l,offset(lo/z.l)));ctx.lineTo(...roadCrossPoint(d,z,hi/z.l,offset(hi/z.l)));ctx.stroke();ctx.setLineDash([]);}
  function nodeCapNeeded(z,n){if(expressKind(z))return false; if(n.n!==2)return true; let slope=Math.abs((z.h1??0)-(z.h0??0))/Math.max(1,z.l); return slope<.025&&z.l<7;}
  const bends=localFillets(d,local);
@@ -1990,9 +2136,9 @@ function drawNetworkTop(d){let sf=finishFor(d),local=localSegments(d,car.x,car.y
   if(c.paint){ctx.beginPath();ctx.arc(c.cx,c.cy,c.r+Math.min(.75,c.a.z.w*.11),c.angle,c.angle-c.sweep,true);ctx.lineWidth=.12;ctx.strokeStyle='#f4f6f2';ctx.stroke();}
  }
  for(let z of local){let ek=expressKind(z),m=z.laneModel,w=z.w/2,lo=ek?0:z.a.n>=3?z.a.w/2+1:0,hi=ek?z.l:z.l-(z.b.n>=3?z.b.w/2+1:0);
-  for(let i=1;i<m.n;i++)line(z,lo,hi,()=>-w+m.shoulder+i*m.lw,!m.one&&i===m.f?'#e9e3c3':'#f4f6f2',.13,[4,6]);
-  for(let side of [-1,1])for(let r of ek?expressEdgeRuns(d,z,side):ordinaryEdgeRuns(d,z,side,-shoulderInset(z)-.08,-shoulderInset(z)+.08)){if(!r.shared)line(z,r.lo,r.hi,t=>roadEdge(z,side,t)-side*shoulderInset(z),'#f4f6f2',.14);}
-  if(ek==='main')for(let side of [-1,1])if(Math.max(auxWidth(z,side,0),auxWidth(z,side,1))>.15)line(z,0,z.l,()=>side*(w-shoulderInset(z)),'#f4f6f2',.21,[3,3]);
+  for(let i=1;i<m.n;i++){let off=-w+m.shoulder+i*m.lw;for(let r of rampJunctionLaneRuns(d,z,off,lo,hi))line(z,r.lo,r.hi,()=>off,!m.one&&i===m.f?'#e9e3c3':'#f4f6f2',.13,[4,6]);}
+  for(let side of [-1,1])for(let r of ek?expressPaintRuns(d,z,side):ordinaryEdgeRuns(d,z,side,-shoulderInset(z)-.08,-shoulderInset(z)+.08,false,'outer')){if(!r.shared)line(z,r.lo,r.hi,t=>roadEdge(z,side,t)-side*shoulderInset(z),'#f4f6f2',.14);}
+  if(ek==='main'||z.localRampAux)for(let side of [-1,1])if(Math.max(auxWidth(z,side,0),auxWidth(z,side,1))>.15)line(z,0,z.l,()=>side*(w-shoulderInset(z)),'#f4f6f2',.21,[3,3]);
  }
 }
 function drawCourse(d){
@@ -2523,7 +2669,7 @@ document.querySelectorAll('[data-gear]').forEach(b=>b.addEventListener('click',(
 const CROSS_LIMIT=.04;
 function crossEnd(d,z,end){
  const n=end?z.b:z.a;
- if(!n||n.n!==2||n.rampJoinNormal)return 0;
+ if(!n||n.n!==2||n.rampJoinNormal||n.expressRampNode)return 0;
  const q=expressNeighbors(d,n.x,n.y).find(v=>v!==z&&(v.a===n||v.b===n));
  if(!q||q.kind!=='ground'||Math.abs(q.w-z.w)>.55)return 0;
  const sign=(q.a===n?1:-1)*(end?1:-1);
@@ -2932,8 +3078,8 @@ function roadDividers(d,z){
  if(!central&&!rails){dividerCache.set(z,emptyDividers);return emptyDividers}
  const pieces=[];dividerCache.set(z,pieces);prepareCross(d,z);
  function add(side,off,w,h,rail){
-  const at=u=>{const p=roadCrossPoint(d,z,u,off);return [...p,z.h0+(z.h1-z.h0)*u+crossAt(z,u)*off]};
-  for(const r of ordinaryEdgeRuns(d,z,side,side*off-z.w/2-w,side*off-z.w/2+w)){
+  const at=u=>{let lat=off+(rail?side*auxWidth(z,side,u):0);const p=roadCrossPoint(d,z,u,lat);return [...p,z.h0+(z.h1-z.h0)*u+crossAt(z,u)*lat]};
+  for(const r of ordinaryEdgeRuns(d,z,side,side*off-z.w/2-w,side*off-z.w/2+w,false,rail?'outer':'')){
    const lo=Math.max(r.lo,z.a.n>=3?z.a.w/2+1:0),hi=Math.min(r.hi,z.l-(z.b.n>=3?z.b.w/2+1:0));
    if(hi-lo<.18)continue;
    const a=at(lo/z.l),b=at(hi/z.l);
@@ -3382,7 +3528,7 @@ function v3(x,y,h=terrainHeight(x,y)){return {x,y,h};}
 // Expressway geometry: join consecutive strips and hide edges inside a neighboring ramp/mainline.
 function expressKind(z){let r=z.osm||{},h=r.highway,t=r.signTags||{};return h==='motorway_link'||(/_link$/.test(h||'')&&t.motorroad==='yes')?'ramp':h==='motorway'||t.motorroad==='yes'?'main':null;}
 function expressNeighbors(d,x,y){return d.grid.get(Math.floor(x/d.cell)+','+Math.floor(y/d.cell))||[];}
-function expressSection(d,z,end){let nx=-z.dy/z.l,ny=z.dx/z.l,n=end?z.b:z.a;if(!n)return [nx,ny];if(n.rampJoinNormal&&expressKind(z)==='ramp')return n.rampJoinNormal;let best=null,score=.65;for(let q of expressNeighbors(d,n.x,n.y)){if(q===z||expressKind(q)!==expressKind(z)||(Math.abs(q.w-z.w)>.55&&!(n.n===2&&z.kind==='tunnel'&&q.kind==='tunnel'))||!(q.a===n||q.b===n)||!expressKind(z)&&((q.osm?.wayId!==z.osm?.wayId&&!(q.kind==='tunnel'&&z.kind==='tunnel'))||n.n>2))continue;let sign=(q.a===n?1:-1)*(end?1:-1),ux=q.dx/q.l*sign,uy=q.dy/q.l*sign,dot=ux*z.dx/z.l+uy*z.dy/z.l;if(dot>score){score=dot;best=[-uy,ux];}}if(!best)return [nx,ny];let mx=nx+best[0],my=ny+best[1],den=mx*nx+my*ny;return den>1e-6?[mx/den,my/den]:[nx,ny];}
+function expressSection(d,z,end){let nx=-z.dy/z.l,ny=z.dx/z.l,n=end?z.b:z.a;if(!n)return [nx,ny];if(n.rampJoinNormal&&expressKind(z)==='ramp')return n.rampJoinNormal;if(n.localRampNormal&&!expressKind(z)){let a=n.localRampNormal,k=a[0]*nx+a[1]*ny;if(Math.abs(k)>.4)return k>0?a:[-a[0],-a[1]];}let best=null,score=.65;for(let q of expressNeighbors(d,n.x,n.y)){if(q===z||expressKind(q)!==expressKind(z)||(!expressKind(z)&&Math.abs(q.w-z.w)>.55&&!(n.n===2&&z.kind==='tunnel'&&q.kind==='tunnel'))||!(q.a===n||q.b===n)||!expressKind(z)&&((q.osm?.wayId!==z.osm?.wayId&&!(q.kind==='tunnel'&&z.kind==='tunnel'))||n.n>2))continue;let sign=(q.a===n?1:-1)*(end?1:-1),ux=q.dx/q.l*sign,uy=q.dy/q.l*sign,dot=ux*z.dx/z.l+uy*z.dy/z.l;if(dot>score){score=dot;best=[-uy,ux];}}if(!best)return [nx,ny];let mx=nx+best[0],my=ny+best[1],den=mx*nx+my*ny;return den>1e-6?[mx/den,my/den]:[nx,ny];}
 function expressOverlap(d,z,x,y,h){let kind=expressKind(z);if(!kind)return false;for(let q of expressNeighbors(d,x,y)){let k=expressKind(q);if(q===z||!k||k===kind)continue;let dot=(z.dx*q.dx+z.dy*q.dy)/(z.l*q.l);if(Math.abs(dot)<.55)continue;let raw=((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),t=clamp(raw,0,1);if(Math.abs(raw-t)*q.l>q.w/2)continue;let hh=q.h0+(q.h1-q.h0)*t;if(Math.abs(h-hh)>.65)continue;if(roadHitDistance(q,t,x-q.x-q.dx*t,y-q.y-q.dy*t)<(q.w/2-.10)**2)return true;}return false;}
 function expressEdgeRuns(d,z,side){let cache=z.edgeRuns||(z.edgeRuns=[]),idx=side<0?0:1;if(cache[idx])return cache[idx];let a=expressSection(d,z,false),b=expressSection(d,z,true),steps=Math.max(1,Math.ceil(z.l/1)),runs=[];for(let i=0;i<steps;i++){let lo=z.l*i/steps,hi=z.l*(i+1)/steps,t=(lo+hi)/2,u=t/z.l,nx=a[0]+(b[0]-a[0])*u,ny=a[1]+(b[1]-a[1])*u,x=z.x+z.dx*u,y=z.y+z.dy*u,h=z.h0+(z.h1-z.h0)*u,w=Math.abs(roadEdge(z,side,u)),inside=expressOverlap(d,z,x+nx*side*(w-.20),y+ny*side*(w-.20),h),outside=expressOverlap(d,z,x+nx*side*(w+.28),y+ny*side*(w+.28),h),shared=expressKind(z)==='main'?outside:inside||outside;let prev=runs.at(-1);if(prev&&prev.shared===shared)prev.hi=hi;else runs.push({lo,hi,shared});}return cache[idx]=runs;}
 
@@ -3397,12 +3543,14 @@ function expressGuardRuns(d,z,side){
  let blocked=[],steps=Math.max(1,Math.ceil(z.l/2)),kind=expressKind(z),candidates=new Set(),cell=d.cell;
  const beam=t=>roadCrossPoint(d,z,t,roadEdge(z,side,t)+side*.10);
  // Spatial grid contains padded road bounds, including the added auxiliary lanes.
- for(let i=0;i<=steps;i++){let [x,y]=beam(i/steps);for(let ix=Math.floor((x-.6)/cell);ix<=Math.floor((x+.6)/cell);ix++)for(let iy=Math.floor((y-.6)/cell);iy<=Math.floor((y+.6)/cell);iy++)for(let q of d.grid.get(ix+','+iy)||[])if(q!==z&&expressKind(q))candidates.add(q);}
+ for(let i=0;i<=steps;i++){let [x,y]=beam(i/steps);for(let ix=Math.floor((x-.6)/cell);ix<=Math.floor((x+.6)/cell);ix++)for(let iy=Math.floor((y-.6)/cell);iy<=Math.floor((y+.6)/cell);iy++)for(let q of d.grid.get(ix+','+iy)||[])if(q!==z&&(expressKind(q)||kind==='ramp'))candidates.add(q);}
  for(let q of candidates){let k=expressKind(q),dot=(z.dx*q.dx+z.dy*q.dy)/(z.l*q.l),sharedNode=z.a===q.a||z.a===q.b?z.a:z.b===q.a||z.b===q.b?z.b:null;
   // The normal continuation of the same carriageway is not an intersecting road.
+  if(!k&&!sharedNode&&!q.localRampAux&&(junctionLayer(z)!==junctionLayer(q)||z.kind!==q.kind))continue;
+  const limit=!k&&!sharedNode&&!q.localRampAux?.65:1.25,cutMargin=k?.35:.85;
   if(sharedNode&&k===kind&&Math.abs(dot)>.65&&(sharedNode.n===2||z.osm?.wayId===q.osm?.wayId))continue;
-  if(Math.max(z.h0,z.h1)+1.25<Math.min(q.h0,q.h1)||Math.max(q.h0,q.h1)+1.25<Math.min(z.h0,z.h1))continue;
-  let pad=kind==='ramp'&&k==='main'&&Math.abs(dot)>.75?.23:.06;
+  if(Math.max(z.h0,z.h1)+limit<Math.min(q.h0,q.h1)||Math.max(q.h0,q.h1)+limit<Math.min(z.h0,z.h1))continue;
+  let pad=!k?.65:kind==='ramp'&&k==='main'&&Math.abs(dot)>.75?.23:.06;
   // Use the same endpoint cross-sections as the road renderer, not centerline distance.
   let quads=rampPavementRuns(d,q).map(r=>{let a=r.lo/q.l,b=r.hi/q.l;return [roadCrossPoint(d,q,a,roadEdge(q,-1,a)-pad),roadCrossPoint(d,q,a,roadEdge(q,1,a)+pad),roadCrossPoint(d,q,b,roadEdge(q,1,b)+pad),roadCrossPoint(d,q,b,roadEdge(q,-1,b)-pad)];});
   // Fully covered ramp strips have no independent guard rail (the mainline owns it).
@@ -3412,9 +3560,9 @@ function expressGuardRuns(d,z,side){
     let [lo,hi]=range;
     // Height is evaluated along the crossing interval, including ramps on a grade.
     let diff=u=>{let x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u,t=t0+(t1-t0)*u,v=clamp(((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),0,1);return z.h0+(z.h1-z.h0)*t-q.h0-(q.h1-q.h0)*v;};
-    let h0=diff(lo),h1=diff(hi);if(Math.min(h0,h1)>1.25||Math.max(h0,h1)<-1.25)continue;
-    if(Math.abs(h1-h0)>1e-9){let u=lo+(hi-lo)*(-1.25-h0)/(h1-h0),v=lo+(hi-lo)*(1.25-h0)/(h1-h0);lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v));}
-    if(hi>=lo)blocked.push([Math.max(0,(t0+(t1-t0)*lo)*z.l-.35),Math.min(z.l,(t0+(t1-t0)*hi)*z.l+.35)]);
+    let h0=diff(lo),h1=diff(hi);if(Math.min(h0,h1)>limit||Math.max(h0,h1)<-limit)continue;
+    if(Math.abs(h1-h0)>1e-9){let u=lo+(hi-lo)*(-limit-h0)/(h1-h0),v=lo+(hi-lo)*(limit-h0)/(h1-h0);lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v));}
+    if(hi>=lo)blocked.push([Math.max(0,(t0+(t1-t0)*lo)*z.l-cutMargin),Math.min(z.l,(t0+(t1-t0)*hi)*z.l+cutMargin)]);
    }
   }
  }
@@ -3424,11 +3572,49 @@ function expressGuardRuns(d,z,side){
  for(let r of expressEdgeRuns(d,z,side))if(r.shared)blocked.push([r.lo,r.hi]);
  blocked.sort((a,b)=>a[0]-b[0]);let out=[],cursor=0;for(let [lo,hi] of blocked){if(lo-cursor>.02)out.push({lo:cursor,hi:lo,shared:false});cursor=Math.max(cursor,hi);}if(z.l-cursor>.02)out.push({lo:cursor,hi:z.l,shared:false});return cache[idx]=out;
 }
+// Subtract connected mainline triangles from the ramp mesh, with an affine
+// height-difference condition. This keeps genuine grade-separated crossings intact.
+function highwayForkPieces(d,z,poly,margin=0){
+ if(!z.highwayForkRamp||!z.highwayForkIds?.length)return [poly];
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const area=p=>{let a=0;for(let i=1;i+1<p.length;i++)a+=cross(p[0],p[i],p[i+1]);return Math.abs(a)*.5;};
+ const split=(p,plane,sign)=>{let out=[];for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length],fa=plane(a)*sign,fb=plane(b)*sign;if(fa>=-1e-9)out.push(a);if((fa< -1e-9)!==(fb< -1e-9)){let t=fa/(fa-fb);out.push(a.map((v,j)=>v+(b[j]-v)*t));}}return out;};
+ const point=(q,t,side)=>{let w=roadEdge(q,side,t)+side*margin,p=roadCrossPoint(d,q,t,w);prepareCross(d,q);return [...p,q.h0+(q.h1-q.h0)*t+crossAt(q,t)*w];};
+ let candidates=new Set();for(let p of poly)for(let q of expressNeighbors(d,p[0],p[1]))if(expressKind(q)==='main'&&q.highwayForkIds?.some(id=>z.highwayForkIds.includes(id)))candidates.add(q);
+ let parts=[poly];
+ for(let q of candidates){
+  let a=point(q,0,-1),b=point(q,0,1),c=point(q,1,1),f=point(q,1,-1);
+  for(let tri of [[a,b,c],[a,c,f]]){
+   let [A,B,C]=tri,det=cross(A,B,C);if(Math.abs(det)<1e-7)continue;let sign=Math.sign(det);
+   const h=p=>A[2]+cross(A,p,C)/det*(B[2]-A[2])+cross(A,B,p)/det*(C[2]-A[2]);
+   // Only surfaces close enough to be a single shared road are unioned.
+   let planes=tri.map((a,i)=>p=>sign*cross(a,tri[(i+1)%3],p));planes.push(p=>.35-(p[2]-h(p)),p=>.35+(p[2]-h(p)));
+   let next=[];for(let part of parts){let inside=part;for(let plane of planes){inside=split(inside,plane,1);if(inside.length<3)break;}if(inside.length<3||area(inside)<1e-7){next.push(part);continue;}
+    let remain=part;for(let plane of planes){let outside=split(remain,plane,-1);if(outside.length>=3&&area(outside)>1e-7)next.push(outside);remain=split(remain,plane,1);if(remain.length<3)break;}
+   }parts=next;if(!parts.length)return [];
+  }
+ }return parts;
+}
+
 function rampPavementRuns(d,z){
  if(!z.rampAligned)return [{lo:0,hi:z.l}];if(z.pavementRuns)return z.pavementRuns;
- let out=[],steps=Math.max(1,Math.ceil(z.l/.75));
- for(let i=0;i<steps;i++){let lo=z.l*i/steps,hi=z.l*(i+1)/steps,covered=true;
-  for(let t of [lo/z.l,hi/z.l])for(let side of [-1,0,1]){let [x,y]=roadCrossPoint(d,z,t,side*(z.w/2-.08)),h=z.h0+(z.h1-z.h0)*t;if(!expressNeighbors(d,x,y).some(q=>{if(expressKind(q)!=='main')return false;let raw=((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),u=clamp(raw,0,1);return Math.abs(raw-u)*q.l<.15&&Math.abs(h-(q.h0+(q.h1-q.h0)*u))<.12&&roadHitDistance(q,u,x-q.x-q.dx*u,y-q.y-q.dy*u)<=(q.w/2+.10)**2;}))covered=false;}
+ const point=(q,t,side)=>{let lat=roadEdge(q,side,t),p=roadCrossPoint(d,q,t,lat);prepareCross(d,q);return [...p,q.h0+(q.h1-q.h0)*t+crossAt(q,t)*lat];};
+ const polygon=q=>[point(q,0,-1),point(q,0,1),point(q,1,1),point(q,1,-1)];
+ // Each actual convex pavement quad must cover the *whole* ramp patch at the
+ // same height. A centerline distance test can remove visible pieces on bends.
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const covers=(p,quad)=>{let signs=quad.map((a,i)=>cross(a,quad[(i+1)%4],quad[(i+2)%4]));if(signs.some(x=>Math.abs(x)<1e-7||x*signs[0]<0))return false;
+  let sign=Math.sign(signs[0]);if(quad.some((a,i)=>sign*cross(a,quad[(i+1)%4],p)<-.00001))return false;
+  for(let tri of [[quad[0],quad[1],quad[2]],[quad[0],quad[2],quad[3]]]){let [a,b,c]=tri,det=cross(a,b,c);if(Math.abs(det)<1e-8)continue;
+   let u=cross(a,p,c)/det,v=cross(a,b,p)/det;if(u<-.00001||v<-.00001||u+v>1.00001)continue;
+   let h=a[2]+u*(b[2]-a[2])+v*(c[2]-a[2]);if(Math.abs(p[2]-h)<.075)return true;}
+  return false;
+ };
+ let out=[],steps=Math.max(1,Math.ceil(z.l/.75)),quads=new Map();
+ const candidates=new Set();for(let t of [0,.5,1])for(let side of [-1,0,1]){let p=roadCrossPoint(d,z,t,side*z.w/2);for(let q of expressNeighbors(d,...p))if(q!==z&&(expressKind(q)==='main'||q.localRampAux)&&(!z.highwayForkRamp||q.highwayForkIds?.some(id=>z.highwayForkIds.includes(id))))candidates.add(q);}
+ for(let q of candidates)quads.set(q,polygon(q));
+ for(let i=0;i<steps;i++){let lo=z.l*i/steps,hi=z.l*(i+1)/steps,a=lo/z.l,b=hi/z.l,patch=[point(z,a,-1),point(z,a,1),point(z,b,1),point(z,b,-1)];
+  let covered=false;for(let quad of quads.values())if(patch.every(p=>covers(p,quad))){covered=true;break;}
   if(!covered){let prev=out.at(-1);if(prev&&Math.abs(prev.hi-lo)<.001)prev.hi=hi;else out.push({lo,hi});}
  }return z.pavementRuns=out;
 }
@@ -3439,7 +3625,7 @@ const junctionEdgeCache=new WeakMap(), junctionFootprintCache=new WeakMap(), jun
 function renderSections(d,z){let a=renderSectionCache.get(z);if(!a){a=[expressSection(d,z,false),expressSection(d,z,true)];renderSectionCache.set(z,a);}return a;}
 function junctionLayer(q){let t=q.osm?.signTags||{},n=Number(t.layer);return Number.isFinite(n)&&n!==0?n:q.kind==='bridge'?1:q.kind==='tunnel'?-1:0;}
 const tunnelCandidateCache=new WeakMap();
-function junctionCandidates(d,z,wall=false){let cache=wall?tunnelCandidateCache:junctionCandidateCache,result=cache.get(z);if(result)return result;let [a,b]=renderSections(d,z),w=z.w/2+(wall?.6+Math.max(auxWidth(z,-1,0),auxWidth(z,-1,1),auxWidth(z,1,0),auxWidth(z,1,1)):.25), corners=[[z.x-a[0]*w,z.y-a[1]*w],[z.x+a[0]*w,z.y+a[1]*w],[z.x2-b[0]*w,z.y2-b[1]*w],[z.x2+b[0]*w,z.y2+b[1]*w]],cell=d.cell,seen=new Set();result=[];let minX=Math.min(...corners.map(p=>p[0])),maxX=Math.max(...corners.map(p=>p[0])),minY=Math.min(...corners.map(p=>p[1])),maxY=Math.max(...corners.map(p=>p[1])),layer=junctionLayer(z);for(let ix=Math.floor(minX/cell);ix<=Math.floor(maxX/cell);ix++)for(let iy=Math.floor(minY/cell);iy<=Math.floor(maxY/cell);iy++)for(let q of d.grid.get(ix+','+iy)||[]){if(q===z||seen.has(q))continue;seen.add(q);let node=z.a===q.a||z.a===q.b?z.a:z.b===q.a||z.b===q.b?z.b:null;if(!wall&&!node&&(layer!==junctionLayer(q)||z.kind!==q.kind))continue;let limit=node?1.25:.65;if(Math.max(z.h0,z.h1)+limit<Math.min(q.h0,q.h1)||Math.max(q.h0,q.h1)+limit<Math.min(z.h0,z.h1))continue;if(node&&node.n===2&&(Math.abs(z.w-q.w)<.55||wall&&z.kind==='tunnel'&&q.kind==='tunnel')&&Math.abs((z.dx*q.dx+z.dy*q.dy)/(z.l*q.l))>.65)continue;let [qa,qb]=renderSections(d,q),pad=q.w/2+Math.max(auxWidth(q,-1,0),auxWidth(q,-1,1),auxWidth(q,1,0),auxWidth(q,1,1)),px=pad*Math.max(Math.abs(qa[0]),Math.abs(qb[0])),py=pad*Math.max(Math.abs(qa[1]),Math.abs(qb[1]));if(Math.max(q.x,q.x2)+px<minX||Math.min(q.x,q.x2)-px>maxX||Math.max(q.y,q.y2)+py<minY||Math.min(q.y,q.y2)-py>maxY)continue;result.push({q,limit});}cache.set(z,result);return result;}
+function junctionCandidates(d,z,wall=false){let cache=wall?tunnelCandidateCache:junctionCandidateCache,result=cache.get(z);if(result)return result;let [a,b]=renderSections(d,z),w=z.w/2+(wall||z.localRampAux?.6+Math.max(auxWidth(z,-1,0),auxWidth(z,-1,1),auxWidth(z,1,0),auxWidth(z,1,1)):.25), corners=[[z.x-a[0]*w,z.y-a[1]*w],[z.x+a[0]*w,z.y+a[1]*w],[z.x2-b[0]*w,z.y2-b[1]*w],[z.x2+b[0]*w,z.y2+b[1]*w]],cell=d.cell,seen=new Set();result=[];let minX=Math.min(...corners.map(p=>p[0])),maxX=Math.max(...corners.map(p=>p[0])),minY=Math.min(...corners.map(p=>p[1])),maxY=Math.max(...corners.map(p=>p[1])),layer=junctionLayer(z);for(let ix=Math.floor(minX/cell);ix<=Math.floor(maxX/cell);ix++)for(let iy=Math.floor(minY/cell);iy<=Math.floor(maxY/cell);iy++)for(let q of d.grid.get(ix+','+iy)||[]){if(q===z||seen.has(q))continue;seen.add(q);let node=z.a===q.a||z.a===q.b?z.a:z.b===q.a||z.b===q.b?z.b:null;if(!wall&&!node&&!(z.localRampAux&&expressKind(q)==='ramp'||q.localRampAux&&expressKind(z)==='ramp')&&(layer!==junctionLayer(q)||z.kind!==q.kind))continue;let limit=node||z.localRampAux&&expressKind(q)==='ramp'||q.localRampAux&&expressKind(z)==='ramp'?1.25:.65;if(Math.max(z.h0,z.h1)+limit<Math.min(q.h0,q.h1)||Math.max(q.h0,q.h1)+limit<Math.min(z.h0,z.h1))continue;if(node&&node.n===2&&(Math.abs(z.w-q.w)<.55||wall&&z.kind==='tunnel'&&q.kind==='tunnel')&&Math.abs((z.dx*q.dx+z.dy*q.dy)/(z.l*q.l))>.65)continue;let [qa,qb]=renderSections(d,q),pad=q.w/2+Math.max(auxWidth(q,-1,0),auxWidth(q,-1,1),auxWidth(q,1,0),auxWidth(q,1,1)),px=pad*Math.max(Math.abs(qa[0]),Math.abs(qb[0])),py=pad*Math.max(Math.abs(qa[1]),Math.abs(qb[1]));if(Math.max(q.x,q.x2)+px<minX||Math.min(q.x,q.x2)-px>maxX||Math.max(q.y,q.y2)+py<minY||Math.min(q.y,q.y2)-py>maxY)continue;result.push({q,limit});}cache.set(z,result);return result;}
 function junctionFootprints(d,z){
  let cached=junctionFootprintCache.get(z);if(cached)return cached;
  let out=[],[a,b]=renderSections(d,z);
@@ -3575,14 +3761,31 @@ function yardArc(c,i){
  const a=i*Math.PI/20;
  return [c.cx-c.sx*c.r*Math.cos(a),c.cy-c.sy*c.r*Math.sin(a)];
 }
-function ordinaryEdgeRuns(d,z,side,inner,outer,wall=false){
+// At-grade ramps are ordinary junction arms at their local-road mouth.
+// Keep motorway auxiliary lane markings separate from the junction opening.
+function expressPaintRuns(d,z,side){
+ const runs=expressEdgeRuns(d,z,side);
+ if(expressKind(z)!=='ramp')return runs;
+ let cache=z.rampPaintRuns||(z.rampPaintRuns=[]),idx=side<0?0:1;if(cache[idx])return cache[idx];
+ let open=ordinaryEdgeRuns(d,z,side,-shoulderInset(z)-.12,-shoulderInset(z)+.12,false,'ordinary'),out=[];
+ for(let r of runs)if(!r.shared)for(let q of open){let lo=Math.max(r.lo,q.lo),hi=Math.min(r.hi,q.hi);if(hi-lo>.02)out.push({lo,hi,shared:false});}
+ return cache[idx]=out;
+}
+function rampJunctionLaneRuns(d,z,offset,lo,hi){
+ const k=expressKind(z);if(k==='main')return [{lo,hi}];
+ let side=offset<0?-1:1,off=side*offset-z.w/2;
+ return ordinaryEdgeRuns(d,z,side,off-.08,off+.08,false,k==='ramp'?'ordinary':'ramp').map(r=>({lo:Math.max(lo,r.lo),hi:Math.min(hi,r.hi)})).filter(r=>r.hi>r.lo);
+}
+
+function ordinaryEdgeRuns(d,z,side,inner,outer,wall=false,filter=''){
  let cache=junctionEdgeCache.get(z);if(!cache){cache=new Map();junctionEdgeCache.set(z,cache);}
- let key=(wall?'wall:':'')+side+':'+inner+':'+outer;if(cache.has(key))return cache.get(key);
+ let key=(wall?'wall:':'')+side+':'+inner+':'+outer+':'+filter;if(cache.has(key))return cache.get(key);
  const [a,b]=renderSections(d,z),w=z.w/2;
- const edge=(t,off)=>{let lat=wall?roadEdge(z,side,t)+side*off:side*(w+off);return [z.x+z.dx*t+(a[0]+(b[0]-a[0])*t)*lat,z.y+z.dy*t+(a[1]+(b[1]-a[1])*t)*lat];};
+ const edge=(t,off)=>{let lat=wall||filter==='outer'?roadEdge(z,side,t)+side*off:side*(w+off);return [z.x+z.dx*t+(a[0]+(b[0]-a[0])*t)*lat,z.y+z.dy*t+(a[1]+(b[1]-a[1])*t)*lat];};
  const blocked=wall?[]:(z.roundCuts||[]).filter(e=>e.side===side).map(e=>[e.lo,e.hi]),samples=[inner,(inner+outer)/2,outer].map(off=>[edge(0,off),edge(1,off)]);
  const corners=samples.flat(),minX=Math.min(...corners.map(p=>p[0])),maxX=Math.max(...corners.map(p=>p[0])),minY=Math.min(...corners.map(p=>p[1])),maxY=Math.max(...corners.map(p=>p[1]));
  for(let {q,limit} of junctionCandidates(d,z,wall)){
+  if(filter==='ordinary'&&expressKind(q)||filter==='ramp'&&expressKind(q)!=='ramp')continue;
   for(let tri of junctionFootprints(d,q)){
    let [A,B,C]=tri;if(Math.max(A[0],B[0],C[0])<minX||Math.min(A[0],B[0],C[0])>maxX||Math.max(A[1],B[1],C[1])<minY||Math.min(A[1],B[1],C[1])>maxY)continue;let ux=B[0]-A[0],uy=B[1]-A[1],vx=C[0]-A[0],vy=C[1]-A[1],det=ux*vy-uy*vx;if(Math.abs(det)<1e-8)continue;
    for(let [P,Q] of samples){let range=guardTriangleInterval(P,Q,tri);if(!range)continue;let [lo,hi]=range;if(hi-lo<1e-8)continue;
@@ -3777,7 +3980,7 @@ function* perspectiveParts(previous=null,target=null){
    if(cut&&Math.abs(z.cross1-z.cross0)*(hi-lo)/z.l*(z.w/2+1)>.036&&hi-lo>.6){
     const mid=(lo+hi)/2;strip(list,z,lo,mid,w1,w2,color,h,cut,deck);strip(list,z,mid,hi,w1,w2,color,h,cut,deck);return;
    }
-   let P=(t,w)=>point(z,t,w,h),pts=[P(lo,w1),P(lo,w2),P(hi,w2),P(hi,w1)];poly(list,pts,color);if(deck)decks.push(list.at(-1));if(cut)list.at(-1).shoulders=true;if(cut&&d.ground&&z.kind!=='tunnel')indexTerrainCut(terrainCuts,pts);};
+   let P=(t,w)=>point(z,t,w,h),pts=[P(lo,w1),P(lo,w2),P(hi,w2),P(hi,w1)];let pieces=z.highwayForkRamp&&(cut||deck||list===marks)?highwayForkPieces(d,z,pts.map(p=>[p.x,p.y,p.h-h]),deck?.52:0).map(p=>p.map(v=>v3(v[0],v[1],v[2]+h))):[pts];for(let pts of pieces){poly(list,pts,color);if(deck)decks.push(list.at(-1));if(cut)list.at(-1).shoulders=true;if(cut&&d.ground&&z.kind!=='tunnel')indexTerrainCut(terrainCuts,pts);}};
   const box=(list,z,lo,hi,w1,w2,bottom,top,colorSide,colorTop=null)=>{if(hi<=lo)return;let P=(t,w,h)=>point(z,t,w,h);let a=P(lo,w1,bottom),b=P(lo,w2,bottom),c=P(hi,w2,bottom),d=P(hi,w1,bottom),A=P(lo,w1,top),B=P(lo,w2,top),C=P(hi,w2,top),D=P(hi,w1,top);poly(list,[a,b,B,A],shadeColor(colorSide,-.08));poly(list,[d,c,C,D],shadeColor(colorSide,.05));poly(list,[a,d,D,A],shadeColor(colorSide,-.18));poly(list,[b,c,C,B],shadeColor(colorSide,-.22));if(colorTop)poly(list,[A,B,C,D],colorTop);};
   const continuousJoin=(z,n)=>{if(n.n!==2)return false;let q=expressNeighbors(d,n.x,n.y).find(q=>q!==z&&(q.a===n||q.b===n));if(!q||q.kind!==z.kind||Math.abs(q.w-z.w)>.001)return false;let a=renderSections(d,z)[z.b===n?1:0],b=renderSections(d,q)[q.b===n?1:0];if((z.a===n)===(q.a===n))b=[-b[0],-b[1]];return Math.hypot(a[0]-b[0],a[1]-b[1])<.005;};
   if(d.jp){cx=car.x;cy=car.y}
@@ -3809,12 +4012,12 @@ function* perspectiveParts(previous=null,target=null){
     poly(road,[origin,pt(i,0,.03),v3(c.x,c.y,deckHeight(d,z,t,c.x,c.y)+.03)],sf.color);
    }
   }
-  let seen=new Set();for(let z of segmentsHere){if(target)yield;prepareCross(d,z);let sf=finishFor(d,z,surface==='auto'?'dry':surface),w=z.w/2;let underground=z.kind==='tunnel'||(z.kind==='bridge'&&!d.imported&&Math.min(relativeHeight(d,z),relativeHeight(d,z,true))<-.05),elevated=z.kind==='bridge'&&!underground,ek=expressKind(z),edgeRuns=ek?[-1,1].map(side=>expressEdgeRuns(d,z,side)):null;
+  let seen=new Set();for(let z of segmentsHere){if(target)yield;prepareCross(d,z);let sf=finishFor(d,z,surface==='auto'?'dry':surface),w=z.w/2;let underground=z.kind==='tunnel'||(z.kind==='bridge'&&!d.imported&&Math.min(relativeHeight(d,z),relativeHeight(d,z,true))<-.05),elevated=z.kind==='bridge'&&!underground,ek=expressKind(z),edgeRuns=ek?[-1,1].map(side=>expressPaintRuns(d,z,side)):null;
    const edge=(t,side,up)=>v3(z.x+z.dx*t/z.l-z.dy/z.l*w*side,z.y+z.dy*t/z.l+z.dx/z.l*w*side,z.h0+(z.h1-z.h0)*t/z.l+up);
    if(elevated){
     for(let r of rampPavementRuns(d,z))strip(road,z,r.lo,r.hi,t=>roadEdge(z,-1,t)-.52,t=>roadEdge(z,1,t)+.52,'#6f7479',-.88,false,true);
     for(let side of [-1,1]){if(ek){for(let r of expressGuardRuns(d,z,side))box(road,z,r.lo,r.hi,t=>roadEdge(z,side,t)+(side<0?-.32:.05),t=>roadEdge(z,side,t)+(side<0?-.05:.32),-.84,.18,'#8f9396','#b0b4b8');continue;}let steps=(z.a.n>=3||z.b.n>=3)?Math.max(1,Math.ceil(z.l/2)):1;for(let i=0;i<steps;i++){let lo=z.l*i/steps,hi=z.l*(i+1)/steps,t=(lo+hi)/2,x=z.x+z.dx*t/z.l-z.dy/z.l*(w+.18)*side,y=z.y+z.dy*t/z.l+z.dx/z.l*(w+.18)*side,h=z.h0+(z.h1-z.h0)*t/z.l;let opening=(z.a.n>=3||z.b.n>=3)&&(d.grid.get(Math.floor(x/d.cell)+','+Math.floor(y/d.cell))||[]).some(q=>{if(q===z||!(q.a===z.a||q.b===z.a||q.a===z.b||q.b===z.b))return false;let u=clamp(((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),0,1);return Math.abs(q.h0+(q.h1-q.h0)*u-h)<.75&&Math.hypot(x-q.x-q.dx*u,y-q.y-q.dy*u)<q.w/2-.1;});if(!opening)box(road,z,lo,hi,side<0?-w-.32:w+.05,side<0?-w-.05:w+.32,-.84,.18,'#8f9396','#b0b4b8');}}
-    let t=(Math.ceil(z.at/34)*34-z.at);if(t>=0&&t<z.l){let x=z.x+z.dx*t/z.l,y=z.y+z.dy*t/z.l,h=z.h0+(z.h1-z.h0)*t/z.l,gh=d.ground?d.ground(x,y):0;let occupied=(d.grid.get(Math.floor(x/d.cell)+','+Math.floor(y/d.cell))||[]).some(q=>q!==z&&q.kind==='ground'&&Math.abs(q.h0+(q.h1-q.h0)*clamp(((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),0,1)-gh)<2.5&&Math.hypot(x-q.x-q.dx*clamp(((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),0,1),y-q.y-q.dy*clamp(((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),0,1))<q.w/2+1.2);if(h-gh>2.5&&!occupied&&rampPavementRuns(d,z).some(r=>t>=r.lo&&t<=r.hi))box(road,z,Math.max(0,t-.85),Math.min(z.l,t+.85),-.85,.85,gh-h,-.88,'#8a8f93','#a2a7ab');}
+    let t=(Math.ceil(z.at/34)*34-z.at);if(t>=0&&t<z.l){let x=z.x+z.dx*t/z.l,y=z.y+z.dy*t/z.l,h=z.h0+(z.h1-z.h0)*t/z.l,gh=d.ground?d.ground(x,y):0;let occupied=(d.grid.get(Math.floor(x/d.cell)+','+Math.floor(y/d.cell))||[]).some(q=>q!==z&&q.kind==='ground'&&Math.abs(q.h0+(q.h1-q.h0)*clamp(((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),0,1)-gh)<2.5&&Math.hypot(x-q.x-q.dx*clamp(((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),0,1),y-q.y-q.dy*clamp(((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),0,1))<q.w/2+1.2);if(z.highwayForkRamp&&expressNeighbors(d,x,y).some(q=>expressKind(q)==='main'&&q.highwayForkIds?.some(id=>z.highwayForkIds.includes(id))&&(()=>{let u=clamp(((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),0,1);return roadHitDistance(q,u,x-q.x-q.dx*u,y-q.y-q.dy*u)<(q.w/2+1.2)**2&&q.h0+(q.h1-q.h0)*u<h+.5;})()))occupied=true;if(h-gh>2.5&&!occupied&&rampPavementRuns(d,z).some(r=>t>=r.lo&&t<=r.hi))box(road,z,Math.max(0,t-.85),Math.min(z.l,t+.85),-.85,.85,gh-h,-.88,'#8a8f93','#a2a7ab');}
    }
    if(underground)buildUnderground(d,z,point,(pts,col,detail)=>{
     guardLOD=detail?'near':null;
@@ -3826,7 +4029,7 @@ function* perspectiveParts(previous=null,target=null){
    if(d.ground&&z.kind==='ground'){
     for(const side of [-1,1]){
      const off=t=>roadEdge(z,side,t)+side*(ek?0:.24);
-     const runs=ek?expressGuardRuns(d,z,side):ordinaryEdgeRuns(d,z,side,0,.24);
+     const runs=ek?expressGuardRuns(d,z,side):ordinaryEdgeRuns(d,z,side,0,.24,false,'outer');
      for(const {lo,hi} of runs){
       const a=point(z,lo,off,ek?.03:.022),b=point(z,hi,off,ek?.03:.022);
       const foot=p=>v3(p.x,p.y,Math.min(p.h-.48,d.ground(p.x,p.y)-.45));
@@ -3834,9 +4037,9 @@ function* perspectiveParts(previous=null,target=null){
      }
     }
    }
-   if(!ek){for(let side of [-1,1])for(let r of ordinaryEdgeRuns(d,z,side,0,.24))strip(road,z,r.lo,r.hi,Math.min(side*w,side*(w+.24)),Math.max(side*w,side*(w+.24)),'#cfd4d0',.022,true);}
+   if(!ek){for(let side of [-1,1])for(let r of ordinaryEdgeRuns(d,z,side,0,.24,false,'outer'))strip(road,z,r.lo,r.hi,t=>roadEdge(z,side,t)+Math.min(0,side*.24),t=>roadEdge(z,side,t)+Math.max(0,side*.24),'#cfd4d0',.022,true);}
    for(let r of rampPavementRuns(d,z))strip(road,z,r.lo,r.hi,t=>roadEdge(z,-1,t),t=>roadEdge(z,1,t),underground?'#565c60':sf.color,.03,true);
-   if(!ek){for(let side of [-1,1])for(let r of ordinaryEdgeRuns(d,z,side,-.19,-.12))strip(road,z,r.lo,r.hi,Math.min(side*(w-.19),side*(w-.12)),Math.max(side*(w-.19),side*(w-.12)),shadeColor(underground?'#565c60':sf.color,side<0?-.16:-.12),.032);}
+   if(!ek){for(let side of [-1,1])for(let r of ordinaryEdgeRuns(d,z,side,-.19,-.12,false,'outer'))strip(road,z,r.lo,r.hi,t=>roadEdge(z,side,t)+Math.min(-side*.19,-side*.12),t=>roadEdge(z,side,t)+Math.max(-side*.19,-side*.12),shadeColor(underground?'#565c60':sf.color,side<0?-.16:-.12),.032);}
    for(let n of [z.a,z.b]){if(ek&&(n.n===2||n.rampJoinNormal)||seen.has(n)||continuousJoin(z,n))continue;seen.add(n);
     if(!ek&&n.n>=3){
       let r=n.capRadius??(n.w/2+.24),pts=[];
@@ -3875,10 +4078,11 @@ function* perspectiveParts(previous=null,target=null){
       if(!underground){for(let h of [.63,1.02]){let off=t=>edge(t)+side*.10;guardLOD='near';box(road,z,r.lo,r.hi,t=>off(t)-.07,t=>off(t)+.07,h-.14,h+.08,'#aab5b9','#d4dcdf');guardLOD='far';poly(road,[point(z,r.lo,off,h-.14),point(z,r.hi,off,h-.14),point(z,r.hi,off,h+.08),point(z,r.lo,off,h+.08)],'#aab5b9');}guardLOD='near';for(let p=Math.ceil((at+r.lo)/4)*4;p<at+r.hi;p+=4){let t=p-at;box(road,z,t,Math.min(r.hi,t+.16),u=>edge(u)+side*.10-.055,u=>edge(u)+side*.10+.055,.01,1.13,'#828e93','#c0c8cc');}guardLOD=null;}
     }
     if(ek==='main')for(let side of [-1,1]){let has=Math.max(auxWidth(z,side,0),auxWidth(z,side,1))>.10;if(has){let a=auxWidth(z,side,0),b=auxWidth(z,side,1),lo=a>=.15?0:(.15-a)/(b-a)*z.l,hi=b>=.15?z.l:(a-.15)/(a-b)*z.l;if(hi>lo)dash(Math.max(0,lo),Math.min(z.l,hi),side*(w-shoulderInset(z)),.22,6,3);}else for(let r of edgeRuns[side<0?0:1])if(r.shared)dash(r.lo,r.hi,side*(w-shoulderInset(z)),.22,6,3);}
-   }else if(z.w>=3){for(let side of [-1,1])for(let r of ordinaryEdgeRuns(d,z,side,-shoulderInset(z)-.08,-shoulderInset(z)+.08))strip(marks,z,r.lo,r.hi,side*(w-shoulderInset(z))-.075,side*(w-shoulderInset(z))+.075,'#f4f6f2',.085);}
+   }else if(z.w>=3){for(let side of [-1,1])for(let r of ordinaryEdgeRuns(d,z,side,-shoulderInset(z)-.08,-shoulderInset(z)+.08,false,'outer'))strip(marks,z,r.lo,r.hi,t=>roadEdge(z,side,t)-side*shoulderInset(z)-.075,t=>roadEdge(z,side,t)-side*shoulderInset(z)+.075,'#f4f6f2',.085);}
+   if(z.localRampAux)for(let side of [-1,1]){let a=auxWidth(z,side,0),b=auxWidth(z,side,1);if(Math.max(a,b)<.15)continue;let l=a>=.15?0:(.15-a)/(b-a)*z.l,h=b>=.15?z.l:(a-.15)/(a-b)*z.l;if(h>l)dash(l,h,side*(w-shoulderInset(z)),.18,6,3);}
    if(hi<=lo)continue;
    // A single road mesh with N lanes, rather than separate pavement strips per lane.
-   for(let i=1;i<m.n;i++){let center=!m.one&&i===m.f;if(center&&divs.some(q=>!q.rail))continue;let color=center?'#e9e3c3':'#f4f6f2';dash(lo,hi,-w+m.shoulder+i*m.lw,.13,center?6.5:9,center?2.5:4,color);}
+   for(let i=1;i<m.n;i++){let center=!m.one&&i===m.f;if(center&&divs.some(q=>!q.rail))continue;let color=center?'#e9e3c3':'#f4f6f2';let off=-w+m.shoulder+i*m.lw;for(let r of rampJunctionLaneRuns(d,z,off,lo,hi))dash(r.lo,r.hi,off,.13,center?6.5:9,center?2.5:4,color);}
    // Render directional lane arrows only where OSM has an explicit turn:lanes tag.
    for(let lane of m.lanes){if(!lane.dir||!lane.turn||lane.turn==='none')continue;let tokens=lane.turn.split(';'),turns=tokens.filter(v=>['left','slight_left','right','slight_right','through','merge_to_left','merge_to_right'].includes(v));if(!turns.length)continue;
     let len=2.6,ww=Math.min(.65,lane.width*.25),offset=lane.offset,dir=lane.dir;for(let p=Math.ceil((at+lo+1.5)/28)*28;p<=at+hi-1.5;p+=28){let t=p-at;const ap=(long,lat)=>point(z,t+long*dir,offset+lat*dir,.065);let shape=pts=>poly(marks,pts.map(([x,y])=>ap(x,y)),'#f4f6f2');shape([[-1.25,-.08],[-1.25,.08],[.45,.08],[.45,-.08]]);for(let turn of turns){let side=/left/.test(turn)?-1:/right/.test(turn)?1:0;if(!side)shape([[.95,0],[.28,-ww*.55],[.28,ww*.55]]);else{shape([[.05,-.08],[.05,.08],[.55,.08+side*ww],[.66,side*ww-.08]]);shape([[.60,side*ww*1.55],[.22,side*ww*.75],[.95,side*ww*.75]]);}}}
@@ -8430,7 +8634,7 @@ function mapThread(){
  // MAP_FUNCTIONS
 }
 function newMapThread(){
- const code='('+mapThread.toString().replace('OVERVIEW_RANKS',JSON.stringify(overviewRanks)).replace('// MAP_FUNCTIONS',()=>[venueType,roadMaterialTable,buildLand,landContains,jpModel,jpTerrain,jpInflate,networkPackets,getOverviewIndex,overviewRank,mapExpress,readChunk,chunkLines,parseWaterMesh,osmBuildings,buildingShape,buildingArea,cleanBuildingPolygon,buildingClipHalf,buildingRoadPlanes,buildingSubtract,importedBuildingParts,buildingBase,trianglesFor,osmAddresses,osmRoads,osmElevationValue,clipSegment,ensureOsmClearance,buildNetwork,limitRoadGrades,fitSurveyedRoads,tunnelHasRoof,roadSpeedInfo,parseSpeedLimit,routeShieldInfo,areaBounds,indexLaneGeometry,shoulderInset,laneLayout,expressKind,realignRampJoins,auxWidth,roadCrossPoint,expressSection,expressNeighbors,indexRoadSigns,indexJunctionGuides,limitedAccessRoad,indexExitSigns,offsetLaneSigns,roadEdge,indexTolls,indexBuildings,tollOverlapsBuilding,clearBuildingRoads,touchesFillet,roundJunction,filletPoint,buildingRoadOverlap,approximateBuildings,indexOsmExtras,smoothRailProfile,osmExtras,nearRoundCurb,filletHit,filletHeight,prepareCross,crossEnd,fadeLight,crossAt,deckHeight,railPlatformTag,streetData,railCellKey,railHidden,osmRailways,railSurface,railStationTag,railBins,subwayStation,parseElevation,readMapFiles,cumulativeFileInfo,mapLoadBytes,readRemoteSmall,readSmallMapFile,parseMapStream,importBBox,sameImportBBox].map(f=>f.toString()).join('\n'))+')()';
+ const code='('+mapThread.toString().replace('OVERVIEW_RANKS',JSON.stringify(overviewRanks)).replace('// MAP_FUNCTIONS',()=>[venueType,roadMaterialTable,buildLand,landContains,jpModel,jpTerrain,jpInflate,networkPackets,getOverviewIndex,overviewRank,mapExpress,readChunk,chunkLines,parseWaterMesh,osmBuildings,buildingShape,buildingArea,cleanBuildingPolygon,buildingClipHalf,buildingRoadPlanes,buildingSubtract,importedBuildingParts,buildingBase,trianglesFor,osmAddresses,osmRoads,osmElevationValue,clipSegment,ensureOsmClearance,buildNetwork,limitRoadGrades,fitSurveyedRoads,syncHighwayRampProfiles,tunnelHasRoof,roadSpeedInfo,parseSpeedLimit,routeShieldInfo,areaBounds,indexLaneGeometry,shoulderInset,laneLayout,expressKind,localRampPlans,realignRampJoins,auxWidth,roadCrossPoint,expressSection,expressNeighbors,indexRoadSigns,indexJunctionGuides,limitedAccessRoad,indexExitSigns,offsetLaneSigns,roadEdge,indexTolls,indexBuildings,tollOverlapsBuilding,clearBuildingRoads,touchesFillet,roundJunction,filletPoint,buildingRoadOverlap,approximateBuildings,indexOsmExtras,smoothRailProfile,osmExtras,nearRoundCurb,filletHit,filletHeight,prepareCross,crossEnd,fadeLight,crossAt,deckHeight,railPlatformTag,streetData,railCellKey,railHidden,osmRailways,railSurface,railStationTag,railBins,subwayStation,parseElevation,readMapFiles,cumulativeFileInfo,mapLoadBytes,readRemoteSmall,readSmallMapFile,parseMapStream,importBBox,sameImportBBox].map(f=>f.toString()).join('\n'))+')()';
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
  try{return new Worker(url)}finally{URL.revokeObjectURL(url)}
 }
