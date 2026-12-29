@@ -1,0 +1,17 @@
+{
+  "format": "mt-destination-index-v1",
+  "mapFile": "flat_asphalt_drift_10km.mtmap",
+  "mapSize": 1011172,
+  "mapIndexHash": "11b431d5",
+  "rows": 42,
+  "parts": [
+    {
+      "file": "part-00001-1b56109ef118a07e.mtidx",
+      "bytes": 755,
+      "raw": 3250,
+      "rows": 42
+    }
+  ],
+  "attribution": "Synthetic MT Driving Lab practice course (no OSM source data)",
+  "autoSimulations": "../../auto_simulate/flat_asphalt_drift_10km.json"
+}

@@ -1,0 +1,17 @@
+{
+  "format": "mt-auto-catalog-v1",
+  "maps": [
+    {
+      "mapFile": "Japan",
+      "mapSize": 4581661828,
+      "mapIndexHash": "e188f390",
+      "file": "irohazaka_1_grip_and_drift.json"
+    },
+    {
+      "mapFile": "flat_asphalt_drift_10km.mtmap",
+      "mapSize": 1011172,
+      "mapIndexHash": "11b431d5",
+      "file": "flat_asphalt_drift_10km.json"
+    }
+  ]
+}

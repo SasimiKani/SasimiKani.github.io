@@ -10,22 +10,22 @@
 	    {
 	      "file": "sapporo_course.part0001-of-0007-313940746-85950221bc6b.mtmap",
 	      "name": "札幌市",
-	      "size": 215000000
+	      "size": 313940746
 	    },
 	    {
 	      "file": "otaru_yotei.part0001-of-0002-63503110-8d1de106acfa.mtmap",
 	      "name": "小樽・羊蹄山",
-	      "size": 60500000
+	      "size": 63503110
 	    },
 	    {
 	      "file": "tokyo_course.part0001-of-0011-535333265-e102b73e311d.mtmap",
 	      "name": "東京都",
-	      "size": 510000000
+	      "size": 535333265
 	    },
 	    {
 	      "file": "kyoto_course.part0001-of-0005-215800232-65dca2c61f5c.mtmap",
 	      "name": "京都",
-	      "size": 205000000
+	      "size": 215800232
 	    },
 	    {
 	      "file": "miura_hantou.mtmap",
@@ -34,11 +34,17 @@
 	    {
 	      "file": "izu.part0001-of-0003-132956397-d6bf7cb75b12.mtmap",
 	      "name": "伊豆半島",
-	      "size": 126000000
+	      "size": 132956397
 	    },
 		{
 			"name":"フラットアスファルト / 10km",
 			"file":"flat_asphalt_10km.mtmap"
+		},
+		{
+			"file": "flat_asphalt_drift_10km.mtmap",
+			"name": "フラットアスファルト・ドリフト練習場（10km四方）",
+			"size": 1011172,
+			"searchIndex": "flat_asphalt_drift_10km_search/index.json"
 		}
 	]
 }
