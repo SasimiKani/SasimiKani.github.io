@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB Reality · v3.43</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB Reality · v3.49</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#10151a;--panel:#1b242c;--line:#34414a;--text:#e8eff2;--muted:#9babb5;--accent:#64d7c2;--warn:#ffb35b}body{margin:0;background:var(--bg);font:14px system-ui,sans-serif;color:var(--text);user-select:none}button,input{font:inherit}button{cursor:pointer;touch-action:none;border:1px solid var(--line);background:#29343e;color:var(--text);border-radius:7px;padding:9px 12px}button:hover{background:#354653}button.active{background:#245b53;border-color:var(--accent);color:#fff}button:focus-visible{outline:2px solid var(--accent)}header{max-width:1250px;margin:auto;padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:.12em;margin:0}header small,.muted{color:var(--muted)}.toolbar{display:flex;gap:7px;flex-wrap:wrap}main{max-width:1250px;margin:auto;padding:0 18px 20px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.scene{position:relative;min-height:410px;aspect-ratio:1.45}#world{width:100%;height:100%;display:block;background:#526954}.hud{position:absolute;left:12px;top:12px;background:#10191de8;padding:10px 13px;border:1px solid #ffffff25;border-radius:8px;pointer-events:none}.hud b{font-size:14px}.hud div{margin-top:4px;color:#c9d6d9;font-size:12px}.notice{min-height:52px;padding:11px 14px;display:flex;align-items:center;gap:10px}.notice:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.notice.warn:before{background:var(--warn)}.notice.warn{color:#ffd3a3}.instrument{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.dial{position:relative;min-width:0;text-align:center}.dial canvas{width:100%;height:auto;display:block}.readout{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:-12px;font-variant-numeric:tabular-nums}.readout strong{font-size:30px;line-height:1}.readout span{font-size:11px;color:var(--muted)}.status{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}.status>div{background:var(--panel);padding:10px;text-align:center}.status small{display:block;color:var(--muted);font-size:11px}.status strong{font-size:18px;font-variant-numeric:tabular-nums}.controls{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.section-title{font-size:11px;color:var(--muted);letter-spacing:.13em;margin:0 0 8px}.shifter{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;position:relative}.shifter button{padding:5px 3px;min-height:43px;font-weight:700;font-size:17px;line-height:1.1}.shifter small{display:block;font-size:10px;font-weight:400;color:#b5c6ce}.shifter .neutral{grid-column:1/-1;min-height:30px;font-size:14px}.shifter .neutral small{display:inline;margin-left:6px}.pedals{display:flex;gap:7px;align-items:stretch;justify-content:space-between}.pedal{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none!important}.pedal .track{width:100%;height:91px;border-radius:6px;background:#10171c;border:1px solid var(--line);position:relative;overflow:hidden}.fill{position:absolute;bottom:0;left:0;right:0;height:0;background:var(--accent);transition:height .04s linear;opacity:.8}.pedal:nth-child(2) .fill{background:#ef8a79}.pedal:nth-child(3) .fill{background:#e7c374}.pedal .track:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18px,#ffffff14 18px 19px)}.pedal small{font-size:10px;white-space:nowrap;color:var(--muted)}.pedal b{font-size:11px;white-space:nowrap}.pedal .pct{font-size:11px;font-variant-numeric:tabular-nums;line-height:16px;height:16px;white-space:nowrap}
 .pedal .holdBadge{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-size:11px;line-height:16px;font-weight:700;padding:0 6px;color:#90f6df;background:#0b242b;border-radius:4px;box-shadow:0 0 0 1px #64d7c288}.steer{display:flex;align-items:center;gap:8px;grid-column:1/-1}.steer button{flex:1;min-width:0;padding:6px 2px;line-height:1.3}.steer button small{font-size:10px;color:var(--muted)}.steer .wheel{flex:none}.wheel{width:44px;height:44px;border:5px solid #91a3ac;border-radius:50%;position:relative;transition:transform .05s linear}.wheel:before{content:'';height:4px;background:#91a3ac;position:absolute;left:0;right:0;top:14px}.wheel:after{content:'';width:4px;background:#91a3ac;position:absolute;top:14px;bottom:0;left:15px}.detail{padding:12px 14px}.detail h2{font-size:13px;margin:0 0 8px}.detail p{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.6}.detail input{width:100%;accent-color:var(--accent)}.detail label{font-size:12px}.left,.right{display:flex;flex-direction:column;gap:12px}.practice{display:flex;gap:6px;flex-wrap:wrap}.practice button{font-size:12px;padding:6px 9px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:0 12px 10px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.warntext{color:var(--warn)!important}@media(max-width:800px){main{grid-template-columns:1fr;padding:0 9px 12px}header{padding:12px 9px}.scene{min-height:290px}.controls{gap:10px}.dial canvas{max-height:160px}} 
@@ -471,8 +471,33 @@ body.drive-mode{scrollbar-gutter:stable}
 #autoBadge{position:absolute;z-index:9;right:12px;top:12px;display:flex;gap:10px;align-items:center;max-width:95%;border:1px solid #4da9ad;background:#102d35e8;color:#f3f9fa;padding:7px 9px;border-radius:8px;font-size:12px}
 #autoBadge[hidden]{display:none!important}#autoStatus{font-weight:bold}
 #autoOpen.autoMapButton{display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;font-weight:700;color:#fff;background:#5745a4;border:1px solid #a697f2;border-radius:5px;padding:4px 7px;box-shadow:inset 0 1px 0 #ffffff28;line-height:1.2}#autoOpen.autoMapButton:hover{background:#705aca;border-color:#d2c8ff}#autoOpen.autoMapButton:focus-visible{outline:2px solid #d2c8ff;outline-offset:2px}#autoOpen.autoMapButton svg{flex-shrink:0}#autoOpen.autoMapButton.active{background:#236b64;border-color:#8befe1;color:white}
-</style></head>
-<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB Reality <small>v3.43</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>共通 manifest.json に登録されたコースから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [B]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [N]</button><button id="fullscreen">全画面・キー優先</button></div><div id="volumeMenu"><button id="volumeToggle" type="button" aria-expanded="false" aria-controls="volumePanel">音量 <span id="volumeHeaderValue">100%</span> ▾</button><section id="volumePanel" hidden aria-label="音量調整"><div class="volumePanelHead"><strong>音量調整</strong><button id="volumeClose" type="button" aria-label="音量操作盤を閉じる">閉じる ×</button></div><div class="volumeField"><label for="volume_master">全体音量<output id="volumeVal_master" for="volume_master">100%</output></label><input id="volume_master" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_engine">エンジン・駆動音<output id="volumeVal_engine" for="volume_engine">100%</output></label><input id="volume_engine" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_tire">タイヤ・路面音<output id="volumeVal_tire" for="volume_tire">100%</output></label><input id="volume_tire" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_effects">警告音・操作音<output id="volumeVal_effects" for="volume_effects">100%</output></label><input id="volume_effects" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_ground">ダート・雪の走行音<output id="volumeVal_ground" for="volume_ground">40%</output></label><input id="volume_ground" type="range" min="0" max="100" step="5" value="40"></div><div class="volumePanelFoot"><button id="volumeReset" type="button">初期値に戻す</button><button id="volumeMute" type="button" aria-pressed="false">ミュート</button></div></section></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div id="steerModeHud" data-mode="angle" role="status" aria-live="polite" aria-atomic="true" title="Mキーで操舵モード切替 / H・L 2連打で急操舵"><span class="steerModeHudLabel">操舵</span><strong id="steerModeHudValue">角度保持</strong><kbd aria-label="Mキーで切替">M</kbd></div><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
+</style><style>
+.garageViewer{border:1px solid #344b57;background:#15212a;border-radius:12px;overflow:hidden;min-width:0}
+.garageViewerHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px 10px;flex-wrap:wrap}
+.garageViewerHead h3{margin:0 0 4px;font-size:16px;letter-spacing:.018em}
+.garageViewerMeta{font-size:12px;color:#a2bac5;font-variant-numeric:tabular-nums}
+.garageViewerSelect,.garageSeatTools label{display:flex;align-items:center;gap:8px;font-size:12px;color:#b2c4cc}
+.garageViewerSelect select{max-width:230px}
+.garageViewerTools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 15px 12px}
+.garageViewModes,.garageSeatTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.garageViewModes button{min-width:68px}
+.garageViewModes button[aria-pressed=true]{border-color:#68cdbb;color:#c1fff2;background:#235449;font-weight:700}
+#garageViewReset{margin-left:auto}
+.garageViewport{position:relative;height:clamp(300px,36vw,470px);overflow:hidden;background:#192731;border-block:1px solid #344852}
+#garageModelCanvas{display:block;width:100%;height:100%;outline:none;touch-action:none;cursor:grab}
+#garageModelCanvas:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#garageModelCanvas.dragging{cursor:grabbing}
+.garageViewTag{position:absolute;top:12px;left:12px;pointer-events:none;background:#101a22d9;border:1px solid #536875;border-radius:5px;padding:5px 8px;font-size:11px;color:#c7d6dd}
+.garageViewMessage{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:#101a22c9;color:#e8f4f3}
+.garageViewBottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 15px 12px;font-size:12px;color:#a9bbc3}
+.garageViewZoom{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.garageViewZoom input{width:110px;accent-color:var(--accent)}
+.garageViewZoom output{display:inline-block;min-width:42px;text-align:right;color:#b6eee3;font-weight:600}
+@media(max-width:650px){.garageViewport{height:330px}.garageViewerHead,.garageViewerTools{padding-inline:10px}.garageViewBottom{padding-inline:10px}.garageViewerSelect select{max-width:190px}.garageViewTools{gap:6px}#garageViewReset{margin-left:0}}
+</style>
+
+</head>
+<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB Reality <small>v3.49</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>共通 manifest.json に登録されたコースから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [B]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="rearToggle">後方確認 [N]</button><button id="fullscreen">全画面・キー優先</button></div><div id="volumeMenu"><button id="volumeToggle" type="button" aria-expanded="false" aria-controls="volumePanel">音量 <span id="volumeHeaderValue">100%</span> ▾</button><section id="volumePanel" hidden aria-label="音量調整"><div class="volumePanelHead"><strong>音量調整</strong><button id="volumeClose" type="button" aria-label="音量操作盤を閉じる">閉じる ×</button></div><div class="volumeField"><label for="volume_master">全体音量<output id="volumeVal_master" for="volume_master">100%</output></label><input id="volume_master" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_engine">エンジン・駆動音<output id="volumeVal_engine" for="volume_engine">100%</output></label><input id="volume_engine" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_tire">タイヤ・路面音<output id="volumeVal_tire" for="volume_tire">100%</output></label><input id="volume_tire" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_effects">警告音・操作音<output id="volumeVal_effects" for="volume_effects">100%</output></label><input id="volume_effects" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_ground">ダート・雪の走行音<output id="volumeVal_ground" for="volume_ground">40%</output></label><input id="volume_ground" type="range" min="0" max="100" step="5" value="40"></div><div class="volumePanelFoot"><button id="volumeReset" type="button">初期値に戻す</button><button id="volumeMute" type="button" aria-pressed="false">ミュート</button></div></section></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div id="steerModeHud" data-mode="angle" role="status" aria-live="polite" aria-atomic="true" title="Mキーで操舵モード切替 / H・L 2連打で急操舵"><span class="steerModeHudLabel">操舵</span><strong id="steerModeHudValue">角度保持</strong><kbd aria-label="Mキーで切替">M</kbd></div><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
 <svg class="allowedSign" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="#075eb1" stroke="#f3faff" stroke-width="1.7"/><path id="oneWayArrow" d="M16 4 27 16H19.5V27H12.5V16H5Z" fill="#fff"/></svg>
 <svg class="wrongSign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dc2632" stroke="#fff" stroke-width="1.7"/><path fill="#fff" d="M5 13H27V19H5Z"/></svg>
 <span id="oneWayLabel">一方通行</span></div><div id="speedLimitHud" hidden aria-label="現在の制限速度"><small>制限速度</small><svg viewBox="0 0 60 60" role="img" aria-label="制限速度"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c5c9cc" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="#fff" stroke="#d42c35" stroke-width="6"/><text id="speedLimitValue" x="30" y="31" dominant-baseline="central" text-anchor="middle" fill="#16438a" font-size="26" font-weight="800">--</text></svg></div></div></div><div id="chunkHud" hidden></div></div><div class="driveLayout"><div class="scene"><canvas id="world"></canvas><div id="autoBadge" hidden><span id="autoStatus" role="status"></span><button id="autoStop" type="button">中止 / Esc</button></div><div id="bodyHud" hidden><span id="bodyRead"></span><button type="button" id="upright" hidden>車体を起こす</button></div><div id="brakeAlert" role="alert" hidden>⚠ サイドブレーキ作動中　B で解除</div></div><div id="mapStack" aria-label="走行マップ"><aside id="courseReloadNotice" hidden role="status" aria-live="polite"><div class="courseReloadTop"><span class="courseReloadIcon" aria-hidden="true">!</span><strong>コースの再読み込みが必要</strong></div><p id="courseReloadReason"></p><button type="button" id="courseReloadBtn">現在地からコースを再読み込み</button></aside><div class="mapCard"><div class="mapHeading"><span id="overviewTitle">全域マップ</span><button id="destOpen" type="button" aria-haspopup="dialog" title="停車中に地名・道路名・座標から移動先を検索">検索</button><button id="autoOpen" class="autoMapButton" type="button" aria-haspopup="dialog" title="自動運転シミュレートを選択"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="2"/><path d="M2.5 8h5.8m3.4 0h5.8M10 12v6"/></svg>自動運転</button><button id="mapFit" type="button" title="全域倍率に戻す（走行中の追従ON時は車両中心）">全域</button><button id="mapCenter" type="button" title="車両位置を中心にする">現在地</button></div><div class="mapViewport"><canvas id="courseMap" width="480" height="352" aria-label="コース全域：ホイールで拡大縮小、ドラッグで移動"></canvas></div><div class="mapHelp"><span id="mapZoomLabel">1.0×</span><br><button id="mapFollow" type="button" aria-pressed="true" title="走行中に車両位置を自動追従する">自動追従 ON</button> <span id="mapFollowHint">ホイール：拡大縮小 / ドラッグ：移動</span></div></div><div class="mapCard"><span>現在地周辺 <small id="parkingCount">北↑</small></span><div class="mapViewport"><canvas id="localMap" width="480" height="352" aria-label="現在地周辺の拡大マップ"></canvas></div></div></div></div><div class="driveNoticeRow"><div class="notice" id="notice">ニュートラルでエンジン始動中　クラッチを踏んで1速に入れよう</div><button type="button" id="timeMode" aria-keyshortcuts="T" title="Tで昼・夕方・夜・明け方を切替"></button><button type="button" id="lamps" aria-keyshortcuts="F" title="Fで自動・ロー・ハイ・消灯を切替"></button><button type="button" id="driveGoogleMap"  disabled title="実在する道路コースで利用可能">Googleマップで実際の道路を見る ↗</button><button type="button" id="driveReset" title="現在のコースの開始地点に戻る">↻ リセット</button></div></section>
@@ -492,7 +517,17 @@ body.drive-mode{scrollbar-gutter:stable}
 <h2>森林データ</h2><p id="forestStatus" role="status">森林データ確認中</p><label><input id="forestEnabled" type="checkbox" checked>追加森林データを描画</label><div class="surfaceOptions"><button id="forestServer">manifest の森林を読み込む</button><label>森林フォルダ選択 <input id="forestFolder" type="file" webkitdirectory multiple></label></div><p>forest_extract.py の出力フォルダを選択、または manifest.json に森林データを登録</p><h2>実地図の地表</h2><p id="landResult" role="status"></p>
 <div class="surfaceOptions"><button id="landGet">自車周辺 2 km四方を取得</button><button id="landOpen">地表JSONを追加</button><button id="landSave" disabled>追加分を保存</button></div>
 <input id="landFile" type="file" accept=".json" hidden>
-<p>取得時は自車周辺の範囲をOpenStreetMapのOverpass APIに送信　移動先でも追加可能<br>PBF抽出版の地表は自動で反映　手動追加分は地表JSONで復元　道路・道路外を自動にすると地図を反映<br>© OpenStreetMap contributors / ODbL</p></div><div class="panel detail settingsCard"><h2>地図・描画・位置情報</h2><label for="renderPreset">描画品質 </label><select id="renderPreset"><option value="ultra">超軽量（推奨）</option><option value="balanced">標準</option></select><p id="renderPresetHint">超軽量：遠景・ミラー・窓の描画を抑える　道路形状・720Hz物理演算は共通</p><label for="shadeLevel">シェーディング </label><select id="shadeLevel" aria-describedby="shadeHint"><option value="0">オフ</option><option value="0.55">弱め（軽量）</option><option value="1" selected>標準</option></select><p id="shadeHint">運転席・三人称の陰影を調整する　標準では建物や高架が落とす影も描く</p><label style="display:block;font-size:12px;margin:5px 0"><input type="checkbox" id="showBuildings" checked> 建物を表示</label> <label><input type="checkbox" id="showWater" checked> 河川・海・湖を表示（全域マップの海は常時表示）</label> <label><input type="checkbox" id="showRailways" checked> 鉄道・駅を表示</label> <label><input type="checkbox" id="showParks" checked> 駐車場を地図に表示（橙＝有料・緑＝無料・灰＝不明／条件付き）</label> <strong id="streetCount" style="color:#88e2ce"></strong> <span id="waterStatus"></span> <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">標高出典：国土地理院</a><div id="addressControls"><label><input type="checkbox" id="onlineAddress"> 町丁目をオンラインで自動取得（国土地理院）</label><div>シミュレーター内の座標のみ送信 / 15秒以上・100m以上移動した場合に更新</div><a id="positionLink" target="_blank" rel="noopener noreferrer">現在の走行位置をGoogleマップで見る</a></div></div><div class="panel detail settingsCard"><h2>音声・キーボード</h2><button id="sound">音声 ON</button><div style="margin:10px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:8px"><label for="groundSoundLevel">ダート・雪の走行音量</label><strong id="groundSoundValue" style="font-variant-numeric:tabular-nums">40%</strong></div><input id="groundSoundLevel" type="range" min="0" max="100" step="5" value="40" aria-label="ダート・雪の走行音量"><span id="lockStatus" role="status">通常モード</span></div></section><section class="settingsPage" id="settings-garage" hidden><div id="garageBlocked" class="panel detail" hidden><h2>車両が走行中</h2><p>車両を停止してからガレージを開く</p><button type="button" id="garageBackDrive">運転に戻る</button></div><section id="garageDialog" aria-labelledby="garageTitle" class="panel"><div class="garageInner"><div class="garageHead"><div><div class="garageKicker">MT DRIVING LAB Reality / GARAGE</div><h2 id="garageTitle">ガレージ — 車両セッティング</h2><div class="garageMuted">設定中は走行を一時停止　適用すると物理演算に反映される</div></div><button id="garageCancel" type="button" aria-label="閉じる">戻る</button></div><div class="garagePresets"><span class="garageMuted">プリセット</span><button data-garage-preset="kei">軽自動車 660cc</button><button data-garage-preset="stock">標準 1400cc</button><button data-garage-preset="sport">スポーツ 2000cc</button></div><div class="garageStats"><div class="garageStat">排気量<strong id="garageCC">1400 cc</strong></div><div class="garageStat">推定最大トルク<strong id="garageNm">—</strong></div><div class="garageStat">推定最高出力<strong id="garageKW">—</strong></div><div class="garageStat">パワーウェイト比<strong id="garagePWR">—</strong></div></div><div class="garageColumns"><section class="garageSection"><h3>POWERTRAIN / エンジン・駆動・制動系</h3><div id="garageEngineFields"><div class="garageField"><label for="garage_drive">駆動方式</label><select id="garage_drive" style="width:100%;margin:7px 0 2px"><option value="FWD">FF / 前輪駆動</option><option value="RWD">FR / 後輪駆動</option><option value="AWD">4WD / 四輪駆動</option></select><small id="garageDriveHint"></small></div></div></section><section class="garageSection"><h3>CHASSIS / 車体・タイヤ</h3><div class="garageGripDiagram"><svg viewBox="0 0 68 105" aria-hidden="true"><rect x="15" y="5" width="38" height="95" rx="12" fill="#35505d" stroke="#81959e"/><rect x="20" y="28" width="28" height="45" rx="4" fill="#15242c"/><g id="garageFrontWheels" fill="#64d7c2"><rect x="7" y="15" width="10" height="20" rx="2"/><rect x="51" y="15" width="10" height="20" rx="2"/></g><g id="garageRearWheels" fill="#a6bcc5"><rect x="7" y="75" width="10" height="20" rx="2"/><rect x="51" y="75" width="10" height="20" rx="2"/></g><path d="M34 12v-8m-5 5 5-5 5 5" fill="none" stroke="#d7e8e9"/></svg><div>前輪・乾燥路面 μ <b id="garageFrontMu"></b><div class="garageGripBar"><i id="garageFrontBar"></i></div>後輪・乾燥路面 μ <b id="garageRearMu"></b><div class="garageGripBar"><i id="garageRearBar"></i></div></div></div><div id="garageChassisFields"></div></section></div><div class="garageFoot"><span class="garageMuted" id="garageNotice">全車5速MT・車体寸法は車種ごとに固定　プリセットは実車の再現ではなく概算モデル</span><button id="garageDefault" type="button">初期値に戻す</button><button id="garageApply" type="button">適用して走行に戻る</button></div></div></section></section><section class="settingsPage" id="settings-help" hidden><button id="bookHelp">取扱説明書を開く　F1</button><section class="panel detail"><h2>操作のポイント</h2><p>クラッチを踏むと動力が切れ、離すと徐々につながる　アクセルを踏まずに急につなぐとエンストすることがある　停止時はクラッチとブレーキを併用</p><p class="warntext">「全画面・キー優先」でブラウザのショートカットを可能な限り無効化する　対応ブラウザではキーボードロックを要求する　許可が必要な場合は許可してね　無効化できない場合はクラッチ V または左Shiftを使用</p><p>左Shift・Vはクラッチ、右Shiftはアクセル（左右のShiftを区別する）　Escで全操作解除　全画面解除は上部ボタンまたはブラウザの解除操作（Esc長押しなど）　ウィンドウが非アクティブになった場合も操作解除</p></section><section class="panel detail settingsCard"><h2>キーボード操作</h2><div class="keyGuide"><div><kbd>V / 左Shift</kbd><span>クラッチ</span></div><div><kbd>Space</kbd><span>ブレーキ</span></div><div><kbd>右Shift</kbd><span>アクセル</span></div><div><kbd>H / J / K / L</kbd><span>左・微左・微右・右</span></div><div><kbd>Q / W / E</kbd><span>後退・2速・4速</span></div><div><kbd>Z / X / C</kbd><span>1速・3速・5速</span></div><div><kbd>S</kbd><span>ニュートラル</span></div><div><kbd>Backspace</kbd><span>エンジン始動・停止</span></div><div><kbd>B</kbd><span>サイドブレーキ</span></div><div><kbd>G</kbd><span>警音器</span></div><div><kbd>P / N</kbd><span>運転席 → 三人称 → 俯瞰 / 運転席の後方確認</span></div><div><kbd>M</kbd><span>操舵モード切替</span></div><div><kbd>Enter</kbd><span>押下中のブレーキ・アクセル保持</span></div><div><kbd>Esc</kbd><span>操作解除</span></div></div></section></section></div></div></section><dialog id="mapLoadDialog" aria-labelledby="mapLoadTitle" aria-describedby="mapLoadDetails" tabindex="-1"><div class="mapLoadInner"><div class="mapLoadTop"><div class="mapLoadIcon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l10-5 10 5 10-5v23l-10 5-10-5-10 5zM13 4v23M23 9v23"/><path d="M7 21l9-8 5 5 8-6" stroke-width="2" stroke-dasharray="3 2"/></svg></div><div><div class="mapLoadBrand">MT DRIVING LAB Reality / MAP LOADER</div><h2 class="mapLoadTitle" id="mapLoadTitle">地図データを読み込み中</h2></div></div><div class="mapLoadTrackLabel"><span id="mapLoadPhase" role="status">ファイル読み込み</span><strong id="mapLoadValue">0%</strong></div><progress id="mapLoadBar" max="100" value="0" aria-labelledby="mapLoadPhase"></progress><div id="mapLoadDetails"></div><div class="mapLoadStages" id="mapLoadStages" aria-label="地図モデル生成工程"></div><div class="mapLoadFoot" id="mapLoadFoot">OSM / 地形データをローカルで処理中　走行は一時停止している</div><button id="mapLoadClose" type="button" hidden>閉じる</button></div></dialog>
+<p>取得時は自車周辺の範囲をOpenStreetMapのOverpass APIに送信　移動先でも追加可能<br>PBF抽出版の地表は自動で反映　手動追加分は地表JSONで復元　道路・道路外を自動にすると地図を反映<br>© OpenStreetMap contributors / ODbL</p></div><div class="panel detail settingsCard"><h2>地図・描画・位置情報</h2><label for="renderPreset">描画品質 </label><select id="renderPreset"><option value="ultra">超軽量（推奨）</option><option value="balanced">標準</option></select><p id="renderPresetHint">超軽量：遠景・ミラー・窓の描画を抑える　道路形状・720Hz物理演算は共通</p><label for="shadeLevel">シェーディング </label><select id="shadeLevel" aria-describedby="shadeHint"><option value="0">オフ</option><option value="0.55">弱め（軽量）</option><option value="1" selected>標準</option></select><p id="shadeHint">運転席・三人称の陰影を調整する　標準では建物や高架が落とす影も描く</p><label style="display:block;font-size:12px;margin:5px 0"><input type="checkbox" id="showBuildings" checked> 建物を表示</label> <label><input type="checkbox" id="showWater" checked> 河川・海・湖を表示（全域マップの海は常時表示）</label> <label><input type="checkbox" id="showRailways" checked> 鉄道・駅を表示</label> <label><input type="checkbox" id="showParks" checked> 駐車場を地図に表示（橙＝有料・緑＝無料・灰＝不明／条件付き）</label> <strong id="streetCount" style="color:#88e2ce"></strong> <span id="waterStatus"></span> <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">標高出典：国土地理院</a><div id="addressControls"><label><input type="checkbox" id="onlineAddress"> 町丁目をオンラインで自動取得（国土地理院）</label><div>シミュレーター内の座標のみ送信 / 15秒以上・100m以上移動した場合に更新</div><a id="positionLink" target="_blank" rel="noopener noreferrer">現在の走行位置をGoogleマップで見る</a></div></div><div class="panel detail settingsCard"><h2>音声・キーボード</h2><button id="sound">音声 ON</button><div style="margin:10px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:8px"><label for="groundSoundLevel">ダート・雪の走行音量</label><strong id="groundSoundValue" style="font-variant-numeric:tabular-nums">40%</strong></div><input id="groundSoundLevel" type="range" min="0" max="100" step="5" value="40" aria-label="ダート・雪の走行音量"><span id="lockStatus" role="status">通常モード</span></div></section><section class="settingsPage" id="settings-garage" hidden><div id="garageBlocked" class="panel detail" hidden><h2>車両が走行中</h2><p>車両を停止してからガレージを開く</p><button type="button" id="garageBackDrive">運転に戻る</button></div><section id="garageDialog" aria-labelledby="garageTitle" class="panel"><div class="garageInner"><div class="garageHead"><div><div class="garageKicker">MT DRIVING LAB Reality / GARAGE</div><h2 id="garageTitle">ガレージ — 車両セッティング</h2><div class="garageMuted">設定中は走行を一時停止　適用すると物理演算に反映される</div></div><button id="garageCancel" type="button" aria-label="閉じる">戻る</button></div><section class="garageViewer" id="garageViewer" aria-label="3D車両ビュー">
+ <div class="garageViewerHead"><div><h3>3D車両ビュー</h3><span id="garageViewerVehicle" class="garageViewerMeta"></span></div><label class="garageViewerSelect">閲覧車種<select id="garageViewerSelect" aria-label="閲覧する車種"></select></label></div>
+ <div class="garageViewerTools">
+  <div class="garageViewModes" role="group" aria-label="表示モード"><button type="button" data-garage-view="exterior" aria-pressed="true">外装</button><button type="button" data-garage-view="interior" aria-pressed="false">車内</button><button type="button" data-garage-view="cutaway" aria-pressed="false">内装全体</button></div>
+  <div class="garageSeatTools" id="garageSeatTools" hidden><label>座席<select id="garageSeat"><option value="driver">運転席</option><option value="passenger">助手席</option></select></label><label>視点<select id="garageLook"><option value="front">前方</option><option value="dash">計器類</option><option value="feet">足元</option><option value="left">左側</option><option value="right">右側</option><option value="rear">後方</option></select></label></div>
+  <button type="button" id="garageViewReset" title="視点と拡大率を初期化">視点リセット</button>
+ </div>
+ <div class="garageViewport"><canvas id="garageModelCanvas" tabindex="0" aria-label="3D車両モデル　ドラッグまたは矢印キーで回転"></canvas><div id="garageViewMessage" class="garageViewMessage" hidden role="status"></div><div class="garageViewTag" id="garageViewTag">外装 / 360°</div></div>
+ <div class="garageViewBottom"><span id="garageViewHint">ドラッグで回転　ホイールで拡大・縮小</span><label class="garageViewZoom">倍率 <input type="range" id="garageViewZoom" min="0.65" max="2.5" step="0.05" value="1" aria-label="3Dビューの拡大率"><output id="garageZoomValue">100%</output></label></div>
+</section>
+<div class="garagePresets"><span class="garageMuted">プリセット</span><button data-garage-preset="kei">軽自動車 660cc</button><button data-garage-preset="stock">標準 1400cc</button><button data-garage-preset="sport">スポーツ 2000cc</button></div><div class="garageStats"><div class="garageStat">排気量<strong id="garageCC">1400 cc</strong></div><div class="garageStat">推定最大トルク<strong id="garageNm">—</strong></div><div class="garageStat">推定最高出力<strong id="garageKW">—</strong></div><div class="garageStat">パワーウェイト比<strong id="garagePWR">—</strong></div></div><div class="garageColumns"><section class="garageSection"><h3>POWERTRAIN / エンジン・駆動・制動系</h3><div id="garageEngineFields"><div class="garageField"><label for="garage_drive">駆動方式</label><select id="garage_drive" style="width:100%;margin:7px 0 2px"><option value="FWD">FF / 前輪駆動</option><option value="RWD">FR / 後輪駆動</option><option value="AWD">4WD / 四輪駆動</option></select><small id="garageDriveHint"></small></div></div></section><section class="garageSection"><h3>CHASSIS / 車体・タイヤ</h3><div class="garageGripDiagram"><svg viewBox="0 0 68 105" aria-hidden="true"><rect x="15" y="5" width="38" height="95" rx="12" fill="#35505d" stroke="#81959e"/><rect x="20" y="28" width="28" height="45" rx="4" fill="#15242c"/><g id="garageFrontWheels" fill="#64d7c2"><rect x="7" y="15" width="10" height="20" rx="2"/><rect x="51" y="15" width="10" height="20" rx="2"/></g><g id="garageRearWheels" fill="#a6bcc5"><rect x="7" y="75" width="10" height="20" rx="2"/><rect x="51" y="75" width="10" height="20" rx="2"/></g><path d="M34 12v-8m-5 5 5-5 5 5" fill="none" stroke="#d7e8e9"/></svg><div>前輪・乾燥路面 μ <b id="garageFrontMu"></b><div class="garageGripBar"><i id="garageFrontBar"></i></div>後輪・乾燥路面 μ <b id="garageRearMu"></b><div class="garageGripBar"><i id="garageRearBar"></i></div></div></div><div id="garageChassisFields"></div></section></div><div class="garageFoot"><span class="garageMuted" id="garageNotice">全車5速MT・車体寸法は車種ごとに固定　プリセットは実車の再現ではなく概算モデル</span><button id="garageDefault" type="button">初期値に戻す</button><button id="garageApply" type="button">適用して走行に戻る</button></div></div></section></section><section class="settingsPage" id="settings-help" hidden><button id="bookHelp">取扱説明書を開く　F1</button><section class="panel detail"><h2>操作のポイント</h2><p>クラッチを踏むと動力が切れ、離すと徐々につながる　アクセルを踏まずに急につなぐとエンストすることがある　停止時はクラッチとブレーキを併用</p><p class="warntext">「全画面・キー優先」でブラウザのショートカットを可能な限り無効化する　対応ブラウザではキーボードロックを要求する　許可が必要な場合は許可してね　無効化できない場合はクラッチ V または左Shiftを使用</p><p>左Shift・Vはクラッチ、右Shiftはアクセル（左右のShiftを区別する）　Escで全操作解除　全画面解除は上部ボタンまたはブラウザの解除操作（Esc長押しなど）　ウィンドウが非アクティブになった場合も操作解除</p></section><section class="panel detail settingsCard"><h2>キーボード操作</h2><div class="keyGuide"><div><kbd>V / 左Shift</kbd><span>クラッチ</span></div><div><kbd>Space</kbd><span>ブレーキ</span></div><div><kbd>右Shift</kbd><span>アクセル</span></div><div><kbd>H / J / K / L</kbd><span>左・微左・微右・右</span></div><div><kbd>Q / W / E</kbd><span>後退・2速・4速</span></div><div><kbd>Z / X / C</kbd><span>1速・3速・5速</span></div><div><kbd>S</kbd><span>ニュートラル</span></div><div><kbd>Backspace</kbd><span>エンジン始動・停止</span></div><div><kbd>B</kbd><span>サイドブレーキ</span></div><div><kbd>G</kbd><span>警音器</span></div><div><kbd>P / N</kbd><span>運転席 → 三人称 → 俯瞰 / 運転席の後方確認</span></div><div><kbd>M</kbd><span>操舵モード切替</span></div><div><kbd>Enter</kbd><span>押下中のブレーキ・アクセル保持</span></div><div><kbd>Esc</kbd><span>操作解除</span></div></div></section></section></div></div></section><dialog id="mapLoadDialog" aria-labelledby="mapLoadTitle" aria-describedby="mapLoadDetails" tabindex="-1"><div class="mapLoadInner"><div class="mapLoadTop"><div class="mapLoadIcon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l10-5 10 5 10-5v23l-10 5-10-5-10 5zM13 4v23M23 9v23"/><path d="M7 21l9-8 5 5 8-6" stroke-width="2" stroke-dasharray="3 2"/></svg></div><div><div class="mapLoadBrand">MT DRIVING LAB Reality / MAP LOADER</div><h2 class="mapLoadTitle" id="mapLoadTitle">地図データを読み込み中</h2></div></div><div class="mapLoadTrackLabel"><span id="mapLoadPhase" role="status">ファイル読み込み</span><strong id="mapLoadValue">0%</strong></div><progress id="mapLoadBar" max="100" value="0" aria-labelledby="mapLoadPhase"></progress><div id="mapLoadDetails"></div><div class="mapLoadStages" id="mapLoadStages" aria-label="地図モデル生成工程"></div><div class="mapLoadFoot" id="mapLoadFoot">OSM / 地形データをローカルで処理中　走行は一時停止している</div><button id="mapLoadClose" type="button" hidden>閉じる</button></div></dialog>
 
 <dialog id="fleet" aria-labelledby="fleetTitle"><form method="dialog"><h2 id="fleetTitle">車輌選択</h2><button>閉じる</button></form><p>選ぶと現在地で乗り換え　全車5速MT・ニュートラル・駐車ブレーキON</p><p id="carStatus" role="status"></p><div id="choices"></div><p>車種ごとにガレージ設定を保存　大型車は前後に十分な空間がある場所で選んでね</p></dialog><dialog id="guideBook" aria-labelledby="bookTitle">
 <div class="bookTop"><div><small>MT DRIVING LAB Reality　 /　走行一時停止中</small><h2 id="bookTitle">取扱説明書</h2></div><button id="bookClose">閉じる　×</button></div>
@@ -4350,7 +4385,7 @@ function autoMatches(data,p){
 function autoDriveKind(){return garageConfig.drive||'FWD';}
 function autoAvailable(a){return (a?.routes||[]).filter(r=>['deep','grip_attack','drift_attack'].includes(r.style)&&r.drive===autoDriveKind())}
 function autoSteerLock(c){
- return autoSession?.car===c&&autoSession.route.style==='deep'?.92:.51/(1+Math.abs(c.v)*.025);
+ return autoSession?.car===c&&autoSession.route.style==='deep'?.92:(autoSession?.car===c&&autoSession.route.attackMode==='fast-v1'?.60:.51)/(1+Math.abs(c.v)*.025);
 }
 function autoNear(r,c=car){return Math.hypot(c.x-r.frames[0][1],c.y-r.frames[0][2])<15;}
 function autoRefresh(){
@@ -4387,7 +4422,7 @@ function autoGear(c,v,target){let g=Math.max(1,c.gear),rpm=Math.abs(c.omega*radT
 }
 function autoPhysics(dt,s){
  const c=car,F=s.route.frames,b=s.policy;s.time+=dt;s.controlClock+=dt;
- const deep=s.route.style==="deep";
+ const deep=s.route.style==="deep",fast=s.route.style==="drift_attack"&&s.route.attackMode==="fast-v1";
  if(s.controlClock>=(deep?1/120:1/60)||!s.cmd){
   const elapsed=s.controlClock;s.controlClock=0;let best=s.i,bd=Infinity;
   for(let i=Math.max(0,s.i-4);i<=Math.min(F.length-1,s.i+24);i++){const q=F[i],d=(c.x-q[1])**2+(c.y-q[2])**2;if(d<bd){bd=d;best=i;}}
@@ -4395,7 +4430,7 @@ function autoPhysics(dt,s){
   if(bd>(deep?14:3.2)**2||s.time>F.at(-1)[0]*4+45||c.engineDamage>=1||Math.abs(slip)>1.15&&v>6||c.v<-3)s.stopping='コース逸脱または運転限界';
   if(s.i>=F.length-2)s.stopping='走行完了';
   // Pure pursuit relative to measured velocity, with yaw/side-slip feedback.
-  let j=s.i;const look=deep?Math.max(4,v*b.look):Math.max(2.5,Math.min(7,v*.55));while(j<F.length-1&&F[j][7]<q[7]+look)j++;
+  let j=s.i;const look=deep?Math.max(4,v*b.look):fast?clamp(2.5+v*.34,3,10):Math.max(2.5,Math.min(7,v*.55));while(j<F.length-1&&F[j][7]<q[7]+look)j++;
   const next=F[j],aim=Math.atan2(next[1]-c.x,c.y-next[2]),travel=c.a+(v>1?slip:0),err=autoWrap(aim-travel),L=Math.max(2,Math.hypot(next[1]-c.x,next[2]-c.y)),curv=2*Math.sin(err)/L;
   const headingChange=autoWrap(next[3]-q[3]),refK=headingChange/Math.max(2,next[7]-q[7]),targetYaw=v*refK;
   const bend=next[5],dir=Math.sign(bend),targetSlip=b.grip?0:-dir*(Math.PI/4)*clamp(Math.abs(bend)/.14,0,1);
@@ -4404,7 +4439,7 @@ function autoPhysics(dt,s){
   let steer=clamp(steerAngle*(1+Math.abs(c.v)*.025)/.51,-1,1);
   // Look ahead through the actual braking distance instead of only reading the current sample.
   let desired=Math.max(s.i<3?4:0,Math.min(next[4],q[4]+3));
-  const mu=clamp(Math.min(c.front.mu||.95,c.rear.mu||.95),.12,1.7),brakeDecel=deep?Math.max(1,mu*4.5):1.5;
+  const mu=clamp(Math.min(c.front.mu||.95,c.rear.mu||.95),.12,1.7),brakeDecel=deep?Math.max(1,mu*4.5):fast?clamp(mu*3.5,1,3.4):1.5;
   for(let k=s.i+1;k<F.length&&F[k][7]-q[7]<Math.max(20,v*v/(2*brakeDecel)+15);k++){const d=F[k][7]-q[7];desired=Math.min(desired,Math.sqrt(F[k][4]**2+2*brakeDecel*d));}
   if(Math.abs(refK)>.001)desired=Math.min(desired,Math.sqrt((b.grip?.87:.76)*mu*9.81/Math.abs(refK)));
   if(bd>5**2)desired*=.78;
@@ -4471,7 +4506,46 @@ function autoPhysics(dt,s){
   if(!b.grip&&v>8&&v<26&&(Math.abs(bend)>.115||Math.abs(slip)>.12))gear=2;
   if(brake>.25&&!rearBrake)throttle=0;
   }
-  if(!deep){
+  if(fast){
+   // Follow the route with a curvature preview and measured velocity feedback.
+   const offset=Math.sqrt(bd), k=Math.abs(refK), sign=Math.sign(refK);
+   const airborne=c.body3&&c.body3.count<3;
+   const localK=q[5];
+   desired=Math.min(desired,80/3.6);
+   // A short lookahead preserves the braking envelope without slowing on every mild bend.
+   if(k>.001)desired=Math.min(desired,Math.sqrt(.72*mu*9.81/k));
+   const margin=clamp(1-Math.max(0,offset-.4)*.28,.35,1);
+   desired*=margin;
+   if(airborne)desired=Math.min(desired,v*.78);
+   if(Math.abs(err)>.30)desired*=clamp(1-(Math.abs(err)-.30)*.85,.35,1);
+   if(Math.abs(slip)>.30)desired*=clamp(1-(Math.abs(slip)-.30)*1.5,.35,1);
+   // Shallow controlled drift, scaled down at higher speed.
+   // Only request a new rear-wheel breakaway before significant line error develops.
+   const aligned=offset<.85&&Math.abs(err)<.24&&!airborne;
+   const phase=localK*refK>0&&Math.abs(localK)>.017;
+   const aimSlip=phase&&aligned&&v>4? -sign*clamp(.055+(k-.02)*.95,.055,.22)*clamp((19-v)/9,.25,1):0;
+   const yawGoal=clamp(v*curv+2.2*(slip-aimSlip),-1.35,1.35);
+   const angle=Math.atan(wheelbase*curv)+slip*.85+clamp((yawGoal-c.yaw)*.22,-.22,.22);
+   steer=clamp(angle/autoSteerLock(c),-1,1);
+   const e=desired-v;
+   throttle=clamp(.12+e*.27,0,1);brake=clamp((-e-.24)*.32,0,.95);
+   if(Math.abs(slip)>.29)throttle*=clamp(1-(Math.abs(slip)-.29)*3,0,1);
+   const kickAllowed=phase&&aligned&&k>.026&&v>4.5&&v<15.5&&Math.abs(slip)<.18&&brake<.05&&v<=desired+.5&&c.clutch<.25&&s.shiftGear==null;
+   if(kickAllowed&&Math.abs(slip)<.065&&s.time>(s.nextKick||0)){
+    s.kickUntil=s.time+clamp(.105-v*.004,.045,.085);s.nextKick=s.time+1.7;
+   }
+   if(kickAllowed&&s.time<(s.kickUntil||0)){rearBrake=true;driftClutch=true;throttle=0;}
+   if(offset>1.8||Math.abs(err)>.72||airborne){throttle=0;brake=Math.max(brake,.55);rearBrake=false;}
+   if(brake>.08){throttle=0;rearBrake=false;}
+   // Use engine RPM and wheel speed, allowing third and higher gears on straights.
+   gear=Math.max(1,c.gear);
+   const rpm=Math.abs(c.omega*radToRPM),wheel=Math.max(0,v)/radius;
+   if(!rearBrake&&Math.abs(slip)<.18&&!airborne){
+    if(gear<5&&rpm>4800&&wheel*ratio[gear+1]*finalDrive*radToRPM>2400&&desired>=v-.6)gear++;
+    else if(gear>1&&rpm<2100&&desired>v+.6&&wheel*ratio[gear-1]*finalDrive*radToRPM<4700)gear--;
+    else if(v<2.5)gear=1;
+   }
+  }else if(!deep){
    const drift=s.route.style==='drift_attack', k=Math.abs(refK), sign=Math.sign(refK);
    const offset=Math.sqrt(bd), safe=offset<.85&&Math.abs(err)<.22&&v>3.5&&v<7&&k>.045&&Math.abs(slip)<.22;
    const goal=drift&&safe?-sign*clamp((k-.035)*1.4,0,.20):0;
@@ -5507,12 +5581,12 @@ function cameraFor(c,back=rearView){
   const reverse=Math.cos(pitch)<0?-1:1;
   return {x:c.x+Math.cos(c.a)*side+Math.sin(c.a)*forward,y:c.y+Math.sin(c.a)*side-Math.cos(c.a)*forward,
    h:b.z+rise+(c.heave||0),roll:(back?-roll:roll)+(reverse<0?Math.PI:0),sin:sin*reverse,cos:cos*reverse,cp:Math.max(.001,Math.abs(Math.cos(pitch))),sp:Math.sin(pitch),
-   f:viewW/(2*Math.tan(Math.PI*136/360)),ox:viewW/2,oy:viewH*.46,near:.23,far:210};
+   f:viewW/(2*Math.tan(Math.PI*(back?136:122)/360)),ox:viewW/2,oy:viewH*.46,near:.23,far:210};
  }
  const tilt=(c.roadView?.p??Math.atan(vehiclePose(c).grade))+(c.roadView?(c.surfacePitch||0):0);
  const offset=vehicle.truck?vehicle.l/2-.83:.25;
  const rise=courses[mode]?.elevation?Math.tan(tilt)*offset:0;
- const pitch=(back?-1:1)*tilt-.035,cp=Math.cos(pitch),sp=Math.sin(pitch),f=viewW/(2*Math.tan(Math.PI*136/360));
+ const pitch=(back?-1:1)*tilt-.035,cp=Math.cos(pitch),sp=Math.sin(pitch),f=viewW/(2*Math.tan(Math.PI*(back?136:122)/360));
  const roll=viewRoll(c),cr=Math.cos(roll),sr=Math.sin(roll),bank=c.roadView?.b??c.bank??0;
  const side=vehicle.w*.269*cr-(vehicle.eye-.30)*sr-.3*Math.sin(bank),eye=.3*Math.cos(bank)+vehicle.w*.269*sr+(vehicle.eye-.30)*cr;
  return {x:c.x+Math.cos(c.a)*side+Math.sin(c.a)*offset,y:c.y+Math.sin(c.a)*side-Math.cos(c.a)*offset,
@@ -5589,12 +5663,12 @@ function blendViewCamera(a,b,t,c){
  cam.showVehicle=Math.hypot(cam.x-c.x,cam.y-c.y)>2.3||cam.h-vehiclePose(c).h>2.8;
  return cam;
 }
-function drawExternalVehicle(c,cam){let {sin,cos,grade,h}=vehiclePose(c),angle=c.body3?c.body3.p+(c.surfacePitch||0):Math.atan(grade),cp=Math.cos(angle),sp=Math.sin(angle);
+function drawExternalVehicle(c,cam,inspect=null){const subject=inspect?.vehicle??vehicle;let {sin,cos,grade,h}=inspect?{sin:0,cos:1,grade:0,h:0}:vehiclePose(c),angle=c.body3?c.body3.p+(c.surfacePitch||0):Math.atan(grade),cp=Math.cos(angle),sp=Math.sin(angle);
  // Apply roll in local coordinates, then pitch and heading.
  const bank=c.bank||0,roll=c.roll||0,cb=Math.cos(bank),sb=Math.sin(bank),cr=Math.cos(roll),sr=Math.sin(roll);
  let wheel=true;
  const pt=(x,y,z)=>{
-  if(!vehicle.truck&&!vehicle.mesh){x*=vehicle.w/1.56;y*=vehicle.l/3.8;z*=vehicle.h/1.43}
+  if(!subject.truck&&!subject.mesh){x*=subject.w/1.56;y*=subject.l/3.8;z*=subject.h/1.43}
   if(c.body3){
    if(!c.tractor)y-=c.body3.offset;
    if(wheel)z-=c.body3.probes[(y<0?0:2)+(x>0?1:0)].ext;
@@ -5606,15 +5680,15 @@ function drawExternalVehicle(c,cam){let {sin,cos,grade,h}=vehiclePose(c),angle=c
   const yy=y*cp+up*sp;
   return v3(c.x+lateral*cos-yy*sin,c.y+lateral*sin+yy*cos,h-y*sp+up*cp);
  };
- const face=(p,col)=>perspectivePoly(p.map(v=>pt(...v)),col,cam,null,1,false,
+ const face=(p,col)=>inspect?inspect.face(p.map(v=>pt(...v)),col):perspectivePoly(p.map(v=>pt(...v)),col,cam,null,1,false,
   col==='#49626e'||col==='#617b86'?MAT.windshield:col==='#ff483d'||col==='#f52729'||col==='#fff8d9'||col==='#fff6cf'?0:MAT.body);
  const box=(x0,x1,y0,y1,z0,z1,col,top=col)=>{let a=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],b=a.map(([x,y])=>[x,y,z1]);for(let i=0;i<4;i++)face([a[i],a[(i+1)%4],b[(i+1)%4],b[i]],shadeColor(col,i===1||i===3?-.17:-.05));face(b,top);if(c.body3&&cr<.3)face(a.reverse(),'#28333b');};
- if(vehicle.mesh){
+ if(subject.mesh){
   const d=c.steer*.48/(1+Math.abs(c.v)*.025),cs=Math.cos(d),sn=Math.sin(d);
-  for(let [part,col,p] of vehicle.mesh){
+  for(let [part,col,p] of subject.mesh){
    wheel=part==='wheel';
    if(wheel&&p[0][1]<0)p=p.map(([x,y,z])=>{
-     const a=Math.sign(x)*vehicle.w*.86/2.08,b=-vehicle.wb/2;
+     const a=Math.sign(x)*subject.w*.86/2.08,b=-subject.wb/2;
      return [a+(x-a)*cs-(y-b)*sn,b+(x-a)*sn+(y-b)*cs,z]});
    if(part==='gaze')p=p.map(([x,y,z])=>[x+c.steer*.09,y,z]);
    if(part==='tail')col=c.gear===-1?'#fff8d9':c.brake>.05?'#ff483d':col;
@@ -5622,9 +5696,9 @@ function drawExternalVehicle(c,cam){let {sin,cos,grade,h}=vehiclePose(c),angle=c
   }
   return;
  }
- if(vehicle.truck){
-  const W=vehicle.w/2,L=vehicle.l/2,H=vehicle.h,C=vehicle.color,R=radius;
-  const cab=(vehicle.base??vehicle.id)==='pickup'?1.36:Math.min(2.2,vehicle.l*.38),roof=Math.min(H,vehicle.eye+.48);
+ if(subject.truck){
+  const W=subject.w/2,L=subject.l/2,H=subject.h,C=subject.color,R=inspect?clamp(subject.w*.19,.28,.49):radius;
+  const cab=(subject.base??subject.id)==='pickup'?1.36:Math.min(2.2,subject.l*.38),roof=Math.min(H,subject.eye+.48);
   function tires(ys){
    wheel=true;
    for(const y of ys)for(const side of [-1,1]){
@@ -5641,29 +5715,29 @@ function drawExternalVehicle(c,cam){let {sin,cos,grade,h}=vehiclePose(c),angle=c
    box(-.18,.18,y+.06,y+.08,R+.02,R+.19,c.gear===-1?'#fff8d9':'#dae1dd');
   }
   if(!cam.trailerOnly){
-  tires([-vehicle.wb/2,vehicle.wb/2,...((vehicle.base??vehicle.id)==='heavy'?[vehicle.wb/2+1.25]:[])]);
+  tires([-subject.wb/2,subject.wb/2,...((subject.base??subject.id)==='heavy'?[subject.wb/2+1.25]:[])]);
   box(-W*.8,W*.8,-L,L,R,1.65*R,'#36434b');
   box(-W,W,-L,-L+cab,R,roof,C);
   box(-W*.94,W*.94,-L-.02,-L+cab-.08,roof*.55,roof-.12,'#49626e');
   for(const s of [-1,1]){
    box(s*W-.035,s*W+.035,-L,-L+.1,R,roof,C);
    box(s*W*1.1-.09,s*W*1.1+.09,-L,-L+.17,roof*.62,roof*.85,'#26343a');
-   box(s*W*.71-.13,s*W*.71+.13,-L-.04,-L,R+.1,R+.23,beamMode()?'#fff6cf':'#d0d9db');
+   box(s*W*.71-.13,s*W*.71+.13,-L-.04,-L,R+.1,R+.23,(!inspect&&beamMode())?'#fff6cf':'#d0d9db');
   }
   }
   let start=-L+cab+.09,end=L;
-  if(vehicle.semi){
+  if(subject.semi){
    const tractorBody=c.body3;c=trailerPose(c);
    if(tractorBody)c.body3=tractorBody;
-   const road=courses[mode]?.network?nearestRoad(c.x,c.y,h):null;
-   const targetH=road?deckHeight(courses[mode],road.z,road.t,c.x,c.y):courses[mode]?.network?h:terrainHeight(c.x,c.y);
+   const road=!inspect&&courses[mode]?.network?nearestRoad(c.x,c.y,h):null;
+   const targetH=inspect?0:road?deckHeight(courses[mode],road.z,road.t,c.x,c.y):courses[mode]?.network?h:terrainHeight(c.x,c.y);
    const hookH=h-1.65*sp;
    angle=tractorBody&&(!tractorBody.grounded||cr<.7)?angle:Math.atan(clamp((hookH-targetH)/4.9,-.22,.22));cp=Math.cos(angle);sp=Math.sin(angle);h=hookH-4.9*sp;
    sin=Math.sin(c.a);cos=Math.cos(c.a);start=-5.8;end=5.8;
    tires([3.15,4.35]);box(-W*.8,W*.8,start,end,R,2*R,'#34404b');
   }
   const floor=R*2+.04;
-  if((vehicle.base??vehicle.id)==='pickup'){
+  if((subject.base??subject.id)==='pickup'){
    box(-W,W,start,end,floor,floor+.08,'#87969c');
    for(let s of [-1,1])box(s*W-.03,s*W+.03,start,end,floor,floor+.4,C);
    box(-W,W,end-.06,end,floor,floor+.4,C);
@@ -5678,16 +5752,16 @@ function drawExternalVehicle(c,cam){let {sin,cos,grade,h}=vehiclePose(c),angle=c
   tail(end);return;
  }
  // Four low-poly tires; the front pair follow the same steering as the overhead view.
- for(let side of [-1,1])for(let front of [true,false]){let x=side*.735,y=front?-1.23:1.12,steer=front?c.steer*autoSteerLock(c):0,cs=Math.cos(steer),ss=Math.sin(steer),r=.29,half=.105,ty=front?c.front:c.rear,tireColor=ty?.spin||ty?.lock||ty?.side?'#8b6440':'#20252a';
+ for(let side of [-1,1])for(let front of [true,false]){let x=side*.735,y=front?-1.23:1.12,steer=front?c.steer*(inspect?.steerLock??autoSteerLock(c)):0,cs=Math.cos(steer),ss=Math.sin(steer),r=.29,half=.105,ty=front?c.front:c.rear,tireColor=ty?.spin||ty?.lock||ty?.side?'#8b6440':'#20252a';
   const ring=(width,rad)=>Array.from({length:10},(_,i)=>{let a=i*Math.PI/5,l=Math.sin(a)*rad;return [x+width*cs-l*ss,y+width*ss+l*cs,r+Math.cos(a)*rad];});let A=ring(-half,r),B=ring(half,r);for(let i=0;i<10;i++)face([A[i],A[(i+1)%10],B[(i+1)%10],B[i]],shadeColor(tireColor,.06*Math.cos(i*Math.PI/5)));face(A,tireColor);face(B,tireColor);face(ring(side*(half+.004),.16),'#9aa5aa');face(ring(side*(half+.008),.055),'#515d63');}
  wheel=false;
- const lower=[[-.65,-1.87,.35],[.65,-1.87,.35],[.79,-1.62,.35],[.79,1.58,.35],[.65,1.89,.35],[-.65,1.89,.35],[-.79,1.58,.35],[-.79,-1.62,.35]],upper=lower.map(([x,y],i)=>[x*.97,y,.79+(i===0||i===1?-.05:0)]);for(let i=0;i<lower.length;i++)face([lower[i],lower[(i+1)%8],upper[(i+1)%8],upper[i]],shadeColor(vehicle.color,i===2||i===6?-.18:-.07));face(upper,'#c3dce0');if(c.body3)face([...lower].reverse(),'#29343b');
+ const lower=[[-.65,-1.87,.35],[.65,-1.87,.35],[.79,-1.62,.35],[.79,1.58,.35],[.65,1.89,.35],[-.65,1.89,.35],[-.79,1.58,.35],[-.79,-1.62,.35]],upper=lower.map(([x,y],i)=>[x*.97,y,.79+(i===0||i===1?-.05:0)]);for(let i=0;i<lower.length;i++)face([lower[i],lower[(i+1)%8],upper[(i+1)%8],upper[i]],shadeColor(subject.color,i===2||i===6?-.18:-.07));face(upper,'#c3dce0');if(c.body3)face([...lower].reverse(),'#29343b');
  // Glazed passenger compartment with sloped windscreen, rear window and pillars.
  let A=[[-.68,-1.12,.79],[.68,-1.12,.79],[.68,1.30,.79],[-.68,1.30,.79]],B=[[-.55,-.55,1.43],[.55,-.55,1.43],[.55,.72,1.43],[-.55,.72,1.43]];
  for(let i=0;i<4;i++)face([A[i],A[(i+1)%4],B[(i+1)%4],B[i]],i===0||i===2?'#49626e':'#617b86');face(B,'#b8d4d9');
  for(let side of [-1,1]){face([[side*.683,.10,.80],[side*.683,.19,.80],[side*.553,.17,1.43],[side*.553,.09,1.43]],'#b1cbd0');box(side*.79-.10,side*.79+.10,-.93,-.72,.94,1.03,'#a4bec6');}
  box(-.63,.63,1.89,1.93,.38,.46,'#39464c');box(-.26,.26,1.932,1.947,.52,.65,'#e4e8dc');
- for(let side of [-1,1]){let x=side*.49;box(x-.15,x+.15,1.887,1.942,.63,.76,c.brake>.05?'#ff483d':beamMode()?'#f52729':'#a72e32');box(x-.10,x+.10,1.89,1.944,.54,.61,c.gear===-1?'#fff8d9':'#9ba5a3');box(x-.17,x+.17,-1.91,-1.87,.61,.72,beamMode()?'#fff6cf':'#809299');}
+ for(let side of [-1,1]){let x=side*.49;box(x-.15,x+.15,1.887,1.942,.63,.76,c.brake>.05?'#ff483d':(!inspect&&beamMode())?'#f52729':'#a72e32');box(x-.10,x+.10,1.89,1.944,.54,.61,c.gear===-1?'#fff8d9':'#9ba5a3');box(x-.17,x+.17,-1.91,-1.87,.61,.72,(!inspect&&beamMode())?'#fff6cf':'#809299');}
  if(c.brake>.05)box(-.19,.19,.72,.74,1.37,1.41,'#ff483d');
 }
 function camPoint(p,cam){let dx=p.x-cam.x,dy=p.y-cam.y,dh=p.h-cam.h,z=dx*cam.sin-dy*cam.cos;return {x:dx*cam.cos+dy*cam.sin,y:dh*cam.cp-z*cam.sp,z:z*cam.cp+dh*cam.sp};}
@@ -7562,7 +7636,7 @@ function updateMirror(){
  finally{[ctx,viewW,viewH,dpr]=old;sceneFaces=null;}
 }
 let sceneStill=null,stillCanvas=document.createElement('canvas');
-function drawPerspective(){if(!rearView&&!renderLayer('mirrors',()=>updateMirror())){resetRenderSubmission();mirrorReady=false;mirrorPosition=null;}let pose=['first',mode,courses[mode],surface,rearView,car.x,car.y,car.h,car.a,car.body3?.p,car.roadView?.p,viewRoll(car),Math.round((car.heave||0)*10000),Math.round((car.surfacePitch||0)*10000),viewW,viewH,dpr,$('showBuildings').checked,$('showWater').checked,$('showRailways').checked,ultra,skidMarks.length,progress.index,beaconAnimationTick(ultra?165:480)];let stationary=Math.hypot(car.v,car.u)<.001&&Math.abs(car.yaw)<.001&&!car.debris?.length&&Math.abs(car.wf*radius)<.05&&Math.abs(car.wr*radius)<.05;if(stationary&&sceneStill&&pose.every((v,i)=>v===sceneStill[i])){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(stillCanvas,0,0,viewW,viewH);}else{renderPerspective();sceneStill=null;if(stationary){if(stillCanvas.width!==world.width||stillCanvas.height!==world.height){stillCanvas.width=world.width;stillCanvas.height=world.height;}stillCanvas.getContext('2d').drawImage(world,0,0);sceneStill=pose;}}drawCockpit(car);}
+function drawPerspective(){if(!rearView&&!renderLayer('mirrors',()=>updateMirror())){resetRenderSubmission();mirrorReady=false;mirrorPosition=null;}let pose=['first',vehicle,mode,courses[mode],surface,rearView,car.x,car.y,car.h,car.a,car.body3?.p,car.roadView?.p,viewRoll(car),Math.round((car.heave||0)*10000),Math.round((car.surfacePitch||0)*10000),viewW,viewH,dpr,$('showBuildings').checked,$('showWater').checked,$('showRailways').checked,ultra,skidMarks.length,progress.index,beaconAnimationTick(ultra?165:480)];let stationary=Math.hypot(car.v,car.u)<.001&&Math.abs(car.yaw)<.001&&!car.debris?.length&&Math.abs(car.wf*radius)<.05&&Math.abs(car.wr*radius)<.05;if(stationary&&sceneStill&&pose.every((v,i)=>v===sceneStill[i])){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(stillCanvas,0,0,viewW,viewH);}else{renderPerspective();sceneStill=null;if(stationary){if(stillCanvas.width!==world.width||stillCanvas.height!==world.height){stillCanvas.width=world.width;stillCanvas.height=world.height;}stillCanvas.getContext('2d').drawImage(world,0,0);sceneStill=pose;}}drawCockpit(car);}
 
 function drawChase(){let c=car,heading=chaseHeading(c),pose=['chase',mode,courses[mode],surface,c.x,c.y,c.h,c.a,c.roll,c.bank,c.body3?.p,c.body3?.chase,c.roadView?.p,c.roadView?.b,Math.round((c.heave||0)*10000),Math.round((c.surfacePitch||0)*10000),heading,c.steer,c.brake>.05,c.gear,c.front?.spin,c.front?.lock,c.front?.side,c.rear?.spin,c.rear?.lock,c.rear?.side,viewW,viewH,dpr,$('showBuildings').checked,$('showWater').checked,$('showRailways').checked,ultra,skidMarks.length,progress.index,beaconAnimationTick(ultra?165:480)],stationary=Math.hypot(c.v,c.u)<.001&&Math.abs(c.yaw)<.001&&!c.debris?.length&&Math.abs(c.wf*radius)<.05&&Math.abs(c.wr*radius)<.05;if(stationary&&sceneStill&&pose.length===sceneStill.length&&pose.every((v,i)=>v===sceneStill[i])){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(stillCanvas,0,0,viewW,viewH);return;}renderPerspective(false,false,chaseCamera(c,heading));sceneStill=null;if(stationary){if(stillCanvas.width!==world.width||stillCanvas.height!==world.height){stillCanvas.width=world.width;stillCanvas.height=world.height;}stillCanvas.getContext('2d').drawImage(world,0,0);sceneStill=pose;}}
 
@@ -7582,75 +7656,428 @@ function animateShift(c,pos,now){
  if(dt<=0)break;
  }return [a.x,a.y];
 }
-// Reflect the ambient light on the hood, keeping the instruments and glass clear.
-function hoodLight(c){
- const {sx,sy}=sunlight[period],s=Math.sin(c.a),k=Math.cos(c.a);
- let cover=0;
- const m=shadowField;
- if(shadeLevel===1&&m&&m.cache===renderCache&&m.time===period&&m.grid===($('showBuildings').checked?courses[mode]?.buildingGrid:null)){
-  const x=(c.x+s*1.5+sx*(c.h+.8)-m.x)*SHADOW_SCALE+SHADOW_N/2-.5;
-  const y=(c.y-k*1.5+sy*(c.h+.8)-m.y)*SHADOW_SCALE+SHADOW_N/2-.5;
-  for(let i=Math.floor(x);i<=Math.floor(x)+1;i++)for(let j=Math.floor(y);j<=Math.floor(y)+1;j++){
-   if(i>=0&&j>=0&&i<SHADOW_N&&j<SHADOW_N){
-    const a=j*SHADOW_N+i;
-    cover+=(1-Math.abs(x-i))*(1-Math.abs(y-j))*m.rgba[4*a+2]/255*fadeLight((m.heights[a]*.125-2048-c.h-1.1)/.7);
+// v3.49 — metric, right-hand-drive cabin mesh. Coordinates are (+right,+forward,+up)
+// in the vehicle frame. The driver's eye shares the exterior camera's eye mount.
+function paintGearIndicator(g,x,y,w,h,gear){
+ const label=gear===-1?'R':gear===0?'N':String(gear),color=gear===-1?'#ffd17a':gear===0?'#e8eff1':'#9cf8dd';
+ g.save();g.translate(x,y);g.fillStyle='#0b1418';g.fillRect(0,0,w,h);
+ g.strokeStyle='#53676b';g.lineWidth=Math.max(1,h*.024);g.strokeRect(w*.035,h*.045,w*.93,h*.91);
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle='#aabbbf';g.font=`600 ${h*.13}px system-ui`;g.fillText('GEAR',w*.5,h*.17);
+ g.fillStyle=color;g.font=`bold ${h*.67}px system-ui`;g.fillText(label,w*.5,h*.63,w*.86);g.restore();
+}
+const cabin3D=(()=>{
+ const TAU=Math.PI*2, atlas=document.createElement('canvas');atlas.width=1024;atlas.height=512;
+ const ax=atlas.getContext('2d'),canvas=document.createElement('canvas');
+ const rects={rpm:[0,0,256,256],speed:[256,0,256,256],screen:[512,0,512,192],room:[0,256,512,160],left:[512,256,256,160],right:[768,256,256,160],gear:[0,420,156,92]};
+ const rgb=hex=>[parseInt(hex.slice(1,3),16)/255,parseInt(hex.slice(3,5),16)/255,parseInt(hex.slice(5,7),16)/255];
+ const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k);
+ const len=a=>Math.hypot(...a),unit=a=>mul(a,1/(len(a)||1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+ const trim='#34383b',dark='#191d20',rubber='#24282a',metal='#a4adb0',seam='#0f1315';
+ let model=null,gpu=null,failed=false,lastAtlas='',atlasRev=0,cpuTarget=null,cpuAtlas=null,cpuAtlasRev=-1;
+ function face(list,p,hex,uv=null,emit=false){
+  const n=unit(cross(sub(p[1],p[0]),sub(p[2],p[0]))),s=.74+.26*Math.abs(n[2])+.10*Math.abs(n[0])+.08*Math.abs(n[1]);
+  list.push({p,col:rgb(hex).map(v=>Math.min(1,v*s)),uv,emit});
+ }
+ function prism(list,a,b,col,cap=col){for(let i=0;i<a.length;i++){let j=(i+1)%a.length;face(list,[a[i],a[j],b[j],b[i]],col)}face(list,a,cap);face(list,b,cap)}
+ function box(list,x0,x1,y0,y1,z0,z1,col,top=col){
+  prism(list,[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],col,top);
+ }
+ function tube(list,a,b,r0,r1,col,N=12){
+  const d=unit(sub(b,a)),u=unit(cross(d,Math.abs(d[2])>.92?[0,1,0]:[0,0,1])),v=cross(d,u);
+  const ring=(c,r)=>Array.from({length:N},(_,i)=>add(c,add(mul(u,r*Math.cos(i*TAU/N)),mul(v,r*Math.sin(i*TAU/N)))));
+  prism(list,ring(a,r0),ring(b,r1),col);
+ }
+ function ball(list,c,r,col,N=12,M=6){
+  const ring=j=>Array.from({length:N},(_,i)=>{let a=i*TAU/N,b=Math.PI*j/M;return add(c,[r*Math.sin(b)*Math.cos(a),r*Math.sin(b)*Math.sin(a),r*Math.cos(b)])});
+  for(let j=0;j<M;j++){let a=ring(j),b=ring(j+1);for(let i=0;i<N;i++){let k=(i+1)%N;face(list,j===0?[a[i],b[i],b[k]]:j===M-1?[a[i],b[i],a[k]]:[a[i],b[i],b[k],a[k]],col)}}
+ }
+ function torus(list,c,R,r,col,U=[1,0,0],V=[0,0,1],N=40,M=8){
+  const D=cross(U,V),ring=i=>{let a=i*TAU/N,n=add(mul(U,Math.cos(a)),mul(V,Math.sin(a)));return Array.from({length:M},(_,j)=>add(c,add(mul(n,R+r*Math.cos(j*TAU/M)),mul(D,r*Math.sin(j*TAU/M)))))};
+  let a=ring(0);for(let i=0;i<N;i++){let b=ring(i+1);for(let j=0;j<M;j++)face(list,[a[j],b[j],b[(j+1)%M],a[(j+1)%M]],col);a=b}
+ }
+ // The reference-style change lever is one axis-aligned solid mesh, rotated as a
+ // unit around a pivot below the metal gate. Local Z is the length of the lever.
+ function makeChangeHandle(){
+  const mesh=[],N=36;
+  function lathe(profile,material){
+   const ring=([z,r])=>Array.from({length:N},(_,i)=>[r*Math.cos(TAU*i/N),r*Math.sin(TAU*i/N),z]);
+   const rings=profile.map(ring);
+   for(let j=0;j<profile.length-1;j++){
+    const [z0,r0]=profile[j],[z1,r1]=profile[j+1],slope=(r1-r0)/(z1-z0||.00001);
+    for(let i=0;i<N;i++){
+     const k=(i+1)%N,a=(i+.5)*TAU/N,n=unit([Math.cos(a),Math.sin(a),-slope]);
+     const A=rings[j][i],B=rings[j][k],C=rings[j+1][k],D=rings[j+1][i];
+     let p=r0===0?[A,C,D]:r1===0?[A,B,C]:[A,B,C,D];
+     const diffuse=Math.max(0,n[0]*-.50+n[1]*-.56+n[2]*.66);
+     let col;
+     if(material==='steel'){
+      // Broad vertical reflection bands, lighter than the surrounding plate.
+      const glint=.20+.55*Math.pow(Math.max(0,Math.cos(a+2.05)),11)+.18*Math.pow(Math.max(0,Math.cos(a-.58)),5);
+      const v=Math.min(.96,.27+glint+.12*diffuse);col=[v*.97,v,v*.99];
+     }else{
+      // Satin black resin, a gently polished dome and subdued side reflections.
+      const gloss=Math.pow(Math.max(0,n[0]*-.44+n[1]*-.62+n[2]*.63),15);
+      const v=.065+.13*diffuse+.21*gloss;col=[v*.92,v*.98,v];
+     }
+     mesh.push({p,col,uv:null,emit:false});
+    }
    }
   }
+  lathe([[0,.010],[.007,.013],[.148,.013],[.153,.012]],'steel');
+  lathe([[.146,0],[.146,.019],[.150,.023],[.157,.024],[.179,.0265],[.205,.031],[.227,.0345],[.239,.0348],[.249,.033],[.259,.028],[.267,.021],[.273,.011],[.275,0]],'grip');
+  return mesh;
  }
- if(courses[mode]?.network&&c.h<terrainHeight(c.x,c.y)-1.8){
-  const contact=nearestRoad(c.x,c.y,c.h);
-  if(!contact||contact.z.kind!=='ground'||contact.dd>(contact.z.w/2+.15)**2)cover=1;
+ const changeHandleMesh=makeChangeHandle();
+ function changeHandle(list,pivot,px,py){
+  const axis=unit([px*.23,-py*.34,.25]),u=unit(cross([0,1,0],axis)),v=cross(axis,u);
+  for(const q of changeHandleMesh)list.push({...q,p:q.p.map(([x,y,z])=>add(pivot,add(mul(u,x),add(mul(v,y),mul(axis,z)))))});
  }
- const g=ctx.createLinearGradient(0,.748,0,.88);
- const palette=[['#e0eef1','#91adb6','#465961'],['#f5c09a','#997878','#423b45'],['#44536a','#283548','#111925'],['#c5becb','#81869c','#424357']][period];
- g.addColorStop(0,palette[0]);g.addColorStop(.30,palette[1]);g.addColorStop(1,palette[2]);
- ctx.save();ctx.clip();ctx.globalAlpha*=shadeLevel;ctx.fillStyle=g;ctx.fillRect(0,.74,1,.26);
- const glint=.5-.22*clamp(sx*k+sy*s,-1,1),gloss=ctx.createLinearGradient(0,0,1,0);
- gloss.addColorStop(0,'#16243399');gloss.addColorStop(glint,'#ffffff30');gloss.addColorStop(1,'#16243399');
- ctx.fillStyle=gloss;ctx.fillRect(0,.74,1,.26);
- if(cover>0){ctx.globalAlpha*=cover;ctx.fillStyle='#10223777';ctx.fillRect(0,.74,1,.26);}
- ctx.restore();
-}
+ function sheet(list,p,name,coords=null){
+  let [x,y,w,h]=rects[name];const tc=(u,v)=>[(x+1+u*(w-2))/atlas.width,(y+1+v*(h-2))/atlas.height];
+  face(list,p,'#ffffff',(coords||[[0,1],[1,1],[1,0],[0,0]]).map(v=>tc(...v)),true);
+ }
+ function panel(list,c,w,h,depth,col,tex=null,slant=0){
+  // physical bezel, chamfered at each corner, and recessed front face
+  const r=Math.min(w,h)*.14,outline=[[-w/2+r,-h/2],[w/2-r,-h/2],[w/2,-h/2+r],[w/2,h/2-r],[w/2-r,h/2],[-w/2+r,h/2],[-w/2,h/2-r],[-w/2,-h/2+r]];
+  const ring=(d,k)=>outline.map(([x,z])=>add(c,[x*k,d+z*slant*k,z*k]));
+  prism(list,ring(0,1),ring(depth,.89),col);
+  if(tex){let a=ring(-.002,.89);sheet(list,a,tex,outline.map(([x,z])=>[x/w+.5,.5-z/h]));}
+ }
+ function gauge(list,x,y,z,r,name){
+  const c=[x,y,z],ring=(d,R)=>Array.from({length:40},(_,i)=>add(c,[R*Math.cos(i*TAU/40),d,R*Math.sin(i*TAU/40)]));
+  prism(list,ring(.012,r*1.08),ring(.052,r*1.15),'#343a3d');
+  torus(list,add(c,[0,-.005,0]),r,.009,'#727c80',[1,0,0],[0,0,1],40,6);
+  const p=ring(.001,r*.95),uv=p.map(([X,Y,Z])=>[(X-x)/(r*1.9)+.5,.5-(Z-z)/(r*1.9)]);
+  sheet(list,p,name,uv);return {x,y:y-.006,z,r:r*.83};
+ }
+ function profile(v){
+  const W=v.w*.5,truck=!!v.truck,eye=[v.w*.269,truck?v.l/2-.83:.25,v.eye];
+  // Stock passenger-body dimensions, with a cab-over profile for trucks.
+  const f=truck?Math.min(.79,Math.max(.46,v.l*.22)):(v.l*1.12/3.8-eye[1]),roofF=truck?f-.11:Math.max(.14,v.l*.43/3.8-eye[1]);
+  const u=Math.max(.18,Math.min(.53,(truck?Math.min(v.h,v.eye+.48):v.h)-v.eye));
+  return {eye,W,truck,f,roofF,u,front:eye[1]+f,back:eye[1]-(truck?.70:1.2)};
+ }
+ function make(v){
+  const P=profile(v),{eye,W,truck,f,roofF,u}=P,[ex,ey,ez]=eye,S=[],wheel=[],F=ey+f,T=ey+roofF,B=P.back;
+  const z0=ez-(truck?.39:.34),roof=ez+u,windW=W*.86,topW=W*.73,doorW=W*.94;
+  const body=v.color||'#b4cfd5',body2=body;
+  // Hollow shell: floor, doors, window frames, A/B pillars and roof. No opaque glass
+  // across the windscreen or side windows; scenery remains visible through the openings.
+  box(S,-doorW,doorW,B,F,ez-.96,ez-.89,'#222629');
+  const roofStart=S.length;
+  box(S,-topW,topW,B,T,roof-.035,roof+.012,'#8c9293','#686e71');
+  box(S,-topW,topW,T-.055,T+.015,roof-.052,roof-.02,'#555b5e');
+  box(S,-.08,.08,ey-.17,ey-.04,roof-.052,roof-.034,'#c9ccc5');
+  for(let i=roofStart;i<S.length;i++)S[i].roof=true;
+  for(const s of [-1,1]){
+   let lower=[s*windW,F,z0],upper=[s*topW,T,roof-.03];
+   tube(S,lower,upper,truck?.044:.047,truck?.042:.043,'#62686a',6);
+   tube(S,add(lower,[s*.028,.009,.008]),add(upper,[s*.020,.009,.005]),.021,.017,body2,6);
+   tube(S,[s*topW,B,roof-.03],upper,.032,.032,'#6b7072',6);
+   tube(S,[s*doorW,B,z0-.04],[s*topW,B,roof-.03],.053,.045,'#555a5b',6);
+   // Door card with molded upper sill, lower padded panel, handle, switches and speaker.
+   const A=[[s*doorW,B,z0+.14],[s*doorW,F-.025,z0],[s*(doorW-.045),F-.025,z0-.13],[s*(doorW-.045),B,z0+.025]];
+   const D=A.map(([x,y,z])=>[x,y,ez-.89]);prism(S,A,D,'#353a3d','#505659');
+   box(S,s>0?doorW-.10:-doorW,s>0?doorW:-doorW+.10,B+.13,F-.14,z0-.20,z0-.14,'#3e4447');
+   box(S,s>0?doorW-.08:-doorW+.012,s>0?doorW-.012:-doorW+.08,ey+.04,ey+.16,z0-.06,z0-.028,metal);
+   for(let j=0;j<3;j++)box(S,s>0?doorW-.085:-doorW+.025,s>0?doorW-.025:-doorW+.085,ey-.16+j*.047,ey-.125+j*.047,z0-.139,z0-.127,dark);
+   // Body-coloured mirror stem and a rear-facing glass plane on the outside of each door.
+   let mx=s*(W+.13),my=ey+Math.min(f+.10,truck?.87:1.02),mz=ez-(truck?.16:.21);
+   tube(S,[s*doorW,my+.05,mz-(truck?.18:.09)],[mx,my+.06,mz-(truck?.15:.07)],.023,.030,body,8);
+   panel(S,[mx,my,mz],truck?.23:.27,truck?.32:.15,.075,dark,s<0?'left':'right');
+  }
+  // Real bonnet along the exterior front of passenger body, no painted screen-space hood.
+  if(!truck){
+   let L=v.l*.5,edge=F+.015,z=ez-.46;
+   face(S,[[-W*.94,edge,z],[W*.94,edge,z],[W*.85,L,z-.075],[-W*.85,L,z-.075]],body);
+   for(let s of [-1,1])face(S,[[s*W*.78,edge,z+.012],[s*W*.94,edge,z],[s*W*.85,L,z-.075],[s*W*.72,L,z-.047]],body);
+  }
+  for(let sign of [-1,1]){
+   let a=[sign*W*.69,F+.045,z0-.025],b=[sign*W*.12,F+.075,z0-.008];
+   tube(S,a,b,.009,.009,'#252b2e',6);tube(S,mix(a,b,.28),b,.013,.013,'#292f33',6);
+  }
+  // Dashboard used as a cross-section loft, with a generously curved lip.
+  const rear=ey+Math.min(f*.63,.48),dashFront=F+.01;
+  let bands=Array.from({length:11},(_,i)=>{let x=-doorW+i*doorW*2/10,k=Math.abs(x/doorW),z=z0+.015-.055*k*k;return [[x,dashFront,z-.045],[x,rear+.05,z+.025],[x,rear,z-.01],[x,rear-.025,z-.13],[x,rear+.055,ez-.73],[x,dashFront,ez-.79]]});
+  for(let i=0;i<bands.length-1;i++)for(let j=0;j<bands[i].length-1;j++)face(S,[bands[i][j],bands[i+1][j],bands[i+1][j+1],bands[i][j+1]],['#50575a','#4b5154','#363b3e','#2e3336','#262a2d'][j]);
+  // Instrument binnacle right in front of the driver. The cluster contains two
+  // textured dial faces on 3D discs and independent polygonal needles.
+  const scale=Math.min(1.22,W/.78),r=.087*scale,dy=rear+.007,dz=ez-.247;
+  let binnW=Math.min(W*.90,r*4.7);
+  panel(S,[ex,dy+.024,dz],binnW,r*2.55,.15,'#202427');
+  let g1=gauge(S,ex-r*1.12,dy-.004,dz,r,'rpm'),g2=gauge(S,ex+r*1.12,dy-.004,dz,r,'speed');
+  // Digital gear indicator mounted to the left of the instrument binnacle,
+  // clear of the steering-wheel rim and aligned with the upper half of the dials.
+  const gearX=ex-binnW*.5-r*.80-.015,gearZ=dz+r*.46;
+  box(S,gearX-r*.12,ex-binnW*.43,dy+.035,dy+.075,gearZ-r*.27,gearZ+r*.27,'#252b2e');
+  panel(S,[gearX,dy+.012,gearZ],r*1.46,r*1.12,.052,'#21282b','gear');
+  // Central infotainment/vents and heater panel, recessed in the dash.
+  let cx=truck?ex-.49:-W*.085,cw=Math.min(.30,W*.44),cz=ez-.39;
+  panel(S,[cx,rear-.014,cz],cw,.165,.07,'#171b1d','screen',.10);
+  const vent=(x,y,z,w,h)=>{
+   panel(S,[x,y,z],w,h,.032,'#14191b');
+   for(let j=0;j<4;j++)box(S,x-w*.43,x+w*.43,y-.005,y+.005,z-h*.34+j*h*.22,z-h*.30+j*h*.22,'#697174');
+  };
+  vent(cx-cw*.28,rear+.002,z0+.022,cw*.47,.047);vent(cx+cw*.28,rear+.002,z0+.022,cw*.47,.047);
+  vent(-W*.72,rear+.019,z0-.09,.115,.071);vent(W*.74,rear+.019,z0-.06,.09,.068);
+  panel(S,[cx,rear-.027,cz-.127],cw,.070,.04,'#262b2e');
+  for(let i=-1;i<=1;i++)tube(S,[cx+i*cw*.29,rear-.025,cz-.127],[cx+i*cw*.29,rear-.050,cz-.127],.021,.020,'#626a6e',16);
+  box(S,-W*.79,-W*.27,rear-.034,rear-.029,z0-.37,z0-.363,'#111719');
+  // Seat cushions, tunnel and recessed shift gate.
+  for(let s of [-1,1]){
+   let X=s*W*.49;
+   box(S,X-W*.29,X+W*.29,ey-.58,ey+.10,ez-.67,ez-.57,'#32373b','#474e52');
+   box(S,X-W*.29,X+W*.29,ey-.67,ey-.54,ez-.64,ez-.10,'#373d41');
+   box(S,X-W*.28,X+W*.28,ey-.57,ey+.09,ez-.59,ez-.56,'#4b5255');
+   for(let k of [-1,1])tube(S,[X+k*W*.12,ey-.60,ez-.10],[X+k*W*.12,ey-.60,ez+.005],.009,.009,'#a2abad',8);
+   box(S,X-W*.19,X+W*.19,ey-.66,ey-.52,ez-.025,ez+.12,'#41494c');
+  }
+  // Rear cabin wall, shelf and upholstered rear bench (passenger cars).
+  if(!truck){
+   box(S,-doorW,doorW,B+.005,B+.26,ez-.68,ez-.59,'#3e4549','#4b5356');
+   box(S,-doorW,doorW,B+.01,B+.11,ez-.67,ez-.20,'#444c50');
+   for(let x of [-W*.49,W*.49]){
+    for(let k of [-1,1])tube(S,[x+k*.075,B+.04,ez-.22],[x+k*.075,B+.04,ez-.115],.008,.008,'#8a9698',8);
+    box(S,x-W*.17,x+W*.17,B+.015,B+.14,ez-.13,ez+.015,'#41494c');
+   }
+   box(S,-doorW,doorW,B-.025,B+.018,ez-.89,z0+.05,'#3b4246');
+  }else{
+   box(S,-doorW,doorW,B-.035,B+.015,ez-.9,ez+.05,'#475053');
+   box(S,-doorW,-doorW*.55,B-.035,B+.02,ez+.05,roof-.04,'#5b6265');
+   box(S,doorW*.55,doorW,B-.035,B+.02,ez+.05,roof-.04,'#5b6265');
+   box(S,-doorW,doorW,B-.035,B+.02,roof-.09,roof-.03,'#62696b');
+  }
+  let gx=truck?ex-.35:.075,gy=ey+Math.min(.395,f*.58),gz=ez-(truck?.425:.395);
+  // Flat dark-metal mounting plate with a genuine square aperture and recessed
+  // linkage, not raised plastic trim or a painted fake opening.
+  box(S,gx-.125,gx+.125,ey-.55,gy+.12,ez-.89,gz-.068,'#303639','#424a4d');
+  box(S,gx-.125,gx+.125,ey-.55,gy-.106,gz-.068,gz,'#303639','#424a4d');
+  const plateZ=gz+.012,halfX=.116,halfY=.106,holeX=.052,holeY=.052;
+  const patch=(x0,x1,y0,y1)=>box(S,gx+x0,gx+x1,gy+y0,gy+y1,gz-.068,plateZ,'#353b3e','#51575a');
+  patch(-halfX,-holeX,-halfY,halfY);patch(holeX,halfX,-halfY,halfY);
+  patch(-holeX,holeX,-halfY,-holeY);patch(-holeX,holeX,holeY,halfY);
+  const ring=(r,z)=>[[-r,-r],[r,-r],[r,r],[-r,r]].map(([x,y])=>[gx+x,gy+y,z]);
+  let upper=ring(.052,plateZ+.0005),lower=ring(.045,plateZ-.011);
+  for(let i=0;i<4;i++){let j=(i+1)%4;face(S,[upper[i],upper[j],lower[j],lower[i]],i%2?'#777e80':'#252d30');}
+  // A black recessed well and a metal guide rail at the bottom of the opening.
+  box(S,gx-.045,gx+.045,gy-.045,gy+.045,gz-.067,gz-.063,'#101416');
+  for(let side of [-1,1])tube(S,[gx+side*.040,gy-.039,gz-.037],[gx+side*.040,gy+.039,gz-.037],.0035,.0035,'#90979a',10);
+  // Flush fasteners in the four corners of the steel plate.
+  for(let x of [-.096,.096])for(let y of [-.086,.086]){
+   tube(S,[gx+x,gy+y,plateZ],[gx+x,gy+y,plateZ+.0015],.008,.007,'#272c2e',16);
+   tube(S,[gx+x,gy+y,plateZ+.0015],[gx+x,gy+y,plateZ+.002],.0045,.0045,'#15191c',12);
+   box(S,gx+x-.004,gx+x+.004,gy+y-.0009,gy+y+.0009,plateZ+.0021,plateZ+.0026,'#85898a');
+  }
+  // Three pedals and column/stalks. Pedals are animated even when below the viewport.
+  const wC=[ex,ey+Math.min(.415,f*.64),ez-.31],U=[1,0,0],V=unit([0,.29,1]),D=cross(U,V),R=(truck?.23:.183)*Math.min(1.08,Math.max(.91,W/.78));
+  tube(S,add(wC,[0,.22,-.08]),add(wC,[0,.025,-.015]),.064,.053,'#252b2e');
+  for(let s of [-1,1]){
+   let a=add(wC,[s*.06,.10,-.01]),b=add(wC,[s*(R+.047),.12,.024]);tube(S,a,b,.013,.011,'#22272a');tube(S,mix(a,b,.78),b,.019,.019,'#393e40');
+  }
+  // Rotating wheel (torus with cross-section, spokes and raised horn/airbag hub),
+  // supplied in wheel-local coordinates and later mounted to the true steering column.
+  torus(wheel,[0,0,0],R,.020,rubber,[1,0,0],[0,0,1],44,9);
+  for(let a of [0,Math.PI,Math.PI*1.5]){
+   let d=[Math.cos(a),0,Math.sin(a)];tube(wheel,mul(d,.04),mul(d,R-.008),.035,.023,'#353b3e',8);
+   tube(wheel,mul(d,R*.59),mul(d,R*.82),.023,.020,'#7b8589',8);
+  }
+  tube(wheel,[0,.032,0],[0,-.027,0],R*.31,R*.30,'#292e31',28);
+  tube(wheel,[0,-.027,0],[0,-.031,0],R*.17,R*.17,'#444b4e',20);
+  // Roof-mounted rear-view mirror and its actual mounting stalk.
+  const mx=0,my=ey+(truck?Math.max(.36,roofF+.04):Math.min(.49,f*.62)),mz=roof-(truck?.12:.041);
+  tube(S,[mx,my+.025,roof],[mx,my+.025,mz+.032],.014,.019,'#23282c');
+  panel(S,[mx,my,mz],truck?.29:.265,.078,.034,'#202629','room');
+  return {vehicle:v,P,S,wheel,wC,U,V,D,R,g1,g2,gx,gy,gz,ex,ey,ez};
+ }
+ function dial(rect,max,div,unitName,number,digitalUnit){
+  let [x,y,w,h]=rect;ax.save();ax.translate(x+w/2,y+h/2);ax.fillStyle='#111619';ax.fillRect(-w/2,-h/2,w,h);
+  ax.strokeStyle='#555e63';ax.lineWidth=3;ax.beginPath();ax.arc(0,0,114,0,TAU);ax.stroke();
+  for(let i=0;i<=div*5;i++){let a=(225-270*i/(div*5))*Math.PI/180,major=i%5===0,r=major?91:100;ax.strokeStyle=major?'#e2e8e9':'#8b9699';ax.lineWidth=major?3:1.4;ax.beginPath();ax.moveTo(Math.cos(a)*r,-Math.sin(a)*r);ax.lineTo(Math.cos(a)*109,-Math.sin(a)*109);ax.stroke();
+   if(major){ax.font='600 17px system-ui';ax.textAlign='center';ax.textBaseline='middle';ax.fillStyle='#e0e5e6';ax.fillText(String(Math.round(max*i/(div*5))),Math.cos(a)*75,-Math.sin(a)*75)}
+  }
+  ax.font='12px system-ui';ax.fillStyle='#9ba9ad';ax.textAlign='center';ax.textBaseline='middle';ax.fillText(unitName,0,-35);
+  ax.fillStyle='#070b0d';ax.fillRect(-63,19,126,62);ax.strokeStyle='#3c595e';ax.lineWidth=1.5;ax.strokeRect(-63,19,126,62);
+  ax.fillStyle='#dff9f3';ax.font='bold 40px monospace';ax.fillText(String(number),0,43,116);
+  ax.fillStyle='#a8c3c4';ax.font='14px system-ui';ax.fillText(digitalUnit,0,68);ax.restore();
+ }
+ function mirror(rect,source){
+  let [x,y,w,h]=rect;ax.fillStyle='#303a40';ax.fillRect(x,y,w,h);if(!source.width||!source.height)return;
+  ax.save();ax.translate(x+w,y);ax.scale(-1,1);ax.drawImage(source,0,0,w,h);ax.restore();
+ }
+ function updateAtlas(c,garage=false){
+  let rpm=Math.round(c.omega*radToRPM),speed=Math.hypot(c.v,c.u)*3.6,signedSpeed=(c.v<-.2?'−':'')+Math.round(speed),limit=rpm>32000?64:rpm>16000?32:rpm>8000?16:8,stamp=[garage?'garage':'drive',rpm,limit,c.gear,signedSpeed,c.parking,c.running,garage?0:mirrorTime,garage?0:period].join('/');
+  if(stamp===lastAtlas)return limit;lastAtlas=stamp;atlasRev++;
+  dial(rects.rpm,limit,8,'×1000',rpm,'rpm');dial(rects.speed,180,6,'km/h',signedSpeed,'km/h');
+  // Same single-digit, high-contrast display is used in the cockpit and garage.
+  paintGearIndicator(ax,...rects.gear,c.gear);
+  let [x,y,w,h]=rects.screen;ax.fillStyle='#10191f';ax.fillRect(x,y,w,h);ax.strokeStyle='#3d5359';ax.lineWidth=2;ax.strokeRect(x+6,y+6,w-12,h-12);
+  ax.fillStyle='#a2bdbf';ax.font='18px system-ui';ax.fillText('DRIVE',x+21,y+34);ax.fillStyle='#edf5f4';ax.font='bold 62px system-ui';ax.fillText(String(Math.round(Math.hypot(c.v,c.u)*3.6)),x+21,y+110);
+  ax.font='18px system-ui';ax.fillText('km/h',x+21,y+144);ax.font='bold 62px system-ui';ax.fillStyle='#93e4cc';ax.fillText(c.gear===-1?'R':c.gear===0?'N':String(c.gear),x+350,y+110);ax.font='17px system-ui';ax.fillStyle=c.parking?'#f89a70':'#81949b';ax.fillText(c.parking?'PARKING':'GEAR',x+350,y+143);
+  if(garage){for(let k of ['room','left','right']){let [X,Y,W,H]=rects[k],g=ax.createLinearGradient(0,Y,0,Y+H);g.addColorStop(0,'#667984');g.addColorStop(.53,'#35444e');g.addColorStop(1,'#232f36');ax.fillStyle=g;ax.fillRect(X,Y,W,H);ax.fillStyle='#8c9b9f';ax.fillRect(X,Y+H*.52,W,2);}}
+  else{mirror(rects.room,mirrorCanvas);mirror(rects.left,sideMirrors[0]);mirror(rects.right,sideMirrors[1]);}return limit;
+ }
+ function dynamic(m,c,limit,preview=false){
+  const L=[],{wC,U,V,D,g1,g2,gx,gy,gz,ex,ey,ez}=m,angle=-c.steer*170*Math.PI/180,cs=Math.cos(angle),sn=Math.sin(angle);
+  const transform=([x,y,z])=>add(wC,add(mul(U,x*cs-z*sn),add(mul(V,x*sn+z*cs),mul(D,-y))));
+  for(let q of m.wheel)L.push({...q,p:q.p.map(transform)});
+  function needle(g,value,max){
+   let a=(225-270*clamp(value/max,0,1))*Math.PI/180,A=[Math.cos(a),0,Math.sin(a)],B=[-A[2],0,A[0]],O=[g.x,g.y-.007,g.z];
+   face(L,[add(O,mul(B,.008)),add(O,mul(A,g.r*.92)),add(O,mul(B,-.008)),add(O,mul(A,-.016))],'#ff6d50',null,true);
+   tube(L,add(O,[0,.004,0]),add(O,[0,-.008,0]),.014,.014,'#9ca8aa',12);
+  }
+  needle(g1,c.omega*radToRPM,limit*1000);needle(g2,Math.hypot(c.v,c.u)*3.6,180);
+  let pos={1:[-.27,.16],2:[0,-.16],3:[0,.16],4:[.27,-.16],5:[.27,.16],'-1':[-.27,-.16],0:[0,0]},[px,py]=preview?(pos[c.gear]||pos[0]):animateShift(c,pos,performance.now());
+  changeHandle(L,[gx,gy,gz-.052],px,py);
+  // Handbrake and pedal travel are bound to the physical inputs.
+  let a=[gx-.08,ey-.36,gz+.033],b=[gx-.08,ey-.06,gz+(c.parking?.18:.07)];tube(L,a,b,.022,.022,'#252a2d');tube(L,mix(a,b,.65),b,.032,.032,'#42484b');
+  for(let [i,t] of [[0,c.clutch],[1,c.brake],[2,c.throttle]]){let x=ex+(i-1)*.11,y=ey+.46+.08*clamp(t||0,0,1),z=ez-.79-.035*clamp(t||0,0,1);tube(L,[x,y+.11,z+.18],[x,y,z],.015,.015,'#6c7476');box(L,x-.035,x+.035,y-.014,y+.014,z-.055,z+.04,'#24292c');}
+  return L;
+ }
+ function createGPU(){
+  const gl=canvas.getContext('webgl',{alpha:true,depth:true,antialias:true,premultipliedAlpha:true});if(!gl)return null;
+  function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+  let p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,'attribute vec3 pos;attribute vec3 color;attribute vec2 uv;attribute float lit;uniform vec4 proj;uniform vec2 clipDepth;varying mediump vec3 C;varying mediump vec2 T;varying mediump float L;void main(){gl_Position=vec4(pos.x*proj.x+pos.z*proj.z,pos.y*proj.y+pos.z*proj.w,clipDepth.x*pos.z+clipDepth.y,pos.z);C=color;T=uv;L=lit;}'));
+  gl.attachShader(p,shader(gl.FRAGMENT_SHADER,'precision mediump float;varying mediump vec3 C;varying mediump vec2 T;varying mediump float L;uniform sampler2D tex;uniform vec3 ambient;void main(){vec3 c=T.x<0.0?C:texture2D(tex,T).rgb;gl_FragColor=vec4(c*mix(ambient,vec3(1.0),L),1.0);}'));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  let buf=gl.createBuffer(),tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  return {gl,p,buf,tex,rev:-1,attrs:['pos','color','uv','lit'].map(n=>gl.getAttribLocation(p,n)),proj:gl.getUniformLocation(p,'proj'),clipDepth:gl.getUniformLocation(p,'clipDepth'),ambient:gl.getUniformLocation(p,'ambient')};
+ }
+ function view(m,point){
+  const [x,z,y]=sub(point,m.P.eye),a=-.035; // x right, y up, z forward
+  return [x,y*Math.cos(a)-z*Math.sin(a),z*Math.cos(a)+y*Math.sin(a)];
+ }
+ function render(c){
+  if(!model||model.vehicle!==vehicle){model=make(vehicle);lastAtlas='';}
+  const limit=updateAtlas(c),faces=[...model.S,...dynamic(model,c,limit)];
+  const cam=cameraFor(c,false),f=cam.f,ox=cam.ox,oy=cam.oy;
+  const ambient=[[1.03,1.04,1.04],[.85,.70,.62],[.43,.48,.60],[.72,.74,.87]][period]||[1,1,1];
+  return paint(faces,point=>view(model,point),{f,ox,oy,near:.04,far:20},{ctx,w:viewW,h:viewH,dpr},ambient);
+ }
+ function paint(faces,toCamera,projection,target,ambient){
+  const {f,ox,oy,near,far}=projection,{ctx, w:viewW,h:viewH,dpr}=target;
+  if(!gpu&&!failed)try{gpu=createGPU();failed=!gpu}catch(e){failed=true;console.warn('3D cabin WebGL fallback',e)}
+  if(gpu&&!gpu.gl.isContextLost()){
+   const {gl,p,buf,tex,attrs}=gpu,W=Math.max(1,Math.round(viewW*Math.min(dpr,1.5))),H=Math.max(1,Math.round(viewH*Math.min(dpr,1.5)));
+   if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
+   const data=[];
+   for(let q of faces){let pts=q.p.map(v=>toCamera(v));for(let i=1;i<pts.length-1;i++)for(let j of [0,i,i+1])data.push(...pts[j],...q.col,...(q.uv?q.uv[j]:[-1,-1]),q.emit?1:0);}
+   gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);
+   for(let i=0;i<4;i++){gl.enableVertexAttribArray(attrs[i]);gl.vertexAttribPointer(attrs[i],[3,3,2,1][i],gl.FLOAT,false,36,[0,12,24,32][i]);}
+   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);if(gpu.rev!==atlasRev){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);gpu.rev=atlasRev;}
+   gl.uniform4f(gpu.proj,2*f/viewW,2*f/viewH,2*ox/viewW-1,1-2*oy/viewH);gl.uniform2f(gpu.clipDepth,(far+near)/(far-near),-2*far*near/(far-near));gl.uniform3fv(gpu.ambient,ambient);gl.drawArrays(gl.TRIANGLES,0,data.length/9);
+   ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(canvas,0,0,viewW,viewH);ctx.restore();return true;
+  }
+  // CPU fallback: depth-tested rasterisation of the same triangles (not a
+  // screen-aligned cockpit). Interpolate UVs in reciprocal depth for the dials/mirrors.
+  const scale=Math.min(1,820/viewW,510/viewH),W=Math.max(1,Math.round(viewW*scale)),H=Math.max(1,Math.round(viewH*scale)),sx=W/viewW,sy=H/viewH;
+  if(!cpuTarget||cpuTarget.w!==W||cpuTarget.h!==H){
+   let cv=document.createElement('canvas');cv.width=W;cv.height=H;let g=cv.getContext('2d');cpuTarget={cv,g,w:W,h:H,pixels:g.createImageData(W,H),depth:new Float32Array(W*H)};
+  }
+  const {cv,g,pixels,depth}=cpuTarget,rgba=pixels.data;rgba.fill(0);depth.fill(0);
+  if(cpuAtlasRev!==atlasRev){cpuAtlas=ax.getImageData(0,0,atlas.width,atlas.height).data;cpuAtlasRev=atlasRev;}
+  function tri(a,b,c,q){
+   let den=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y);if(Math.abs(den)<1e-7)return;
+   let minx=Math.max(0,Math.ceil(Math.min(a.x,b.x,c.x)-.5)),maxx=Math.min(W-1,Math.floor(Math.max(a.x,b.x,c.x)-.5)),miny=Math.max(0,Math.ceil(Math.min(a.y,b.y,c.y)-.5)),maxy=Math.min(H-1,Math.floor(Math.max(a.y,b.y,c.y)-.5));
+   if(minx>maxx||miny>maxy)return;let axx=(b.y-c.y)/den,ayy=(c.x-b.x)/den,bxx=(c.y-a.y)/den,byy=(a.x-c.x)/den;
+   let col=q.col.map((v,i)=>Math.round(255*clamp(v*(q.emit?1:ambient[i]),0,1))),tex=q.uv;
+   for(let y=miny;y<=maxy;y++){let A=axx*(minx+.5-c.x)+ayy*(y+.5-c.y),B=bxx*(minx+.5-c.x)+byy*(y+.5-c.y);
+    for(let x=minx,i=y*W+x;x<=maxx;x++,i++,A+=axx,B+=bxx){let C=1-A-B;if(A< -1e-6||B< -1e-6||C< -1e-6)continue;
+     const d=A*a.d+B*b.d+C*c.d;if(d<=depth[i])continue;depth[i]=d;let j=i*4;
+     if(tex){let u=(A*a.u+B*b.u+C*c.u)/d,v=(A*a.v+B*b.v+C*c.v)/d,k=(clamp(Math.floor(u*atlas.width),0,atlas.width-1)+clamp(Math.floor(v*atlas.height),0,atlas.height-1)*atlas.width)*4;rgba[j]=cpuAtlas[k];rgba[j+1]=cpuAtlas[k+1];rgba[j+2]=cpuAtlas[k+2];}
+     else{rgba[j]=col[0];rgba[j+1]=col[1];rgba[j+2]=col[2];}rgba[j+3]=255;
+    }
+   }
+  }
+  for(let q of faces){let p=q.p.map((v,i)=>({p:toCamera(v),uv:q.uv?.[i]})),out=[];
+   for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length],A=a.p[2]>=near,B=b.p[2]>=near;if(A)out.push(a);if(A!==B){let t=(near-a.p[2])/(b.p[2]-a.p[2]);out.push({p:mix(a.p,b.p,t),uv:a.uv&&mix(a.uv,b.uv,t)})}}
+   if(out.length<3||out.every(v=>v.p[2]>far))continue;
+   let s=out.map(v=>({x:(ox+f*v.p[0]/v.p[2])*sx,y:(oy-f*v.p[1]/v.p[2])*sy,d:1/v.p[2],u:(v.uv?.[0]||0)/v.p[2],v:(v.uv?.[1]||0)/v.p[2]}));
+   for(let i=1;i<s.length-1;i++)tri(s[0],s[i],s[i+1],q);
+  }
+  g.putImageData(pixels,0,0);ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(cv,0,0,viewW,viewH);ctx.restore();return true;
+ }
+ // Garage inspection is intentionally independent of the drive-world camera,
+ // physics pose, local map, and live control animation.
+ const garageMeshes=new WeakMap();
+ const parked={x:0,y:0,h:0,a:0,trailerA:0,roll:0,bank:0,steer:0,v:0,u:0,gear:0,omega:0,parking:true,running:false,brake:0,clutch:0,throttle:0};
+ const dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0);
+ function boundsOf(faces){
+  let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+  for(let q of faces)for(let p of q.p)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],p[i]);hi[i]=Math.max(hi[i],p[i]);}
+  return {lo,hi,m:lo.map((v,i)=>(v+hi[i])/2),extent:hi.map((v,i)=>v-lo[i])};
+ }
+ function studio(b,ground){
+  const L=[],span=Math.max(2.2,...b.extent)*1.65,step=span>13?2:span>6?1:.5,x=b.m[0],y=b.m[1],z=ground;
+  // Infinite-looking inspection stage; the depth-tested grid remains below the model.
+  face(L,[[x-span,y-span,z],[x+span,y-span,z],[x+span,y+span,z],[x-span,y+span,z]],'#303c44');
+  let w=step*.008;
+  for(let k=-Math.floor(span/step);k<=Math.floor(span/step);k++){
+   let t=k*step,c=k===0?'#637983':'#43535d';
+   face(L,[[x+t-w,y-span,z+.002],[x+t+w,y-span,z+.002],[x+t+w,y+span,z+.002],[x+t-w,y+span,z+.002]],c);
+   face(L,[[x-span,y+t-w,z+.003],[x+span,y+t-w,z+.003],[x+span,y+t+w,z+.003],[x-span,y+t+w,z+.003]],c);
+  }
+  // Panel-shaped contact shadow underneath the model; no false floating solid plane.
+  const rx=b.extent[0]*.52,ry=b.extent[1]*.49;
+  let ring=Array.from({length:40},(_,i)=>[x+rx*Math.cos(i*TAU/40),y+ry*Math.sin(i*TAU/40),z+.005]);
+  face(L,ring,'#222b31');return L;
+ }
+ function meshFor(v){
+  let g=garageMeshes.get(v);if(g)return g;
+  const outside=[];
+  drawExternalVehicle({...parked},{trailerOnly:false},{vehicle:v,steerLock:0,face:(p,col)=>{
+   if(p.length>=3&&p.every(q=>[q.x,q.y,q.h].every(Number.isFinite)))face(outside,p.map(q=>[q.x,-q.y,q.h]),col);
+  }});
+  const inside=make(v),cut=inside.S.filter(q=>!q.roof),controls=dynamic(inside,parked,8,true);
+  const outerBounds=boundsOf(outside),innerBounds=boundsOf([...cut,...controls]);
+  g={outside,inside,cut,outerBounds,innerBounds,outerStudio:studio(outerBounds,outerBounds.lo[2]-.026),innerStudio:studio(innerBounds,innerBounds.lo[2]-.045)};
+  garageMeshes.set(v,g);return g;
+ }
+ function cameraBasis(yaw,pitch){
+  const forward=[Math.sin(yaw)*Math.cos(pitch),Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch)],right=[Math.cos(yaw),-Math.sin(yaw),0],up=cross(right,forward);
+  return {forward,right,up};
+ }
+ function orbitCamera(b,yaw,pitch,zoom,w,h,f){
+  const basis=cameraBasis(yaw+Math.PI,-pitch),{forward,right,up}=basis;
+  // Fit every corner of the current mesh bounds at zoom=1. This also
+  // encompasses the full articulated trailer from the sides and above.
+  let distance=.6;
+  for(let x of [b.lo[0],b.hi[0]])for(let y of [b.lo[1],b.hi[1]])for(let z of [b.lo[2],b.hi[2]]){
+   let d=sub([x,y,z],b.m),dz=dot(d,forward);
+   distance=Math.max(distance,Math.abs(dot(d,right))*f/(w*.46)-dz,Math.abs(dot(d,up))*f/(h*.45)-dz);
+  }
+  distance=Math.max(distance/zoom,Math.max(...b.extent)*.32);
+  return {...basis,eye:sub(b.m,mul(forward,distance)),distance};
+ }
+ function renderGarage(target,v,s,c){
+  const g=meshFor(v),{w,h,ctx,dpr}=target;
+  if(!(w>0&&h>0))return false;
+  let faces,cam,f,near,far,ox=w/2,oy=h/2;
+  if(s.mode==='exterior'){
+   f=h/(2*Math.tan(Math.PI*42/360));cam=orbitCamera(g.outerBounds,s.yaw,s.pitch,s.zoom,w,h,f);
+   near=Math.max(.07,cam.distance*.012);far=Math.max(100,cam.distance+Math.max(...g.outerBounds.extent)*5);
+   faces=[...g.outerStudio,...g.outside];
+  }else{
+   let display=c||parked,limit=updateAtlas(display,true),moving=dynamic(g.inside,display,limit,true);
+   if(s.mode==='cutaway'){
+    f=h/(2*Math.tan(Math.PI*42/360));cam=orbitCamera(g.innerBounds,s.yaw,s.pitch,s.zoom,w,h,f);
+    near=.04;far=100;faces=[...g.innerStudio,...g.cut,...moving];
+   }else{
+    let eye=[...g.inside.P.eye];if(s.seat==='passenger')eye[0]=-eye[0];if(s.feet||s.detail==='feet'){eye[2]-=.37;eye[1]-=.10;}
+    f=w/(2*Math.tan(Math.PI*112/360))*s.zoom;cam={...cameraBasis(s.yaw,s.pitch),eye};near=.04;far=100;
+    faces=[...g.outerStudio,...g.inside.S,...moving];
+   }
+  }
+  const toCamera=point=>{let p=sub(point,cam.eye);return [dot(p,cam.right),dot(p,cam.up),dot(p,cam.forward)]};
+  ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);let bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#26343e');bg.addColorStop(.60,'#18242d');bg.addColorStop(1,'#111b23');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);ctx.restore();
+  return paint(faces,toCamera,{f,ox,oy,near,far},target,[1.04,1.05,1.06]);
+ }
+
+ return {render,renderGarage};
+})();
+
 function drawCockpit(c){
  if(rearView)return;
- drawCabin(c);
- drawDriverControls(c);
-}
-function drawCabin(c){let w=viewW,h=viewH;ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);
- // Symmetric body geometry in body-local coordinates; the driver is right of its center.
- const bodyCenter=.38, bodyWidth=.72, left=bodyCenter-bodyWidth/2, right=bodyCenter+bodyWidth/2;
- ctx.save();ctx.scale(w,h);
- function trim(points,fill,stroke,width=.002){ctx.beginPath();ctx.moveTo(...points[0]);for(let pt of points.slice(1))ctx.lineTo(...pt);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
- ctx.save();ctx.translate(left,0);ctx.scale(bodyWidth,1);
- ctx.beginPath();ctx.moveTo(.08,.86);ctx.quadraticCurveTo(.18,.75,.5,.75);ctx.quadraticCurveTo(.82,.75,.92,.86);ctx.lineTo(1,1);ctx.lineTo(0,1);ctx.closePath();ctx.fillStyle='#b1c6ca';ctx.fill();if(shadeLevel)hoodLight(c);
- let roof=ctx.createLinearGradient(0,0,0,.09);roof.addColorStop(0,'#333a3d');roof.addColorStop(1,'#747b7d');
- trim([[0,0],[1,0],[1,.09],[.84,.045],[.16,.045],[0,.09]],roof,'#252c30');
- if(shadeLevel&&period){ctx.save();ctx.globalAlpha*=shadeLevel;ctx.fillStyle=['','#66372948','#030e21a0','#19163166'][period];ctx.fill();ctx.restore();}
- ctx.restore();
- // Side glass uses the same body-local geometry on both sides. Perspective makes the near door wider.
- for(let i=0;i<2;i++){ctx.save();let edge=i?right:left, outer=i?1:0, pillarTop=i?right-.075:left+.075, pillarBottom=i?right-.012:left+.012;
- trim([[outer,.065],[pillarTop,.045],[pillarBottom,.78],[outer,.83]],'rgba(116,169,184,.09)');
- let pillar=ctx.createLinearGradient(pillarTop-.02,0,pillarTop+.02,0);pillar.addColorStop(0,'#252d31');pillar.addColorStop(.5,'#858b8b');pillar.addColorStop(1,'#41494c');
- trim([[pillarTop-.012,.035],[pillarTop+.012,.035],[pillarBottom+.015,.82],[pillarBottom-.015,.82]],pillar,'#20282c');
- if(shadeLevel){
-  const grad=ctx.createLinearGradient(0,.035,0,.82);
-  grad.addColorStop(0,'#080e197d');grad.addColorStop(.33,['#b6dfed23','#db9d7c32','#080e1980','#9eaacf29'][period]);grad.addColorStop(1,'#080e1999');
-  ctx.save();ctx.globalAlpha*=shadeLevel;ctx.fillStyle=grad;ctx.fill();ctx.restore();
- }
- let door=ctx.createLinearGradient(0,.78,0,1);door.addColorStop(0,'#485258');door.addColorStop(.3,'#252f35');door.addColorStop(1,'#161e23');
- trim([[outer,.78],[pillarBottom,.79],[edge,1],[outer,1]],door,'#11191e');
- let mid=(outer+pillarBottom)/2, span=Math.abs(outer-pillarBottom);trim([[mid-span*.23,.85],[mid+span*.23,.85],[mid+span*.23,.875],[mid-span*.23,.875]],'#a0aaad','#20282c');ctx.restore();}
- let dash=ctx.createLinearGradient(0,.81,0,1);dash.addColorStop(0,'#313f46');dash.addColorStop(.35,'#172128');dash.addColorStop(1,'#0f151a');
- ctx.beginPath();ctx.moveTo(left,.88);ctx.quadraticCurveTo(bodyCenter,.76,right,.88);ctx.lineTo(right,1);ctx.lineTo(left,1);ctx.closePath();ctx.fillStyle=dash;ctx.fill();
- for(let x of [bodyCenter-.20,bodyCenter+.20]){trim([[x-.028,.85],[x+.028,.85],[x+.028,.88],[x-.028,.88]],'#10181d','#647077');}
- trim([[bodyCenter-.008,.032],[bodyCenter+.008,.032],[bodyCenter+.008,.064],[bodyCenter-.008,.064]],'#333b40');
- function mirrorImage(cv,x,y,ww,hh){ctx.beginPath();ctx.roundRect(x,y,ww,hh,.012);ctx.fillStyle='#151e23';ctx.fill();ctx.strokeStyle='#657078';ctx.lineWidth=.003;ctx.stroke();ctx.save();ctx.beginPath();ctx.roundRect(x+.005,y+.007,ww-.01,hh-.014,.008);ctx.clip();ctx.translate(x+ww-.005,y+.007);ctx.scale(-1,1);ctx.drawImage(cv,0,0,ww-.01,hh-.014);ctx.restore();}
- mirrorImage(mirrorCanvas,bodyCenter-.12,.06,.24,.09);
- if(vehicle.semi){mirrorImage(sideMirrors[0],.008,.55,.156,.17);mirrorImage(sideMirrors[1],.836,.55,.156,.17);}
- else{mirrorImage(sideMirrors[0],.008,.58,.105,.10);mirrorImage(sideMirrors[1],.84,.58,.145,.12);}
- ctx.restore();
- if(vehicle.art?.naturalWidth){const sz=h*.12;ctx.drawImage(vehicle.art,w*.735,h*.85,sz*.95,sz)}
- ctx.restore();
+ cabin3D.render(c);
 }
 // Draw live controls after the world and its stationary-frame cache. Both
 // views use the same dimensions, steering angle and shifter animation.
@@ -7671,15 +8098,23 @@ function drawDriverControls(c,chase=0){
  // Recessed console, brushed metal gate and raised shift knob.
  let pos={1:[-.27,.16],2:[0,-.16],3:[0,.16],4:[.27,-.16],5:[.27,.16],'-1':[-.27,-.16],0:[0,0]},[px,py]=animateShift(c,pos,performance.now());
  function plate(x,y,ww,hh,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,ww,hh,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.009;ctx.stroke();}}
- let metal=ctx.createLinearGradient(0,-.34,0,.46);metal.addColorStop(0,'#87959c');metal.addColorStop(.15,'#39464e');metal.addColorStop(.8,'#202a30');metal.addColorStop(1,'#68777f');
- plate(-.49,-.34,.98,.79,.12,'#0a1014','#46545c');plate(-.46,-.31,.92,.73,.10,metal,'#89969c');plate(-.425,-.275,.85,.66,.075,'#151e24','#10171b');
+ let metal=ctx.createLinearGradient(-.46,-.31,.46,.42);metal.addColorStop(0,'#62686a');metal.addColorStop(.37,'#43494c');metal.addColorStop(1,'#32383b');
+ plate(-.49,-.34,.98,.79,.055,'#101416','#3f484b');plate(-.46,-.31,.92,.73,.034,metal,'#81898b');plate(-.34,-.225,.68,.45,.018,'#101416','#767d80');
+ for(let x of [-.39,.39])for(let y of [-.25,.36]){ctx.fillStyle='#202629';ctx.beginPath();ctx.arc(x,y,.022,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#858b8e';ctx.lineWidth=.007;ctx.beginPath();ctx.moveTo(x-.011,y);ctx.lineTo(x+.011,y);ctx.stroke();}
  ctx.lineCap='round';ctx.lineJoin='round';function gate(){ctx.beginPath();ctx.moveTo(-.27,0);ctx.lineTo(.27,0);for(let x of [-.27,0,.27]){ctx.moveTo(x,-.16);ctx.lineTo(x,.16);}}
  gate();ctx.strokeStyle='#69767e';ctx.lineWidth=.075;ctx.stroke();gate();ctx.strokeStyle='#080d11';ctx.lineWidth=.051;ctx.stroke();
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 '+Math.max(10,u*.085)+'px system-ui'; // use pixel coordinates for text, avoiding invalid subpixel CSS font sizes
  ctx.save();ctx.scale(1/u,1/u);for(let [g,[x,y]] of Object.entries(pos)){if(g==='0')continue;ctx.fillStyle=+g===c.gear?'#7aefda':'#d3dce0';ctx.fillText(g==='-1'?'R':g,x*u,(y+(y<0?-.072:.072))*u);}ctx.restore();
  // Short shaft, with shadow and metallic highlight.
- ctx.strokeStyle='#080c10';ctx.lineWidth=.075;ctx.beginPath();ctx.moveTo(.018,.018);ctx.lineTo(px+.018,py+.018);ctx.stroke();let shaft=ctx.createLinearGradient(px-.04,0,px+.04,0);shaft.addColorStop(0,'#56636b');shaft.addColorStop(.45,'#e1e7e9');shaft.addColorStop(1,'#77858c');ctx.strokeStyle=shaft;ctx.lineWidth=.047;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(px,py);ctx.stroke();
- let knob=ctx.createRadialGradient(px-.033,py-.04,.008,px,py,.095);knob.addColorStop(0,'#687780');knob.addColorStop(.55,'#303c44');knob.addColorStop(1,'#10171c');ctx.beginPath();ctx.arc(px,py,.095,0,Math.PI*2);ctx.fillStyle=knob;ctx.fill();ctx.strokeStyle='#84929a';ctx.lineWidth=.009;ctx.stroke();ctx.save();ctx.scale(1/u,1/u);ctx.font='bold '+Math.max(10,u*.105)+'px system-ui';ctx.fillStyle='#f4f7f8';ctx.fillText(c.gear===0?'N':c.gear===-1?'R':String(c.gear),px*u,py*u);ctx.restore();ctx.restore();}
+ const tipX=px*1.10,tipY=py-.16;
+ ctx.strokeStyle='#080c10';ctx.lineWidth=.085;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(tipX,tipY);ctx.stroke();
+ let shaft=ctx.createLinearGradient(tipX-.042,0,tipX+.042,0);shaft.addColorStop(0,'#4b5356');shaft.addColorStop(.40,'#e1e3de');shaft.addColorStop(.68,'#a5aaa9');shaft.addColorStop(1,'#545c5f');ctx.strokeStyle=shaft;ctx.lineWidth=.060;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(tipX,tipY);ctx.stroke();
+ ctx.save();ctx.translate(tipX,tipY);let knob=ctx.createRadialGradient(-.03,-.18,.012,0,-.10,.21);knob.addColorStop(0,'#4c5052');knob.addColorStop(.46,'#282c2e');knob.addColorStop(1,'#111517');
+ ctx.beginPath();ctx.moveTo(-.052,0);ctx.bezierCurveTo(-.071,-.035,-.084,-.11,-.084,-.145);ctx.bezierCurveTo(-.084,-.257,.084,-.257,.084,-.145);ctx.bezierCurveTo(.084,-.11,.071,-.035,.052,0);ctx.quadraticCurveTo(0,.018,-.052,0);ctx.closePath();ctx.fillStyle=knob;ctx.fill();ctx.strokeStyle='#41484b';ctx.lineWidth=.006;ctx.stroke();
+ ctx.scale(1/u,1/u);ctx.font='bold '+Math.max(10,u*.095)+'px system-ui';ctx.fillStyle='#f4f7f8';ctx.fillText(c.gear===0?'N':c.gear===-1?'R':String(c.gear),0,-.105*u);ctx.restore();ctx.restore();}
+ // The chase view has no physical dashboard: place the matching gear readout
+ // to the upper left of the tachometer, clear of the illustrated shift lever.
+ {const gh=Math.max(28,Math.min(h*.10,w*.064)),gw=gh*1.35;paintGearIndicator(ctx,Math.max(6,w*.39-meterW*.5-gw-7),h-meterH-gh-11,gw,gh,c.gear);}
  let x=w*.50,y=h*.975,R=Math.min(w*.115,h*.205);ctx.save();ctx.translate(x,y);ctx.rotate(c.steer*170*Math.PI/180);ctx.lineWidth=R*.18;ctx.strokeStyle='#11191e';ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.stroke();ctx.lineWidth=R*.10;ctx.strokeStyle='#65757d';ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.stroke();
  if(shadeLevel&&R>0){
   const grip=ctx.createRadialGradient(0,0,R*.91,0,0,R*1.09);
@@ -7696,8 +8131,8 @@ function drawWorld(){checkRenderRetry();if(!viewFlight){drawSelectedView();retur
  function overlay(draw,alpha){if(alpha<=0)return;if(flightCanvas.width!==world.width||flightCanvas.height!==world.height){flightCanvas.width=world.width;flightCanvas.height=world.height;}let old=ctx;try{ctx=flightCanvas.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,flightCanvas.width,flightCanvas.height);draw();}finally{ctx=old;}ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=alpha;ctx.drawImage(flightCanvas,0,0);ctx.restore();}
  const cabin=clamp((first-.65)/.35,0,1);
  if(f.from==='first'&&f.to==='chase'){
-  if(cabin>0)overlay(()=>drawCabin(c),cabin);
-  drawDriverControls(c,1-cabin);
+  if(cabin>0)overlay(()=>cabin3D.render(c),cabin);
+  overlay(()=>drawDriverControls(c,1),1-cabin);
  }else if(f.from==='chase'&&f.to==='top'){
   overlay(()=>drawDriverControls(c,1),clamp(1-top/.4,0,1));
  }else if(cabin>0)overlay(()=>drawCockpit(c),cabin);
@@ -10613,20 +11048,92 @@ $('garage_drive').onchange=e=>{garageDraft.drive=e.target.value;garageDrivePrevi
 function garageRefresh(){garageDrivePreview();for(let [k] of garageSpecs){$('garage_'+k).value=garageDraft[k];$('garageVal_'+k).textContent=garageFormat(k,garageDraft[k]);}garageSummary();}
 for(let [k,label,lo,hi,step,unit,hint] of garageSpecs){let el=document.createElement('div');el.className='garageField';let group=['cc','tune','finalDrive','brake'].includes(k)?$('garageEngineFields'):$('garageChassisFields');el.innerHTML=`<label for="garage_${k}">${label}<output id="garageVal_${k}" for="garage_${k}"></output></label><input type="range" id="garage_${k}" min="${lo}" max="${hi}" step="${step}"><small>${hint}</small>`;group.append(el);$('garage_'+k).oninput=e=>{garageDraft[k]=Number(e.target.value);$('garageVal_'+k).textContent=garageFormat(k,garageDraft[k]);garageSummary();};}
 function garageCurrent(){let p=garageConfig;$('garageCurrent').textContent=`モデル：${p.mass} kg / ${p.cc} cc / 5速MT / ${driveNames[p.drive]} / 前輪×${p.frontGrip.toFixed(2)}・後輪×${p.rearGrip.toFixed(2)}`;}
+const garageViewer=(()=>{
+ const cv=$('garageModelCanvas'),g=cv.getContext('2d'),select=$('garageViewerSelect'),seat=$('garageSeat'),look=$('garageLook'),zoomInput=$('garageViewZoom'),buttons=[...document.querySelectorAll('[data-garage-view]')];
+ let subject=null,state=null,opened=false,pending=0,pointers=new Map(),failed=false;
+ const defaults=mode=>({mode,yaw:mode==='interior'?0:mode==='cutaway'?2.32:.6,pitch:mode==='interior'?-.08:mode==='cutaway'?.93:.36,zoom:1,seat:'driver',detail:'front',feet:false});
+ function visible(){return opened&&settingsPaused&&activeSettingsTab==='garage'&&!garageDialog.hidden&&!$('settingsScreen').hidden;}
+ function sync(){
+  if(!state||!subject)return;
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.garageView===state.mode));
+  $('garageSeatTools').hidden=state.mode!=='interior';seat.value=state.seat;look.value=state.detail;
+  zoomInput.value=state.zoom;$('garageZoomValue').textContent=Math.round(state.zoom*100)+'%';
+  $('garageViewerVehicle').textContent=subject.name+'　'+(subject.semi?'全長 約15.15':('全長 '+subject.l.toFixed(2)))+' m　幅 '+subject.w.toFixed(2)+' m'+(subject!==vehicle?'　・閲覧のみ':'');
+  $('garageViewTag').textContent=state.mode==='exterior'?'外装 / 360°':state.mode==='cutaway'?'内装全体 / ルーフ非表示':state.seat==='driver'?'運転席 / 見回し':'助手席 / 見回し';
+  $('garageViewHint').textContent=state.mode==='interior'?'ドラッグで見回し　ホイールで拡大・縮小':'ドラッグで回転　ホイールで拡大・縮小';
+ }
+ function draw(){
+  pending=0;if(!visible()||!subject||!state)return;
+  let rect=cv.getBoundingClientRect(),w=rect.width,h=rect.height,dpr=Math.min(devicePixelRatio||1,1.5);if(w<2||h<2)return;
+  let W=Math.round(w*dpr),H=Math.round(h*dpr);if(cv.width!==W)cv.width=W;if(cv.height!==H)cv.height=H;
+  try{
+   // For the active car show its actual paused controls; other cars are neutral and parked.
+   cabin3D.renderGarage({ctx:g,w,h,dpr},subject,state,subject===vehicle?car:null);
+   $('garageViewMessage').hidden=true;failed=false;
+  }catch(e){if(!failed)console.warn('Garage 3D preview:',e);failed=true;$('garageViewMessage').textContent='3D車両を描画できなかった';$('garageViewMessage').hidden=false;}
+ }
+ function request(){if(visible()&&!pending)pending=requestAnimationFrame(draw);}
+ function showMode(mode){state=defaults(mode);sync();request();}
+ function setZoom(z){state.zoom=clamp(z,.65,2.5);sync();request();}
+ function setLook(name){
+  state.detail=name;state.feet=name==='feet';let poses={front:[0,-.08,1],dash:[0,-.45,1.22],feet:[0,-.76,1.07],left:[-Math.PI/2,-.06,1],right:[Math.PI/2,-.06,1],rear:[Math.PI,-.1,1]};
+  if(name==='feet'&&state.seat==='passenger'){state.seat='driver';}
+  [state.yaw,state.pitch,state.zoom]=poses[name]||poses.front;sync();request();
+ }
+ function drag(dx,dy){
+  if(!state)return;
+  state.detail='custom';
+  if(state.mode==='interior'){
+   state.yaw+=dx*.007;state.pitch=clamp(state.pitch-dy*.007,-1.48,1.48);
+   const old=look.querySelector('option[value=custom]');if(!old){let opt=document.createElement('option');opt.value='custom';opt.textContent='自由視点';look.append(opt);}
+  }else{state.yaw-=dx*.008;state.pitch=clamp(state.pitch+dy*.006,-.18,1.51);}
+  state.yaw=Math.atan2(Math.sin(state.yaw),Math.cos(state.yaw));sync();request();
+ }
+ function open(){
+  opened=true;subject=vehicle;select.replaceChildren();
+  for(const v of fleet){let opt=document.createElement('option');opt.value=v.id;opt.textContent=v.name+(v===vehicle?'（走行車両）':'');select.append(opt);}
+  select.value=subject.id;state=defaults('exterior');sync();request();
+ }
+ function close(){opened=false;for(let id of pointers.keys())if(cv.hasPointerCapture(id))cv.releasePointerCapture(id);pointers.clear();cv.classList.remove('dragging');if(pending){cancelAnimationFrame(pending);pending=0;}}
+ select.onchange=()=>{subject=fleet.find(v=>v.id===select.value)||vehicle;state=defaults(state.mode);sync();request();};
+ for(const b of buttons)b.onclick=()=>showMode(b.dataset.garageView);
+ seat.onchange=()=>{state.seat=seat.value;setLook('front');};
+ look.onchange=()=>{if(look.value!=='custom')setLook(look.value);};
+ $('garageViewReset').onclick=()=>showMode(state.mode);
+ zoomInput.oninput=()=>setZoom(Number(zoomInput.value));
+ cv.addEventListener('wheel',e=>{if(!opened||!state)return;e.preventDefault();setZoom(state.zoom*Math.exp(-e.deltaY*(e.deltaMode===1?.035:.0015)));},{passive:false});
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;cv.focus({preventScroll:true});cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);cv.classList.add('dragging');});
+ cv.addEventListener('pointermove',e=>{
+  let old=pointers.get(e.pointerId);if(!old||!state)return;
+  let next=[e.clientX,e.clientY],other=[...pointers].find(([id])=>id!==e.pointerId);
+  pointers.set(e.pointerId,next);
+  if(other){let p=other[1],a=Math.hypot(old[0]-p[0],old[1]-p[1]),b=Math.hypot(next[0]-p[0],next[1]-p[1]);if(a>5&&b>5)setZoom(state.zoom*b/a);}
+  else drag(next[0]-old[0],next[1]-old[1]);
+ });
+ function release(e){pointers.delete(e.pointerId);if(!pointers.size)cv.classList.remove('dragging');}
+ cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);cv.addEventListener('lostpointercapture',release);
+ cv.addEventListener('keydown',e=>{
+  if(!state)return;let move={ArrowLeft:[-21,0],ArrowRight:[21,0],ArrowUp:[0,-21],ArrowDown:[0,21]}[e.key];
+  if(move){e.preventDefault();drag(...move);}else if(['+','=','-','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home')showMode(state.mode);else setZoom(state.zoom*(e.key==='-'?.9:1.1));}
+ });
+ new ResizeObserver(request).observe(cv);
+ return {open,close};
+})();
+
 function settingsTab(tab){
  if(!settingsPaused||mapLoading)return;
  const titles={map:'地図・コース',controls:'操作・クラッチ',road:'路面・表示・音声',garage:'ガレージ',help:'操作説明'};
  if(!(tab in titles))return;
- if(activeSettingsTab==='garage'&&tab!=='garage')garageDraft={...garageConfig};
+ if(activeSettingsTab==='garage'&&tab!=='garage'){garageDraft={...garageConfig};garageViewer.close();}
  if(tab==="road")landInfo();activeSettingsTab=tab;for(let el of document.querySelectorAll('.settingsPage'))el.hidden=el.id!=='settings-'+tab;
  for(let b of document.querySelectorAll('[data-settings-tab]')){let selected=b.dataset.settingsTab===tab;b.classList.toggle('active',selected);b.setAttribute('aria-current',selected?'page':'false');}
  $('settingsTitle').textContent=titles[tab];
 
- if(tab==='garage'){let blocked=Math.hypot(car.v,car.u)>.14;$('garageBlocked').hidden=!blocked;garageDialog.hidden=blocked;if(!blocked){garageDraft={...garageConfig};garageRefresh();}}
+ if(tab==='garage'){let blocked=Math.hypot(car.v,car.u)>.14;$('garageBlocked').hidden=!blocked;garageDialog.hidden=blocked;if(!blocked){garageDraft={...garageConfig};garageRefresh();garageViewer.open();}else garageViewer.close();}
 }
 function syncHeaderHeight(){const h=Math.ceil(document.querySelector('.appHeader')?.getBoundingClientRect().height||72);if(document.documentElement.style.getPropertyValue('--header-h')!==h+'px')document.documentElement.style.setProperty('--header-h',h+'px');}
 function showSettings(tab=activeSettingsTab){if(mapLoading)return;if(autoSession)autoEnd('設定画面へ');setServerMenu(false);serverMenu.hidden=true;settingsPaused=true;stopReverseBeep(audio);document.body.classList.remove('drive-mode');clearControls();if(audio)audio.master.gain.setTargetAtTime(0,audio.ac.currentTime,.035);accumulator=0;last=performance.now();$('driveScreen').hidden=true;$('driveActions').hidden=true;$('settingsScreen').hidden=false;$('settingsOpen').hidden=true;$('settingsOpen').setAttribute('aria-expanded','true');$('driveBack').hidden=false;$('screenCaption').textContent='SETTINGS / 一時停止';settingsTab(tab);syncHeaderHeight();window.scrollTo(0,0);$('driveBack').focus({preventScroll:true});}
-function showDrive(){if(mapLoading)return;setServerMenu(false);serverMenu.hidden=false;garageDraft={...garageConfig};garagePaused=false;settingsPaused=false;document.body.classList.add('drive-mode');clearControls();accumulator=0;last=performance.now();$('settingsScreen').hidden=true;$('driveScreen').hidden=false;$('driveActions').hidden=false;$('settingsOpen').hidden=false;$('settingsOpen').setAttribute('aria-expanded','false');$('driveBack').hidden=true;$('screenCaption').textContent='DRIVE / 運転画面';document.activeElement?.blur();syncHeaderHeight();window.scrollTo(0,0);size();}
+function showDrive(){if(mapLoading)return;garageViewer.close();setServerMenu(false);serverMenu.hidden=false;garageDraft={...garageConfig};garagePaused=false;settingsPaused=false;document.body.classList.add('drive-mode');clearControls();accumulator=0;last=performance.now();$('settingsScreen').hidden=true;$('driveScreen').hidden=false;$('driveActions').hidden=false;$('settingsOpen').hidden=false;$('settingsOpen').setAttribute('aria-expanded','false');$('driveBack').hidden=true;$('screenCaption').textContent='DRIVE / 運転画面';document.activeElement?.blur();syncHeaderHeight();window.scrollTo(0,0);size();}
 function garageOpen(){showSettings('garage');}
 function garageClose(){settingsTab('controls');}
 $('settingsOpen').onclick=()=>showSettings();$('driveBack').onclick=showDrive;$('garageBackDrive').onclick=showDrive;$('garageOpen2').onclick=garageOpen;$('garageCancel').onclick=garageClose;window.addEventListener('resize',syncHeaderHeight);document.body.classList.add('drive-mode');syncHeaderHeight();new ResizeObserver(syncHeaderHeight).observe(document.querySelector('.appHeader'));
