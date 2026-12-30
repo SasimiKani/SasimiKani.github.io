@@ -98,7 +98,7 @@ function mtFindRoute(edges,start,goal,heading,profile){
    const path=[];
    for(let s=state;s.via;s=s.prev){
     const e=s.via.e;
-    path.push({x:s.n.x,y:s.n.y,w:e.w||6,dir:e.dir,way:e.way,lanes:Number(e.tags?.lanes)||0,limit:e.limit||14});
+    path.push({x:s.n.x,y:s.n.y,w:e.w||6,dir:e.dir,way:e.way,lanes:Number(e.tags?.lanes)||0,limit:e.limit||14,junction:s.n.degree||0,roadType:e.type||e.tags?.highway,roadName:e.name||e.tags?.name||e.tags?.ref||""});
    }
    path.push({...start,w:path.at(-1).w,dir:path.at(-1).dir,way:path.at(-1).way,lanes:path.at(-1).lanes,limit:path.at(-1).limit});
    path.turns=state.turns;
@@ -119,8 +119,29 @@ function mtFindRoute(edges,start,goal,heading,profile){
  }
  throw Error('車両条件と一方通行を満たす経路が見つからないよ');
 }
+function mtNavAnnotate(path){
+ const out=path.map(p=>({...p}));
+ for(let i=1;i<out.length-1;i++){
+  const a=out[i-1],b=out[i],c=out[i+1],dx=b.x-a.x,dy=b.y-a.y,ex=c.x-b.x,ey=c.y-b.y;
+  if(Math.hypot(dx,dy)<.1||Math.hypot(ex,ey)<.1)continue;
+  // World Y runs south; positive rotation from north is a right turn.
+  const turn=Math.atan2(dx*ey-dy*ex,dx*ex+dy*ey),angle=Math.abs(turn);
+  const changed=b.way!=null&&c.way!=null&&b.way!==c.way;
+  const ramp=/_link$/.test(c.roadType||"")&&!/_link$/.test(b.roadType||"");
+  if(!(b.junction>=3||changed&&angle>=.55||ramp))continue;
+  if(angle<.21&&!ramp&&!changed)continue;
+  // Straight-through intersections (including straight branches) are not guidance events.
+  if(angle<.21)continue;
+  const kind=angle>2.65?'uturn':angle>=.60?(turn>0?'right':'left'):(turn>0?'bearRight':'bearLeft');
+  const label=ramp?(kind==='right'||kind==='bearRight'?'右側の分岐へ':kind==='uturn'?'折り返す':'左側の分岐へ'):
+   ({uturn:'折り返す',right:'右折',left:'左折',bearRight:'右方向へ',bearLeft:'左方向へ'})[kind];
+  b.cue={kind,label,road:c.roadName||''};
+ }
+ out.at(-1).cue={kind:'arrival',label:'目的地に到着',road:''};
+ return out;
+}
 // Build a lane-centred route with corner rounding that respects the available width.
-function mtRouteSamples(path){
+function mtRouteSamples(path,stopAtEnd=true){
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),lerp=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,limit:Math.min(a.limit||14,b.limit||14),w:Math.min(a.w||6,b.w||6),way:t<.5?a.way:b.way});
  const raw=[];
  for(const p of path){if(raw.length&&dist(raw.at(-1),p)<.08)continue;raw.push(p)}
@@ -130,14 +151,14 @@ function mtRouteSamples(path){
   const a=simple.at(-2),b=simple.at(-1),l=dist(a,b),r=dist(b,p);
   const dot=((b.x-a.x)*(p.x-b.x)+(b.y-a.y)*(p.y-b.y))/(l*r||1);
   const cross=Math.abs((p.x-a.x)*(b.y-a.y)-(p.y-a.y)*(b.x-a.x))/(dist(a,p)||1);
-  if(a.way!==b.way||b.way!==p.way||dot<.997||cross>.17||Math.abs((p.w||6)-(b.w||6))>.5||(p.limit||14)!==(b.limit||14))break;
+  if(b.cue||a.way!==b.way||b.way!==p.way||dot<.997||cross>.17||Math.abs((p.w||6)-(b.w||6))>.5||(p.limit||14)!==(b.limit||14))break;
   simple.pop();
  }simple.push(p)}
  if(simple.length<2)return simple.map((p,i)=>({...p,s:i,v:0}));
  const unit=(a,b)=>{const l=dist(a,b)||1;return {x:(b.x-a.x)/l,y:(b.y-a.y)/l}};
  const lane=simple.map((p,i)=>{
-  if(!i)return p;
-  const a=unit(simple[i-1],p),b=i+1<simple.length?unit(p,simple[i+1]):a;
+  if(!i&&stopAtEnd)return p;
+  const a=i?unit(simple[i-1],p):unit(p,simple[1]),b=i+1<simple.length?unit(p,simple[i+1]):a;
   const dot=a.x*b.x+a.y*b.y,offset=p.dir&&((p.lanes===1)||(!p.lanes&&p.w<6))?0:Math.min(1.55,Math.max(0,(p.w||6)*.23)),m=offset/Math.max(.75,1+dot);
   return {...p,x:p.x+(a.y+b.y)*m,y:p.y-(a.x+b.x)*m};
  });
@@ -150,10 +171,10 @@ function mtRouteSamples(path){
   const width=Math.min(a.w||6,b.w||6,c.w||6),cut=Math.min(9,width*.9,l*.43,r*.43,Math.max(6.5*Math.tan(angle/2),Math.min(9,0.22/Math.max(.001,Math.sin(angle/2)))));
   const u=lerp(b,a,cut/l),v=lerp(b,c,cut/r),n=Math.max(4,Math.ceil(cut*2));
   pts.push(u);
-  for(let j=1;j<=n;j++){const t=j/n;pts.push(lerp(lerp(u,b,t),lerp(b,v,t),t))}
+  for(let j=1;j<=n;j++){const t=j/n;pts.push({...lerp(lerp(u,b,t),lerp(b,v,t),t),...(b.cue&&j===Math.ceil(n/2)?{cue:b.cue}:{})})}
  }
  pts.push(lane.at(-1));const out=[{...pts[0],s:0,v:pts[0].limit||14}];
- for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],l=dist(a,b);if(l<.02)continue;const n=Math.ceil(l/1.3);for(let j=1;j<=n;j++){const p=lerp(a,b,j/n);out.push({...p,s:out.at(-1).s+l/n,v:p.limit||14})}}
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],l=dist(a,b);if(l<.02)continue;const n=Math.ceil(l/1.3);for(let j=1;j<=n;j++){const p=lerp(a,b,j/n);out.push({...p,s:out.at(-1).s+l/n,v:p.limit||14,...(j===n&&b.cue?{cue:b.cue}:{})})}}
  // Estimate curvature over physical distance rather than individual OSM vertices.
  const sampleAt=(distance)=>{let lo=0,hi=out.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(out[m].s<distance)lo=m;else hi=m}const a=out[lo],b=out[hi];return lerp(a,b,Math.max(0,Math.min(1,(distance-a.s)/(b.s-a.s||1))))};
  for(let i=1;i<out.length-1;i++){
@@ -163,7 +184,7 @@ function mtRouteSamples(path){
   // Maintain the speed limit whenever the predicted lateral acceleration is acceptable.
   if(curvature*b.v*b.v>2.4)b.v=Math.min(b.v,Math.sqrt(2.4/curvature));
  }
- out.at(-1).v=0;
+ if(stopAtEnd)out.at(-1).v=0;
  for(let i=out.length-2;i>=0;i--)out[i].v=Math.min(out[i].v,Math.sqrt(out[i+1].v**2+2*1.65*(out[i+1].s-out[i].s)));
  return out;
 }
@@ -249,6 +270,82 @@ function mtNavReroute(s,wrong,outside,now){
  if(!wrong&&!outside){s.deviationSince=null;return false;}
  if(s.deviationSince==null)s.deviationSince=now;
  return now-s.deviationSince>=MT_NAV_DEPARTURE_GRACE;
+}
+// While off-route, follow a continuous, forward, same-level road corridor.
+// It is independent of the abandoned route, including its speed and turn targets.
+function mtNavContinuation(d,c,s,v){
+ const profile=s.profile||mtProfile(vehicle,garageConfig),limit=(z,dir=1)=>{const actual=speedLimitForRoadHit({z,dd:0},Math.atan2(z.dx*dir,-z.dy*dir));return actual?actual.value/3.6:mtNavLimit(z.osm?.signTags||z.osm||{},z.w,z.speedInfo||{});};
+ const allowed=(z,dir)=>{const one=signedOneWay(z.osm);return (!one||one===dir)&&Number.isFinite(mtRoadCost({tags:z.osm?.signTags||z.osm,type:z.osm?.highway,w:z.w,dir:one},profile));};
+ const point=(z,t)=>({x:z.x+z.dx*t,y:z.y+z.dy*t});
+ const heading=(z,dir)=>Math.atan2(z.dx*dir,-z.dy*dir);
+ const candidates=new Set(contactNeighbors(d,c.x,c.y)),hit=contactDeckAt(d,c.x,c.y,c.h+.25);
+ if(hit)candidates.add(hit.z);
+ let best=null,score=Infinity;
+ for(const z of candidates){
+  if(z.l<.05)continue;
+  const t=clamp(((c.x-z.x)*z.dx+(c.y-z.y)*z.dy)/(z.l*z.l),0,1),p=point(z,t),dist=Math.hypot(p.x-c.x,p.y-c.y),h=roadHeightAt(z,t);
+  if(dist>z.w*.5+2.5||Math.abs(h-c.h)>1.6)continue;
+  for(const dir of [1,-1]){
+   if(!allowed(z,dir))continue;
+   const dot=Math.cos(heading(z,dir)-c.a);if(dot<.35)continue;
+   const rank=(1-dot)*20+Math.abs(h-c.h)*3+dist*.45-(z.osm?.wayId!=null&&z.osm.wayId===s.continueWay?1:0);
+   if(rank<score){best={z,dir,t};score=rank;}
+  }
+ }
+ const horizon=clamp(v*v/5+v+vehicle.l+16,30,145);
+ if(!best){
+  // No credible road tangent: continue the current heading rather than
+  // pulling back towards the old route. The normal obstacle sensor still runs.
+  const w=hit?.z.w||6,cap=hit?limit(hit.z):Math.max(2,v);
+  const a={x:c.x,y:c.y,s:0,w,v:cap},b={x:c.x+Math.sin(c.a)*horizon,y:c.y-Math.cos(c.a)*horizon,s:horizon,w,v:cap};
+  const route=[a,b],state={i:0,progress:0,route};
+  return {route,state,T:mtNavTrack(route,p=>p,c,state,v),limit:cap,way:hit?.z.osm?.wayId,hit};
+ }
+ const start=best.z;
+ s.continueWay=start.osm?.wayId;
+ const meta=(z,dir)=>({w:z.w,way:z.osm?.wayId,dir:signedOneWay(z.osm),lanes:z.laneModel?.n||0,limit:limit(z,dir)});
+ const path=[{...point(start,best.t),...meta(start,best.dir)}],visited=new Set();
+ let {z,dir,t}=best,dist=0;
+ for(let k=0;k<80&&dist<horizon;k++){
+  if(visited.has(z))break;visited.add(z);
+  const end=dir===1?1:0,remaining=Math.abs(end-t)*z.l;
+  const stop=remaining>horizon-dist,t2=stop?t+dir*(horizon-dist)/z.l:end;
+  path.push({...point(z,t2),...meta(z,dir)});dist+=Math.min(remaining,horizon-dist);if(stop)break;
+  const p=point(z,end),h=roadHeightAt(z,end),a=heading(z,dir);
+  let next=null,rank=-Infinity;
+  for(const n of contactNeighbors(d,p.x,p.y)){
+   if(visited.has(n)||n.l<.05)continue;
+   for(const nd of [1,-1]){
+    if(!allowed(n,nd))continue;
+    const nt=nd===1?0:1,np=point(n,nt);
+    if(Math.hypot(np.x-p.x,np.y-p.y)>1.15||Math.abs(roadHeightAt(n,nt)-h)>1.15)continue;
+    const dot=Math.cos(heading(n,nd)-a);if(dot<-.10)continue;
+    const value=dot*10+(n.osm?.wayId!=null&&n.osm.wayId===z.osm?.wayId?1.8:0);
+    if(value>rank){next={z:n,dir:nd,t:nt};rank=value;}
+   }
+  }
+  if(!next){const extent=horizon-dist;path.push({x:p.x+Math.sin(a)*extent,y:p.y-Math.cos(a)*extent,...meta(z,dir)});break;}({z,dir,t}=next);
+ }
+ // No fictitious zero-speed destination at the end of the temporary corridor.
+ const route=mtRouteSamples(path,false),state={i:0,progress:0,route};
+ if(route.length<2)return null;
+ return {route,state,T:mtNavTrack(route,p=>p,c,state,v),limit:limit(start,best.dir),way:start.osm?.wayId,hit:{z:start,dd:0}};
+}
+// A moving car may have passed the A* start by the time the worker replies.
+// Accept only a nearby, forward-pointing part of the returned route.
+function mtNavJoin(route,loc,c,travelled){
+ let best=null,score=Infinity;const cap=Math.max(35,travelled+40);
+ for(let i=0;i<route.length-1&&route[i].s<=cap;i++){
+  const a=loc(route[i]),b=loc(route[i+1]),dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy);if(l<.01)continue;
+  const dot=(dx*Math.sin(c.a)-dy*Math.cos(c.a))/l;if(dot<.60)continue;
+  const t=clamp(((c.x-a.x)*dx+(c.y-a.y)*dy)/(l*l),0,1),d=Math.hypot(c.x-a.x-t*dx,c.y-a.y-t*dy);
+  if(d>Math.min(4.5,(route[i].w||6)/2+1))continue;
+  const progress=route[i].s+(route[i+1].s-route[i].s)*t;
+  if(progress>=route.at(-1).s-.15)continue;
+  const value=d+(1-dot)*4+.025*Math.abs(progress-travelled);
+  if(value<score){best={i,progress};score=value;}
+ }
+ return best;
 }
 // Query the simulator's collision geometry, including deck elevation.
 // The sensor runs at 5 Hz; physics and the existing collision solver remain unchanged.
@@ -339,6 +436,43 @@ function mtNavScan(sensor,T,s,c,v,offsets){
  return best||{clear:0,shift:0};
 }
 
+// Evaluate every available ratio at actual road speed, independent of engine
+// RPM, clutch state or steering angle. Estimate engine reserve from the
+// simulator's own torque curve, vehicle mass, resistance and road gradient.
+function mtNavGearPlan(current,gears,syncRPM,available,need,speed,target,forecast){
+ if(current<1)return 1;
+ if(speed<1.6)return Math.max(1,current-1);
+ const demand=target-speed,slowing=forecast<speed-1.5||demand<-.8;
+ const accelerating=!slowing&&demand>1.4;
+ const ideal=accelerating?2250:1850,minRPM=accelerating?1450:1400;
+ const candidates=[];
+ for(const g of gears){
+  const rpm=syncRPM(g);if(!Number.isFinite(rpm)||rpm<950||rpm>4600)continue;
+  const capacity=Math.max(1,available(g,rpm)),load=Math.max(0,need)/capacity;
+  // No lugging, no excessive revs, and sufficient reserve for the planned acceleration.
+  const low=Math.max(0,(minRPM-rpm)/350),high=Math.max(0,(rpm-(accelerating?3050:2550))/500);
+  const cost=Math.abs(rpm-ideal)/1000+low*low*2+high*high*1.8+
+   Math.max(0,load-(accelerating?.86:.70))**2*7+Math.max(0,load-1)**2*12;
+  candidates.push({g,rpm,cost,load});
+ }
+ if(!candidates.length)return syncRPM(current)>4600?Math.min(gears.at(-1),current+1):Math.max(1,current-1);
+ candidates.sort((a,b)=>a.cost-b.cost||b.g-a.g);
+ const best=candidates[0],here=candidates.find(x=>x.g===current),rpm=syncRPM(current);
+ // At speed, never retain a needlessly low ratio just because the car is
+ // steering, slowing slightly, or has not reached a threshold engine RPM.
+ if(rpm>2900&&gears.includes(current+1)&&syncRPM(current+1)>=1250&&available(current+1,syncRPM(current+1))>=need*.85&&(!slowing||rpm>3300))return current+1;
+ if(here&&here.cost<=best.cost+.16&&rpm>=1250&&rpm<=2900&&here.load<1.03)return current;
+ const next=current+Math.sign(best.g-current);
+ if(next<current&&syncRPM(next)>3550&&rpm>=1200)return current;
+ // If slowing for the next turn, avoid an unnecessary upshift unless the
+ // current low gear is already over-revving.
+ if(next>current&&slowing&&rpm<2900)return current;
+ return gears.includes(next)?next:current;
+}
+function mtNavGuidanceStage(distance){
+ return distance<=25.01?'now':distance<=100.01?'near':distance<=1000.01?'far':null;
+}
+
 function createMTNavigation(){
  let cancelSolve=null;
  let manualRoute=null,selecting=false,busy=false,token=0,restore=null,drawAt=0;
@@ -386,70 +520,113 @@ function createMTNavigation(){
    if(samples.length<2||samples.at(-1).s<3)throw Error('目的地が近すぎるよ');
    $('navSummary').textContent=vehicle.name+' ／ '+formatDistance(samples.at(-1).s)+' ／ 右左折 約'+path.turns+'回';
    const choice=$('navChoice');choice.returnValue='cancel';choice.showModal();await new Promise(resolve=>choice.addEventListener('close',resolve,{once:true}));if(!alive()||choice.returnValue==='cancel'||!['manual','auto'].includes(choice.returnValue))return;
-   close();clearControls();manualRoute=null;if(choice.returnValue==='manual'){manualRoute={route,mode:k,vehicle,setup:garageConfig};say('目的地への経路を表示');return;}autoSession={navigation:true,car,mode,vehicle,setup:garageConfig,route,graph,dest,profile,blocks:[],i:0,time:0,clock:0,lastProgress:0,phase:"drive",retries:0};
+   close();clearControls();manualRoute=null;if(choice.returnValue==='manual'){manualRoute={route,mode:k,vehicle,setup:garageConfig,car,i:0,progress:0};say('目的地への経路を表示');return;}autoSession={navigation:true,car,mode,vehicle,setup:garageConfig,route,graph,dest,profile,blocks:[],i:0,time:0,clock:0,lastProgress:0,phase:"drive",retries:0};
    car.parking=false;car.clutch=1;car.gear=1;if(!car.running&&(car.engineDamage||0)<1){car.running=true;car.ignitionOff=false;car.omega=1500*rpmToRad;car.stallTime=0}
    $('autoBadge').hidden=false;$('autoOpen')?.classList.add('active');say('目的地への自動運転を開始');
   }catch(err){if(alive())status.textContent=err.message;}finally{if(id===token){busy=false;$('navTurns').disabled=$('navSearch').disabled=false;status.textContent=status.textContent.startsWith('A*')?'地図で目的地を選択':status.textContent;}}
  }
  function overlay(t){if(manualRoute&&(manualRoute.vehicle!==vehicle||manualRoute.setup!==garageConfig||manualRoute.mode!==mode))manualRoute=null;const s=autoSession?.navigation?autoSession:manualRoute;if(!s||s.mode!==mode)return;const g=t.cv.getContext('2d'),F=s.route;g.save();g.strokeStyle='#48d5ff';g.lineWidth=3;g.lineJoin='round';g.beginPath();const stride=Math.max(1,Math.floor(F.length/15000));for(let i=0;i<F.length;i+=stride){const p=F[i];if(i===0)g.moveTo(t.X(p.x),t.Y(p.y));else g.lineTo(t.X(p.x),t.Y(p.y))}const p=F.at(-1);g.lineTo(t.X(p.x),t.Y(p.y));g.stroke();g.fillStyle='#ffb95a';g.beginPath();g.arc(t.X(p.x),t.Y(p.y),6,0,Math.PI*2);g.fill();g.restore();}
+ const cueHud=$('navCue'),cueArrow=$('navCueArrow'),cueDistance=$('navCueDistance'),cueText=$('navCueText'),cueRoad=$('navCueRoad');
+ let cueRoute=null,cues=[],cueIndex=0,cueKey='',cueAt=-Infinity;
+ const icons={right:'M9 39V17Q9 12 14 12H37M28 3L38 12L28 21',left:'M39 39V17Q39 12 34 12H11M20 3L10 12L20 21',straight:'M24 40V7M14 17L24 7L34 17',bearRight:'M14 40V26L35 7M21 7H35V21',bearLeft:'M34 40V26L13 7M27 7H13V21',uturn:'M35 40V15Q35 5 24 5Q13 5 13 15V33M4 24L13 34L22 24',arrival:'M11 41V7H36L30 16L36 25H11'};
+ function hideCue(){cueHud.hidden=true;cueKey='';}
+ function positionCue(){
+  if(cueHud.hidden)return;
+  let top=12;
+  for(const el of [$('autoBadge'),$('bodyHud')])if(el&&!el.hidden)top=Math.max(top,el.offsetTop+el.offsetHeight+7);
+  const value=top+'px';if(cueHud.style.top!==value)cueHud.style.top=value;
+ }
+ if(typeof ResizeObserver==='function'){
+  const observer=new ResizeObserver(positionCue);
+  for(const el of [$('autoBadge'),$('bodyHud'),cueHud.parentElement])if(el)observer.observe(el);
+ }
+
+ function guidance(now){
+  if(now-cueAt<150)return;cueAt=now;
+  if(manualRoute&&(manualRoute.car!==car||manualRoute.mode!==mode||manualRoute.vehicle!==vehicle||manualRoute.setup!==garageConfig))manualRoute=null;
+  const auto=autoSession?.navigation?autoSession:null,s=auto||manualRoute,d=courses[mode];
+  if(!s||!d||selecting||s.route.length<2){hideCue();return;}
+  if(auto&&(auto.phase!=='drive'||auto.followingRoad||auto.movingPlan||auto.deviationSince!=null)){hideCue();return;}
+  if(!auto){
+   const v=Math.hypot(car.v,car.u),T=mtNavTrack(s.route,p=>local(d,p),car,s,v);
+   if(!T||Math.sqrt(T.bd)>Math.max(8,T.at(s.progress).w*.65)){hideCue();return;}
+  }
+  if(cueRoute!==s.route){
+   cueRoute=s.route;cues=s.route.filter(p=>p.cue&&p.cue.kind!=='straight');cueIndex=0;
+   if(!cues.some(p=>p.cue.kind==='arrival'))cues.push({...s.route.at(-1),cue:{kind:'arrival',label:'目的地に到着',road:''}});
+  }
+  const progress=s.progress||0;
+  while(cueIndex<cues.length-1&&progress>cues[cueIndex].s+8)cueIndex++;
+  const next=cues[cueIndex],distance=Math.max(0,next.s-progress),stage=mtNavGuidanceStage(distance);
+  if(!stage||(!auto&&next.cue.kind==='arrival'&&distance<2&&Math.hypot(car.v,car.u)<.3)){hideCue();return;}
+  const meters=Math.ceil(distance/(stage==='far'?25:stage==='near'?5:1))*(stage==='far'?25:stage==='near'?5:1);
+  const text=meters>=1000?(meters/1000).toFixed(1)+' km':meters+' m';
+  const key=cueIndex+'|'+stage+'|'+text+'|'+next.cue.label+'|'+next.cue.road;
+  if(key!==cueKey){
+   cueKey=key;cueHud.dataset.stage=stage;cueArrow.setAttribute('d',icons[next.cue.kind]||icons.straight);
+   cueDistance.textContent=stage==='now'?'まもなく '+text:text+'先';cueText.textContent=next.cue.label;cueRoad.textContent=next.cue.road;cueRoad.hidden=!next.cue.road;
+  }
+  cueHud.hidden=false;positionCue();
+ }
  function frame(now){if(now-drawAt>70){drawAt=now;drawCourseMini();}return selecting}
  function mapEdges(d){
-  return d.segments.map(z=>({a:{x:z.x,y:z.y},b:{x:z.x2,y:z.y2},tags:z.osm?.signTags||z.osm,type:z.osm?.highway,way:z.osm?.wayId,ha:z.a?.h,hb:z.b?.h,w:z.w||d.width,dir:signedOneWay(z.osm),limit:mtNavLimit(z.osm?.signTags||z.osm||{},z.w||d.width,z.speedInfo||{})}));
+  return d.segments.map(z=>({a:{x:z.x,y:z.y},b:{x:z.x2,y:z.y2},tags:z.osm?.signTags||z.osm,type:z.osm?.highway,name:z.name,way:z.osm?.wayId,ha:z.a?.h,hb:z.b?.h,w:z.w||d.width,dir:signedOneWay(z.osm),limit:mtNavLimit(z.osm?.signTags||z.osm||{},z.w||d.width,z.speedInfo||{})}));
  }
  async function routeGraph(d,goal,alive){
   return {d:d.jp?{jp:{o:{...d.jp.o}}}:d,source:d.jp?.a,edges:d.jp?await nationalEdges(d,goal,alive):mapEdges(d)};
  }
- async function solveRoute(edges,start,goal,heading,profile){
+ async function solveRoute(edges,start,goal,heading,profile,moving=false){
   // The A* search is CPU-heavy on national maps. Keep it off the render/physics thread.
-  if(edges.length<3500||typeof Worker!=='function'){
+  if(!moving&&edges.length<3500||typeof Worker!=='function'){
    try{return mtFindRoute(edges,start,goal,heading,profile);}
    finally{for(const e of edges){delete e.u;delete e.v;delete e.factor;}}
   }
   const source=[mtMeasure,mtRoadCost,mtTurn,mtFindRoute].map(f=>f.toString()).join('\n')+
    '\nonmessage=e=>{try{const route=mtFindRoute(...e.data);postMessage({route,turns:route.turns});}catch(err){postMessage({error:err.message});}}';
   const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
-  let worker,timer;
+  let worker,timer,cancel;
   try{
    worker=new Worker(url);
    return await new Promise((resolve,reject)=>{
-    cancelSolve=()=>reject(Error("経路探索を中止"));
+    cancelSolve=cancel=()=>reject(Error("経路探索を中止"));
     timer=setTimeout(()=>reject(Error("経路探索の時間上限")),90000);
     worker.onmessage=e=>{if(e.data.error)reject(Error(e.data.error));else{e.data.route.turns=e.data.turns;resolve(e.data.route);}};
     worker.onerror=e=>reject(Error(e.message||'経路探索ワーカーの異常'));
     worker.onmessageerror=()=>reject(Error('経路探索結果を読み込めない'));
     worker.postMessage([edges,start,goal,heading,profile]);
    });
-  }finally{clearTimeout(timer);cancelSolve=null;worker?.terminate();URL.revokeObjectURL(url);}
+  }finally{clearTimeout(timer);if(cancelSolve===cancel)cancelSolve=null;worker?.terminate();URL.revokeObjectURL(url);}
  }
- async function plan(graph,d,pose,dest,profile,blocks){
+ async function plan(graph,d,pose,dest,profile,blocks,moving=false){
   const origin=graph.d,start=local(origin,world(d,pose.x,pose.y)),goal=local(origin,dest);
   const hit=contactDeckAt(d,pose.x,pose.y,pose.h+.25);
   start.h=pose.h;start.way=hit?.z.osm?.wayId;
   const blocked=blocks.map(b=>({...b,...local(origin,b)}));
-  const path=await solveRoute(graph.edges,start,goal,pose.a,{...profile,blocked});
-  const samples=mtRouteSamples(path),route=samples.map(p=>({...world(origin,p.x,p.y),s:p.s,v:p.v,w:p.w,way:p.way}));
+  const path=await solveRoute(graph.edges,start,goal,pose.a,{...profile,blocked},moving);
+  const samples=mtRouteSamples(mtNavAnnotate(path)),route=samples.map(p=>({...world(origin,p.x,p.y),s:p.s,v:p.v,w:p.w,way:p.way,...(p.cue?{cue:p.cue}:{})}));
   return {path,samples,route};
  }
  const notice=$('navStuckNotice'),reasonEl=$('navStuckReason'),retryBtn=$('navRestartBtn');
  function resetNotice(){notice.hidden=true;retryBtn.disabled=false;}
  function telemetry(s){
-  const phase=s.phase==='stuck'?'スタック / 再発進待ち':s.phase==='planning'?'迂回路を探索中':s.phase==='reverse'?'Rギアで後退中':s.phase==='braking'?'停止して経路を確認':s.obstacle||Math.abs(s.avoidOffset||0)>.15?'障害物を回避中':s.stopping?'停止中':(s.recovering||s.deviationSince!=null)?'経路へ復帰中':'道路を認識中';
+  const phase=s.phase==='stuck'?'スタック / 再発進待ち':s.phase==='planning'?'迂回路を探索中':s.movingPlan?'走行しながら迂回路を探索中':s.deviationSince!=null?'現在の道路を走行中':s.phase==='reverse'?'Rギアで後退中':s.phase==='braking'?'停止して経路を確認':s.obstacle||Math.abs(s.avoidOffset||0)>.15?'障害物を回避中':s.stopping?'停止中':(s.recovering||s.deviationSince!=null)?'経路へ復帰中':'道路を認識中';
   const msg='目的地へ / 残り '+formatDistance(Math.max(0,s.route.at(-1).s-(s.progress||0)))+' / '+Math.round(Math.hypot(car.v,car.u)*3.6)+' km/h / '+phase+(s.currentRoad?' / '+s.currentRoad:'');
   if($('autoStatus').textContent!==msg)$('autoStatus').textContent=msg;
  }
- function end(reason,park=false){cancelSolve?.();const same=car===autoSession?.car;autoSession=null;resetNotice();clearControls();if(same){car.throttle=0;car.brake=0;}if(park&&same){car.gear=0;car.parking=true;car.clutch=1}$('autoBadge').hidden=true;$('autoOpen')?.classList.remove('active');say(reason,false,5)}
+ function end(reason,park=false){hideCue();cancelSolve?.();const same=car===autoSession?.car;autoSession=null;resetNotice();clearControls();if(same){car.throttle=0;car.brake=0;}if(park&&same){car.gear=0;car.parking=true;car.clutch=1}$('autoBadge').hidden=true;$('autoOpen')?.classList.remove('active');say(reason,false,5)}
  function hold(c,park=false){
   c.throttle=0;c.brake=1;c.clutch=1;
   if(park&&Math.hypot(c.u,c.v)<.22){c.gear=0;c.parking=true;}
  }
- function blockAhead(s,d,T){
-  const p=T.at(s.progress+Math.max(3,Math.min(8,s.clearDist||4))),i=Math.min(s.route.length-1,s.i+Math.ceil(4/1.3));
-  const hit=contactDeckAt(d,p.x,p.y,car.h+.6),way=hit?.z.osm?.wayId??s.route[i]?.way;
+ function blockAhead(s,d,T,track=s){
+  const p=T.at(track.progress+Math.max(3,Math.min(8,s.clearDist||4))),i=Math.min(track.route.length-1,track.i+Math.ceil(4/1.3));
+  const hit=contactDeckAt(d,p.x,p.y,car.h+.6),way=hit?.z.osm?.wayId??track.route[i]?.way;
   const mark={...world(d,p.x,p.y),way,h:hit?.height??car.h,r:5.5};
   if(!s.blocks.some(b=>b.way===way&&Math.hypot(b.x-mark.x,b.y-mark.y)<4))s.blocks.push(mark);
   if(s.blocks.length>24)s.blocks.shift();
  }
  function beginRecovery(s,reason,reverse){
+  if(s.movingPlan){s.movingPlan=null;cancelSolve?.();}
   s.phase='braking';s.reason=reason;s.reverseWanted=reverse;s.shift=null;s.cmd=null;s.recoveryClock=0;s.retries=(s.retries||0)+1;
   hold(car);say(reason,true,3);
  }
@@ -460,9 +637,33 @@ function createMTNavigation(){
   say('自動運転：スタック',true,5);
  }
  function applyRoute(s,route){
-  Object.assign(s,{route,phase:'drive',i:0,progress:0,progressMark:0,lastProgress:s.time,clock:0,cmd:null,shift:null,shiftReady:s.time+.5,clearDist:Infinity,actualLimit:Infinity,currentRoad:"",avoidOffset:0,obstacle:false,recovering:false,outsideRoute:false,deviationSince:null,blockedTime:0,nextSense:s.time,stopping:null,waitTime:0,recoverBest:Infinity});
+  Object.assign(s,{route,phase:'drive',i:0,progress:0,progressMark:0,lastProgress:s.time,clock:0,cmd:null,shift:null,shiftReady:s.time+.5,clearDist:Infinity,actualLimit:Infinity,currentRoad:"",avoidOffset:0,obstacle:false,recovering:false,outsideRoute:false,deviationSince:null,blockedTime:0,nextSense:s.time,stopping:null,waitTime:0,recoverBest:Infinity,continuation:null,continueWay:null,wrongRoad:false,motionAnchor:null,movingPlan:null,nextMovingPlan:0});
   const c=car;c.gear=1;c.clutch=1;c.parking=false;c.brake=0;c.throttle=0;resetNotice();miniBackground=null;
   if(!c.running&&(c.engineDamage||0)<1){c.running=true;c.ignitionOff=false;c.omega=1500*rpmToRad;c.stallTime=0}
+ }
+ async function movingReplan(s){
+  if(autoSession!==s||s.movingPlan||s.time<(s.nextMovingPlan||0))return;
+  const ticket={},original=car,d=courses[mode];s.movingPlan=ticket;
+  const alive=()=>autoSession===s&&s.movingPlan===ticket&&car===original&&courses[mode]===d&&s.phase==='drive'&&s.mode===mode&&s.vehicle===vehicle&&s.setup===garageConfig;
+  try{
+   await sleep();if(!alive())return;
+   if(d.jp?s.graph.source!==d.jp.a:s.graph.d!==d)s.graph=await routeGraph(d,s.dest,alive);
+   if(!alive())return;
+   // Capture a fresh pose after map IO, not a mutable reference to the car.
+   const pose={x:car.x,y:car.y,h:car.h,a:car.a},start=world(d,pose.x,pose.y);
+   const result=await plan(s.graph,d,pose,s.dest,s.profile,s.blocks,true);
+   if(!alive())return;
+   // The original route was rejoined during search: do not replace it.
+   if(s.deviationSince==null)return;
+   const here=world(d,car.x,car.y),join=mtNavJoin(result.route,p=>local(d,p),car,Math.hypot(here.x-start.x,here.y-start.y));
+   if(!join)throw Error('探索中に車両が先へ進んだ');
+   Object.assign(s,{route:result.route,i:join.i,progress:join.progress,progressMark:join.progress,lastProgress:s.time,clock:0,cmd:null,clearDist:Infinity,actualLimit:Infinity,avoidOffset:0,obstacle:false,recovering:false,outsideRoute:false,deviationSince:null,wrongRoad:false,blockedTime:0,nextSense:s.time,recoverBest:Infinity,continuation:null,continueWay:null,motionAnchor:null});
+   miniBackground=null;say('走行したまま迂回路を設定');
+  }catch(e){
+   // A stale or failed route is not a reason to stop. Retry from the
+   // updated position while the vehicle continues along the current road.
+   if(alive())s.nextMovingPlan=s.time+2;
+  }finally{if(s.movingPlan===ticket)s.movingPlan=null;}
  }
  async function replan(s,respawn=false){
   if(autoSession!==s)return;
@@ -568,72 +769,92 @@ function createMTNavigation(){
   if(s.phase==='braking'||s.phase==='reverse'){recoverStep(dt,s,d,c,v);return;}
   s.clock+=dt;
   if(s.clock>.045||!s.cmd){
-   const elapsed=s.clock;s.clock=0;const T=mtNavTrack(F,p=>local(d,p),c,s,v);
-   if(!T){end('経路データ異常',true);return}
-   const q=T.at(s.progress),remain=F.at(-1).s-s.progress,finish=local(d,F.at(-1)),goalDist=Math.hypot(c.x-finish.x,c.y-finish.y),offset=Math.sqrt(T.bd);
-   if(s.progress>(s.progressMark||0)+.7){s.progressMark=s.progress;s.lastProgress=s.time;if(s.progress>30)s.retries=0}
+   const elapsed=s.clock;s.clock=0;const oldT=mtNavTrack(F,p=>local(d,p),c,s,v);
+   if(!oldT){end('経路データ異常',true);return}
+   const q=oldT.at(s.progress),remain=F.at(-1).s-s.progress,finish=local(d,F.at(-1)),goalDist=Math.hypot(c.x-finish.x,c.y-finish.y),offset=Math.sqrt(oldT.bd);
+   if(s.progress>(s.progressMark||0)+.7){s.progressMark=s.progress;if(s.deviationSince==null){s.lastProgress=s.time;if(s.progress>30)s.retries=0}}
    const waiting=d.jp&&Math.max(Math.abs(c.x-d.jp.x),Math.abs(c.y-d.jp.y))>650;
-   const outside=mtNavDeparture(s,offset,q.w);
+   const outside=mtNavDeparture(s,offset,q.w),sense=!waiting&&s.time>=(s.nextSense||0)&&!s.stopping;
    if(waiting){s.deviationSince=null;s.outsideRoute=false;s.blockedTime=0;}
-   const look=s.recovering?clamp(Math.max(4.5+v*.35,offset*.85+3),5,12):clamp(3.5+v*.43,3.5,9.5),p=T.at(s.progress+look),L=Math.max(1.8,Math.hypot(p.x-c.x,p.y-c.y));
-   const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x)),err=wrap(Math.atan2(p.x-c.x,c.y-p.y)-c.a);
-   // A bend can put the look-ahead point far to the side. Slow down and steer through
-   // it; only sustained severe departure or a genuine lack of progress ends the run.
-   let target=Math.min(q.v,Math.sqrt(2*1.7*Math.max(0,remain+.65)));
-   const upcoming=T.at(s.progress+Math.max(2,v*.5));
-   target=Math.min(target,Math.sqrt(upcoming.v**2+2*1.65*Math.max(2,v*.5)));
-   if(Math.abs(err)>.75)target=Math.min(target,Math.max(1.5,6.0-Math.abs(err)*2.5));
-   if(s.recovering)target=Math.min(target,2.6);
-   if(remain<5&&goalDist<2.35)s.stopping='目的地に到着';
-   else if(remain<5)target=Math.max(target,1.35);
-   // Detect a wrong road even where the old route runs nearby.
-   if(!waiting&&s.time>=(s.nextSense||0)&&!s.stopping){
+   if(sense){
     s.nextSense=s.time+.20;
-    const match=mtNavRoadMatch(d,c,F,T,s,v,offset,q.w),hit=match.hit,wrong=match.wrong;
-    // Do not apply the crossing street's lower speed limit to the current route.
+    const match=mtNavRoadMatch(d,c,F,oldT,s,v,offset,q.w),hit=match.hit;
+    s.wrongRoad=match.wrong;
     if(!match.ambiguous){
      s.currentRoad=hit?.z.name||hit?.z.osm?.highway||"";
      const actual=hit&&speedLimitForRoadHit(hit,c.a);s.actualLimit=actual?actual.value/3.6:Infinity;
     }
     const wasOutside=s.deviationSince!=null;
-    if(mtNavReroute(s,wrong,outside,s.time)){beginRecovery(s,'経路を外れたため再探索',false);return;}
+    if(mtNavReroute(s,match.wrong,outside,s.time))movingReplan(s);
     if(wasOutside&&s.deviationSince==null&&v>.5)s.lastProgress=s.time;
-    // At the destination only brake; do not mistake the end of the path for an obstacle.
-    // During a temporary departure the old route is not a reliable obstacle probe.
-    if(wrong||outside){s.avoidOffset=0;s.clearDist=Infinity;s.obstacle=false;s.blockedTime=0;}
-    else if(remain>Math.max(4,vehicle.l*.5)){
+   }
+   const following=!!(!waiting&&!s.stopping&&(outside||s.wrongRoad||s.deviationSince!=null));
+   const changedTrack=following!==!!s.followingRoad;s.followingRoad=following;
+   if(changedTrack){s.avoidOffset=0;s.clearDist=Infinity;s.obstacle=false;s.blockedTime=0;}
+   if(following){
+    // Use the actual road from the first evidence of departure. Do not
+    // inherit the abandoned route's turn, speed, or endpoint braking.
+    if(sense||!s.continuation||s.continuation.map!==d){
+     const cont=mtNavContinuation(d,c,s,v);
+     s.continuation=cont?{...cont,map:d}:null;
+    }
+    const here=world(d,c.x,c.y);
+    if(!s.motionAnchor||Math.hypot(here.x-s.motionAnchor.x,here.y-s.motionAnchor.y)>.7){s.motionAnchor=here;s.lastProgress=s.time;}
+   }else{s.continuation=null;s.motionAnchor=null;s.continueWay=null;}
+   const cont=following?s.continuation:null;
+   const T=cont?mtNavTrack(cont.route,p=>p,c,cont.state,v):oldT,track=cont?cont.state:s;
+   const look=clamp(3.5+v*.43,3.5,9.5),p=T.at(track.progress+look),L=Math.max(1.8,Math.hypot(p.x-c.x,p.y-c.y));
+   const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x)),err=wrap(Math.atan2(p.x-c.x,c.y-p.y)-c.a);
+   const upcoming=T.at(track.progress+Math.max(2,v*.5));
+   let target;
+   if(following){
+    // Only real road speed/curvature and detected hazards may slow the car.
+    target=cont?Math.min(T.at(track.progress).v,Math.sqrt(upcoming.v**2+2*1.65*Math.max(2,v*.5))):Math.max(v+.4,2);
+    if(cont){const actual=speedLimitForRoadHit(cont.hit,c.a);target=Math.min(target,actual?actual.value/3.6:cont.limit);}
+   }else{
+    target=Math.min(q.v,Math.sqrt(2*1.7*Math.max(0,remain+.65)),Math.sqrt(upcoming.v**2+2*1.65*Math.max(2,v*.5)));
+    if(!s.recovering&&Math.abs(err)>.75)target=Math.min(target,Math.max(1.5,6.0-Math.abs(err)*2.5));
+    if(remain<5&&goalDist<2.35)s.stopping='目的地に到着';
+    else if(remain<5)target=Math.max(target,1.35);
+   }
+   if(sense||changedTrack&&!waiting&&!s.stopping){
+    if((following&&cont)||(!following&&remain>Math.max(4,vehicle.l*.5))){
      const sensor=mtNavSense(d,c,clamp(v*v/5+v+vehicle.l+12,24,140));
-     const limit=Math.min(2.4,Math.max(0,(q.w||6)*.5-vehicle.w*.5-.25));
-     const scan=mtNavScan(sensor,T,s,c,v,[0,limit*.55,-limit*.55,limit,-limit]);
+     const width=T.at(track.progress).w||6,limit=Math.min(2.4,Math.max(0,width*.5-vehicle.w*.5-.25));
+     const scan=mtNavScan(sensor,T,track,c,v,[0,limit*.55,-limit*.55,limit,-limit]);
      s.avoidOffset=scan.shift;s.clearDist=scan.complete?Infinity:scan.clear;s.obstacle=!scan.complete&&scan.clear<Math.min(10,v*v/4+4);
      if(s.obstacle&&scan.clear<=Math.max(2,vehicle.l*.25)&&v<.5){
       s.blockedTime=(s.blockedTime||0)+.2;
-      if(s.blockedTime>.8){blockAhead(s,d,T);beginRecovery(s,'障害物を検出・迂回',true);return;}
+      if(s.blockedTime>.8){blockAhead(s,d,T,track);beginRecovery(s,'障害物を検出・迂回',true);return;}
      }else s.blockedTime=0;
-    }else{s.avoidOffset=0;s.clearDist=Infinity;s.obstacle=false;}
+    }else{s.avoidOffset=0;s.clearDist=Infinity;s.obstacle=false;s.blockedTime=0;}
    }
-   if(s.deviationSince!=null)target=Math.min(target,2.6);
-   if(Number.isFinite(s.actualLimit))target=Math.min(target,s.actualLimit);
+   if(!following&&Number.isFinite(s.actualLimit))target=Math.min(target,s.actualLimit);
    if(Number.isFinite(s.clearDist))target=Math.min(target,Math.sqrt(2*1.6*Math.max(0,s.clearDist-2.5)));
-
    if(c.engineDamage>=1||c.v<-1.5)s.stopping='車両異常で停止';
-   
    if(waiting){target=0;s.lastProgress=s.time;s.waitTime=(s.waitTime||0)+elapsed;if(s.waitTime>45)s.stopping='周辺地図の読み込み待ちで停止'}
    else s.waitTime=0;
-   if(!s.stopping&&!waiting&&s.deviationSince==null&&s.time-(s.lastProgress||0)>12){blockAhead(s,d,T);beginRecovery(s,"スタックを検出・復帰を試行",true);return;}
+   if(!s.stopping&&!waiting&&s.time-(s.lastProgress||0)>12){blockAhead(s,d,T,track);beginRecovery(s,"スタックを検出・復帰を試行",true);return;}
    if(s.stopping&&v<.3){end(s.stopping,true);return}
-   // Sequential upshifts, synchronise to wheel speed and finish clutch re-engagement
-   // before accepting another request. Downshifts remain RPM-limited.
-   let gear=Math.max(1,c.gear),rpm=c.omega*radToRPM;
-   const wheel=Math.max(0,c.v)/radius,gearRPM=g=>wheel*ratio[g]*finalDrive*radToRPM;
-   if(s.shift!=null&&c.gear===s.shift){s.shift=null;s.shiftReady=s.time+.8;}
+   // Select the requested road-speed ratio (including 6/7-speed layouts).
+   const rpm=c.omega*radToRPM,wheel=Math.max(0,c.v)/radius,gearRPM=g=>wheel*ratio[g]*finalDrive*radToRPM;
+   const gears=[...new Set(Object.values(gearMap).filter(g=>g>0&&ratio[g]>0))].sort((a,b)=>a-b);
+   if(s.shift!=null&&c.gear===s.shift){s.shift=null;s.shiftReady=s.time+.65;}
    if(!s.stopping&&s.shift==null&&s.time>=(s.shiftReady||0)){
-    if(gear<Math.max(1,...Object.values(gearMap).filter(g=>g>0))&&rpm>4750&&gearRPM(gear+1)>1750&&target>v-.35&&c.clutch<.18&&Math.abs(err)<.34)gear++;
-    else if(gear>1&&(v<3.3||rpm<1450||target<4&&v<5)&&gearRPM(gear-1)<4450)gear--;
-    if(gear!==c.gear)s.shift=gear>c.gear?Math.min(gear,Math.max(1,c.gear+1)):gear;
+    // Estimate grade and rolling load from the active vehicle and roadway.
+    if(!s.gearLoad||s.time>=s.gearLoad.next){
+     const grade=slopeVector(c.x,c.y),along=grade.x*Math.sin(c.a)-grade.y*Math.cos(c.a);
+     s.gearLoad={force:mass*9.81*along+(c.surfaceState?.roll??mass*9.81*.014)+.41*vehicle.w*vehicle.h/2.23*v*v,next:s.time+.25};
+    }
+    const forecast=T.at(track.progress+Math.max(5,v*2.6)).v;
+    const demand=Math.max(0,Math.min(1.45,(target-v)*.32));
+    const need=Math.max(0,s.gearLoad.force+mass*demand);
+    const available=(g,r)=>Math.max(0,Math.min(clutchCapacity,engineTorque*engineCurve(r)-engineFriction(r*rpmToRad))*ratio[g]*finalDrive*.91/radius);
+    const gear=mtNavGearPlan(c.gear,gears,gearRPM,available,need,v,target,forecast);
+    if(gear!==c.gear)s.shift=gear;
    }
-   if(s.shift!=null&&c.clutch>.88)c.gear=s.shift;
-   target=Math.max(0,target-.22);
+   if(s.shift!=null&&c.clutch>.88){if(s.shift<c.gear&&gearRPM(s.shift)>3800){s.shift=null;s.shiftReady=s.time+.45;}else c.gear=s.shift;}
+   target=Math.max(0,target-(following?0:.22));
    let throttle=clamp((target-v)*.35+.06,0,1),brake=clamp((v-target-.08)*.45,0,.9),clutch=0;
    if(v<4&&target>.8){
     clutch=clamp(.68-v*.17+(1700-rpm)/3500,.05,.86);
@@ -645,13 +866,13 @@ function createMTNavigation(){
    if(!c.running&&c.engineDamage<1&&v<2&&!s.stopping){c.running=true;c.ignitionOff=false;c.omega=1500*rpmToRad;c.stallTime=0}
    if(s.stopping){throttle=0;brake=.9;clutch=1}
    const pursuit=Math.abs(err)>1.25?Math.sign(err)*Math.max(Math.abs(Math.atan(wheelbase*2*Math.sin(err)/L)),.49):Math.atan(wheelbase*2*Math.sin(err)/L);
-   const adj=s.avoidOffset||0,forward=T.at(s.progress+look+1),dir=Math.atan2(forward.x-p.x,p.y-forward.y);
+   const adj=s.avoidOffset||0,forward=T.at(track.progress+look+1),dir=Math.atan2(forward.x-p.x,p.y-forward.y);
    const shifted=wrap(Math.atan2(p.x+Math.cos(dir)*adj-c.x,c.y-p.y-Math.sin(dir)*adj)-c.a);
    const corrected=adj?Math.atan(wheelbase*2*Math.sin(shifted)/Math.max(1.8,Math.hypot(p.x+Math.cos(dir)*adj-c.x,p.y+Math.sin(dir)*adj-c.y))):pursuit;
-   const steer=clamp((corrected+Math.atan2(c.u,Math.max(1,c.v))*.6-c.yaw*.09)/(.51/(1+Math.abs(c.v)*.025)),-1,1);
+   const steer=following&&!cont?approach(c.steer,0,elapsed):clamp((corrected+Math.atan2(c.u,Math.max(1,c.v))*.6-c.yaw*.09)/(.51/(1+Math.abs(c.v)*.025)),-1,1);
    s.cmd={throttle,brake,clutch,steer,turn:s.recovering||Math.abs(err)>.3};
   }
-  const q=s.cmd;c.parking=false;c.steer=approach(c.steer,q.steer,dt*(q.turn?Math.max(steerRate,Math.min(rapidSteerRate,1.9)):steerRate));c.throttle=approach(c.throttle,q.throttle,dt*2);c.brake=approach(c.brake,q.brake,dt*4);c.clutch=approach(c.clutch,q.clutch,dt*4);
+  const q=s.cmd;c.parking=false;c.steer=approach(c.steer,q.steer,dt*(q.turn?Math.max(steerRate,Math.min(rapidSteerRate,1.9)):steerRate));c.throttle=approach(c.throttle,q.throttle,dt*(s.shift!=null?10:2));c.brake=approach(c.brake,q.brake,dt*4);c.clutch=approach(c.clutch,q.clutch,dt*4);
  }
- return {get selecting(){return selecting},choose,choosePoint,overlay,frame,step,telemetry,end,resetNotice};
+ return {get selecting(){return selecting},choose,choosePoint,overlay,frame,step,telemetry,end,resetNotice,guidance};
 }
