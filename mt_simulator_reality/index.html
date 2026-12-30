@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB Reality · v3.84</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB Reality · v3.87</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#10151a;--panel:#1b242c;--line:#34414a;--text:#e8eff2;--muted:#9babb5;--accent:#64d7c2;--warn:#ffb35b}body{margin:0;background:var(--bg);font:14px system-ui,sans-serif;color:var(--text);user-select:none}button,input{font:inherit}button{cursor:pointer;touch-action:none;border:1px solid var(--line);background:#29343e;color:var(--text);border-radius:7px;padding:9px 12px}button:hover{background:#354653}button.active{background:#245b53;border-color:var(--accent);color:#fff}button:focus-visible{outline:2px solid var(--accent)}header{max-width:1250px;margin:auto;padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:.12em;margin:0}header small,.muted{color:var(--muted)}.toolbar{display:flex;gap:7px;flex-wrap:wrap}main{max-width:1250px;margin:auto;padding:0 18px 20px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.scene{position:relative;min-height:410px;aspect-ratio:1.45}#world{width:100%;height:100%;display:block;background:#526954}.hud{position:absolute;left:12px;top:12px;background:#10191de8;padding:10px 13px;border:1px solid #ffffff25;border-radius:8px;pointer-events:none}.hud b{font-size:14px}.hud div{margin-top:4px;color:#c9d6d9;font-size:12px}.notice{min-height:52px;padding:11px 14px;display:flex;align-items:center;gap:10px}.notice:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.notice.warn:before{background:var(--warn)}.notice.warn{color:#ffd3a3}.instrument{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.dial{position:relative;min-width:0;text-align:center}.dial canvas{width:100%;height:auto;display:block}.readout{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:-12px;font-variant-numeric:tabular-nums}.readout strong{font-size:30px;line-height:1}.readout span{font-size:11px;color:var(--muted)}.status{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}.status>div{background:var(--panel);padding:10px;text-align:center}.status small{display:block;color:var(--muted);font-size:11px}.status strong{font-size:18px;font-variant-numeric:tabular-nums}.controls{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.section-title{font-size:11px;color:var(--muted);letter-spacing:.13em;margin:0 0 8px}.shifter{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;position:relative}.shifter button{padding:5px 3px;min-height:43px;font-weight:700;font-size:17px;line-height:1.1}.shifter small{display:block;font-size:10px;font-weight:400;color:#b5c6ce}.shifter .neutral{grid-column:1/-1;min-height:30px;font-size:14px}.shifter .neutral small{display:inline;margin-left:6px}.pedals{display:flex;gap:7px;align-items:stretch;justify-content:space-between}.pedal{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none!important}.pedal .track{width:100%;height:91px;border-radius:6px;background:#10171c;border:1px solid var(--line);position:relative;overflow:hidden}.fill{position:absolute;bottom:0;left:0;right:0;height:0;background:var(--accent);transition:height .04s linear;opacity:.8}.pedal:nth-child(2) .fill{background:#ef8a79}.pedal:nth-child(3) .fill{background:#e7c374}.pedal .track:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18px,#ffffff14 18px 19px)}.pedal small{font-size:10px;white-space:nowrap;color:var(--muted)}.pedal b{font-size:11px;white-space:nowrap}.pedal .pct{font-size:11px;font-variant-numeric:tabular-nums;line-height:16px;height:16px;white-space:nowrap}
 .pedal .holdBadge{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-size:11px;line-height:16px;font-weight:700;padding:0 6px;color:#90f6df;background:#0b242b;border-radius:4px;box-shadow:0 0 0 1px #64d7c288}.steer{display:flex;align-items:center;gap:8px;grid-column:1/-1}.steer button{flex:1;min-width:0;padding:6px 2px;line-height:1.3}.steer button small{font-size:10px;color:var(--muted)}.steer .wheel{flex:none}.wheel{width:44px;height:44px;border:5px solid #91a3ac;border-radius:50%;position:relative;transition:transform .05s linear}.wheel:before{content:'';height:4px;background:#91a3ac;position:absolute;left:0;right:0;top:14px}.wheel:after{content:'';width:4px;background:#91a3ac;position:absolute;top:14px;bottom:0;left:15px}.detail{padding:12px 14px}.detail h2{font-size:13px;margin:0 0 8px}.detail p{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.6}.detail input{width:100%;accent-color:var(--accent)}.detail label{font-size:12px}.left,.right{display:flex;flex-direction:column;gap:12px}.practice{display:flex;gap:6px;flex-wrap:wrap}.practice button{font-size:12px;padding:6px 9px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:0 12px 10px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.warntext{color:var(--warn)!important}@media(max-width:800px){main{grid-template-columns:1fr;padding:0 9px 12px}header{padding:12px 9px}.scene{min-height:290px}.controls{gap:10px}.dial canvas{max-height:160px}} 
@@ -448,6 +448,16 @@ body.drive-mode{scrollbar-gutter:stable}
 #driveScreen #courseReloadBtn{width:100%;padding:7px 8px;font-size:12px;font-weight:700;background:#f5bd68;border-color:#f5bd68;color:#24251f;line-height:1.4}
 #driveScreen #courseReloadBtn:hover{background:#ffd28a}
 #driveScreen #courseReloadBtn:disabled{opacity:.6;cursor:wait}
+#driveScreen #navStuckNotice{position:absolute;z-index:12;right:8px;top:45px;width:min(310px,calc(100% - 16px));padding:11px 12px;border:1px solid #e9b86a;border-left:4px solid #ffc46b;border-radius:9px;background:#222a2ff7;color:#f3f2eb;box-shadow:0 6px 20px #0008;pointer-events:auto}
+#driveScreen #navStuckNotice[hidden]{display:none!important}
+#driveScreen .courseReloadTop{display:flex;align-items:center;gap:8px;color:#ffd28a;font-size:13px;line-height:1.35}
+#driveScreen .courseReloadIcon{display:grid;place-items:center;width:19px;height:19px;flex:0 0 19px;background:#ffbf65;color:#25221c;font-weight:900;border-radius:50%}
+#driveScreen #navStuckReason{font-size:12px;margin:6px 0 8px;line-height:1.45;overflow-wrap:anywhere;color:#dbd9d0}
+#driveScreen #navRestartBtn{width:100%;padding:7px 8px;font-size:12px;font-weight:700;background:#f5bd68;border-color:#f5bd68;color:#24251f;line-height:1.4}
+#driveScreen #navRestartBtn:hover{background:#ffd28a}
+#driveScreen #navRestartBtn:disabled{opacity:.6;cursor:wait}
+#driveScreen #navStuckNotice{top:148px;z-index:13}#mapStack:has(#courseReloadNotice[hidden]) #navStuckNotice{top:45px}#navStuckCancel{width:100%;margin-top:6px;font-size:12px}
+
 </style><style>.realHeader,.realTests label{display:flex;align-items:center;gap:12px}
 #realPanel h2{margin:0}
 #realSwitch{min-width:64px;padding:5px 12px}
@@ -527,10 +537,10 @@ body.drive-mode{scrollbar-gutter:stable}
 #navDialog .navTop label{font-size:14px}
 #navDialog .navTop input{margin:0}
 </style></head>
-<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB Reality <small>v3.84</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>共通 manifest.json に登録されたコースから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [B]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="roadDump" type="button">周辺道路を書き出す</button><button id="rearToggle">後方確認 [N]</button><button id="fullscreen">全画面・キー優先</button></div><div id="volumeMenu"><button id="volumeToggle" type="button" aria-expanded="false" aria-controls="volumePanel">音量 <span id="volumeHeaderValue">100%</span> ▾</button><section id="volumePanel" hidden aria-label="音量調整"><div class="volumePanelHead"><strong>音量調整</strong><button id="volumeClose" type="button" aria-label="音量操作盤を閉じる">閉じる ×</button></div><div class="volumeField"><label for="volume_master">全体音量<output id="volumeVal_master" for="volume_master">100%</output></label><input id="volume_master" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_engine">エンジン・駆動音<output id="volumeVal_engine" for="volume_engine">100%</output></label><input id="volume_engine" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_tire">タイヤ・路面音<output id="volumeVal_tire" for="volume_tire">100%</output></label><input id="volume_tire" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_effects">警告音・操作音<output id="volumeVal_effects" for="volume_effects">100%</output></label><input id="volume_effects" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_ground">ダート・雪の走行音<output id="volumeVal_ground" for="volume_ground">40%</output></label><input id="volume_ground" type="range" min="0" max="100" step="5" value="40"></div><div class="volumePanelFoot"><button id="volumeReset" type="button">初期値に戻す</button><button id="volumeMute" type="button" aria-pressed="false">ミュート</button></div></section></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div id="steerModeHud" data-mode="angle" role="status" aria-live="polite" aria-atomic="true" title="Mキーで操舵モード切替 / H・L 2連打で急操舵"><span class="steerModeHudLabel">操舵</span><strong id="steerModeHudValue">角度保持</strong><kbd aria-label="Mキーで切替">M</kbd></div><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
+<body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB Reality <small>v3.87</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>共通 manifest.json に登録されたコースから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [B]</button><button id="viewToggle" class="active">三人称視点 [P]</button><button id="roadDump" type="button">周辺道路を書き出す</button><button id="rearToggle">後方確認 [N]</button><button id="fullscreen">全画面・キー優先</button></div><div id="volumeMenu"><button id="volumeToggle" type="button" aria-expanded="false" aria-controls="volumePanel">音量 <span id="volumeHeaderValue">100%</span> ▾</button><section id="volumePanel" hidden aria-label="音量調整"><div class="volumePanelHead"><strong>音量調整</strong><button id="volumeClose" type="button" aria-label="音量操作盤を閉じる">閉じる ×</button></div><div class="volumeField"><label for="volume_master">全体音量<output id="volumeVal_master" for="volume_master">100%</output></label><input id="volume_master" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_engine">エンジン・駆動音<output id="volumeVal_engine" for="volume_engine">100%</output></label><input id="volume_engine" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_tire">タイヤ・路面音<output id="volumeVal_tire" for="volume_tire">100%</output></label><input id="volume_tire" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_effects">警告音・操作音<output id="volumeVal_effects" for="volume_effects">100%</output></label><input id="volume_effects" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_ground">ダート・雪の走行音<output id="volumeVal_ground" for="volume_ground">40%</output></label><input id="volume_ground" type="range" min="0" max="100" step="5" value="40"></div><div class="volumePanelFoot"><button id="volumeReset" type="button">初期値に戻す</button><button id="volumeMute" type="button" aria-pressed="false">ミュート</button></div></section></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div id="steerModeHud" data-mode="angle" role="status" aria-live="polite" aria-atomic="true" title="Mキーで操舵モード切替 / H・L 2連打で急操舵"><span class="steerModeHudLabel">操舵</span><strong id="steerModeHudValue">角度保持</strong><kbd aria-label="Mキーで切替">M</kbd></div><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
 <svg class="allowedSign" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="#075eb1" stroke="#f3faff" stroke-width="1.7"/><path id="oneWayArrow" d="M16 4 27 16H19.5V27H12.5V16H5Z" fill="#fff"/></svg>
 <svg class="wrongSign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dc2632" stroke="#fff" stroke-width="1.7"/><path fill="#fff" d="M5 13H27V19H5Z"/></svg>
-<span id="oneWayLabel">一方通行</span></div><div id="speedLimitHud" hidden aria-label="現在の制限速度"><small>制限速度</small><svg viewBox="0 0 60 60" role="img" aria-label="制限速度"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c5c9cc" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="#fff" stroke="#d42c35" stroke-width="6"/><text id="speedLimitValue" x="30" y="31" dominant-baseline="central" text-anchor="middle" fill="#16438a" font-size="26" font-weight="800">--</text></svg></div></div></div><div id="chunkHud" hidden></div></div><div class="driveLayout"><div class="scene"><canvas id="world"></canvas><div id="autoBadge" hidden><span id="autoStatus" role="status"></span><button id="autoStop" type="button">中止 / Esc</button></div><div id="bodyHud" hidden><span id="bodyRead"></span><button type="button" id="upright" hidden>車体を起こす</button></div><div id="brakeAlert" role="alert" hidden>⚠ サイドブレーキ作動中　B で解除</div></div><div id="mapStack" aria-label="走行マップ"><aside id="courseReloadNotice" hidden role="status" aria-live="polite"><div class="courseReloadTop"><span class="courseReloadIcon" aria-hidden="true">!</span><strong>コースの再読み込みが必要</strong></div><p id="courseReloadReason"></p><button type="button" id="courseReloadBtn">現在地からコースを再読み込み</button></aside><div class="mapCard"><div class="mapHeading"><span id="overviewTitle">全域マップ</span><button id="destOpen" type="button" aria-haspopup="dialog" title="停車中に地名・道路名・座標から移動先を検索">検索</button><button id="navOpen" type="button" title="地図で目的地を選んで自動運転">目的地設定</button><button id="autoOpen" class="autoMapButton" type="button" aria-haspopup="dialog" title="自動運転シミュレートを選択"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="2"/><path d="M2.5 8h5.8m3.4 0h5.8M10 12v6"/></svg>自動運転</button><button id="mapFit" type="button" title="全域倍率に戻す（走行中の追従ON時は車両中心）">全域</button><button id="mapCenter" type="button" title="車両位置を中心にする">現在地</button></div><div class="mapViewport"><canvas id="courseMap" width="480" height="352" aria-label="コース全域：ホイールで拡大縮小、ドラッグで移動"></canvas></div><div class="mapHelp"><span id="mapZoomLabel">1.0×</span><br><button id="mapFollow" type="button" aria-pressed="true" title="走行中に車両位置を自動追従する">自動追従 ON</button> <span id="mapFollowHint">ホイール：拡大縮小 / ドラッグ：移動</span></div></div><div class="mapCard"><span>現在地周辺 <small id="parkingCount">北↑</small></span><div class="mapViewport"><canvas id="localMap" width="480" height="352" aria-label="現在地周辺の拡大マップ"></canvas></div></div></div></div><div class="driveNoticeRow"><div class="notice" id="notice">ニュートラルでエンジン始動中　クラッチを踏んで1速に入れよう</div><button type="button" id="timeMode" aria-keyshortcuts="T" title="Tで昼・夕方・夜・明け方を切替"></button><button type="button" id="lamps" aria-keyshortcuts="F" title="Fで自動・ロー・ハイ・消灯を切替"></button><button type="button" id="driveGoogleMap"  disabled title="実在する道路コースで利用可能">Googleマップで実際の道路を見る ↗</button><button type="button" id="driveReset" title="現在のコースの開始地点に戻る">↻ リセット</button></div></section>
+<span id="oneWayLabel">一方通行</span></div><div id="speedLimitHud" hidden aria-label="現在の制限速度"><small>制限速度</small><svg viewBox="0 0 60 60" role="img" aria-label="制限速度"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c5c9cc" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="#fff" stroke="#d42c35" stroke-width="6"/><text id="speedLimitValue" x="30" y="31" dominant-baseline="central" text-anchor="middle" fill="#16438a" font-size="26" font-weight="800">--</text></svg></div></div></div><div id="chunkHud" hidden></div></div><div class="driveLayout"><div class="scene"><canvas id="world"></canvas><div id="autoBadge" hidden><span id="autoStatus" role="status"></span><button id="autoStop" type="button">中止 / Esc</button></div><div id="bodyHud" hidden><span id="bodyRead"></span><button type="button" id="upright" hidden>車体を起こす</button></div><div id="brakeAlert" role="alert" hidden>⚠ サイドブレーキ作動中　B で解除</div></div><div id="mapStack" aria-label="走行マップ"><aside id="navStuckNotice" hidden role="status" aria-live="polite"><div class="courseReloadTop"><span class="courseReloadIcon" aria-hidden="true">!</span><strong>自動運転：スタック</strong></div><p id="navStuckReason"></p><button type="button" id="navRestartBtn">近くの道路から再発進</button><button type="button" id="navStuckCancel">自動運転を中止</button></aside><aside id="courseReloadNotice" hidden role="status" aria-live="polite"><div class="courseReloadTop"><span class="courseReloadIcon" aria-hidden="true">!</span><strong>コースの再読み込みが必要</strong></div><p id="courseReloadReason"></p><button type="button" id="courseReloadBtn">現在地からコースを再読み込み</button></aside><div class="mapCard"><div class="mapHeading"><span id="overviewTitle">全域マップ</span><button id="destOpen" type="button" aria-haspopup="dialog" title="停車中に地名・道路名・座標から移動先を検索">検索</button><button id="navOpen" type="button" title="地図で目的地を選んで自動運転">目的地設定</button><button id="autoOpen" class="autoMapButton" type="button" aria-haspopup="dialog" title="自動運転シミュレートを選択"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="2"/><path d="M2.5 8h5.8m3.4 0h5.8M10 12v6"/></svg>自動運転</button><button id="mapFit" type="button" title="全域倍率に戻す（走行中の追従ON時は車両中心）">全域</button><button id="mapCenter" type="button" title="車両位置を中心にする">現在地</button></div><div class="mapViewport"><canvas id="courseMap" width="480" height="352" aria-label="コース全域：ホイールで拡大縮小、ドラッグで移動"></canvas></div><div class="mapHelp"><span id="mapZoomLabel">1.0×</span><br><button id="mapFollow" type="button" aria-pressed="true" title="走行中に車両位置を自動追従する">自動追従 ON</button> <span id="mapFollowHint">ホイール：拡大縮小 / ドラッグ：移動</span></div></div><div class="mapCard"><span>現在地周辺 <small id="parkingCount">北↑</small></span><div class="mapViewport"><canvas id="localMap" width="480" height="352" aria-label="現在地周辺の拡大マップ"></canvas></div></div></div></div><div class="driveNoticeRow"><div class="notice" id="notice">ニュートラルでエンジン始動中　クラッチを踏んで1速に入れよう</div><button type="button" id="timeMode" aria-keyshortcuts="T" title="Tで昼・夕方・夜・明け方を切替"></button><button type="button" id="lamps" aria-keyshortcuts="F" title="Fで自動・ロー・ハイ・消灯を切替"></button><button type="button" id="driveGoogleMap"  disabled title="実在する道路コースで利用可能">Googleマップで実際の道路を見る ↗</button><button type="button" id="driveReset" title="現在のコースの開始地点に戻る">↻ リセット</button></div></section>
 </div><div class="right driveTelemetry"><section class="panel"><div class="instrument"><div class="dial"><canvas id="rpm" width="230" height="156"></canvas><div class="readout"><strong id="rpmNum">0</strong><span>rpm</span></div></div><div class="dial"><canvas id="speed" width="230" height="156"></canvas><div class="readout"><strong id="speedNum">0</strong><span>km/h</span></div></div></div><div class="status"><div><small>ギア</small><strong id="gearNum">N</strong></div><div><small>エンジン</small><strong id="engine">OFF</strong></div><div><small>クラッチ伝達</small><strong id="couple">100%</strong></div></div></section>
 <div class="panel detail driveMechanics"><p id="mechanics">動力伝達：ニュートラル</p></div><section class="panel detail drivePedals" aria-label="ペダル表示"><h2>PEDALS</h2><div class="pedals"><button class="pedal" data-key="KeyV"><div class="track"><div class="fill" id="clutchFill"></div></div><b>クラッチ</b><small>V / 左Shift</small><span class="pct" id="clutchPct">0%</span></button><button class="pedal" data-key="Space"><div class="track"><div class="fill" id="brakeFill"></div><span class="holdBadge" id="brakeHold" hidden>固定</span></div><b>ブレーキ</b><small>Space</small><span class="pct" id="brakePct">0%</span></button><button class="pedal" data-key="ShiftRight"><div class="track"><div class="fill" id="throttleFill"></div><span class="holdBadge" id="throttleHold" hidden>固定</span></div><b>アクセル</b><small>右Shift</small><span class="pct" id="throttlePct">0%</span></button></div></section><details class="panel driveExtra"><summary>シフト・操舵パネル</summary><section class="panel controls"><div><h2 class="section-title">SHIFT / Hパターン</h2><div class="shifter"><button data-gear="-1">R<small>Q</small></button><button data-gear="2">2<small>W</small></button><button data-gear="4">4<small>E</small></button><button class="neutral" data-gear="0">N<small>S</small></button><button data-gear="1">1<small>Z</small></button><button data-gear="3">3<small>X</small></button><button data-gear="5">5<small>C</small></button></div></div><div><h2 class="section-title">STEER</h2><div class="steer"><button data-key="KeyH">H<br><small>左</small></button><button data-key="KeyJ">J<br><small>微左</small></button><div class="wheel" id="wheel"></div><button data-key="KeyK">K<br><small>微右</small></button><button data-key="KeyL">L<br><small>右</small></button></div></div></section>
 </details><details class="panel driveExtra"><summary>タイヤ・グリップ情報</summary><section class="panel detail"><h2>タイヤ / 路面グリップ</h2><div class="tireSummary"><span id="surfaceRead">摩擦係数 μ 0.95</span><span id="bodySlip">横滑り角 0.0°</span></div><div id="contactGrid" class="contactGrid" aria-label="4輪の路面接触"></div><div id="surfaceDynamics" class="tireSummary" style="margin-top:8px"></div><div class="tiregrid"><div class="axle"><b id="frontDrive">前輪 / 駆動輪</b><div class="griptrack"><div class="gripbar" id="frontGrip"></div></div><div class="state" id="frontState">グリップ</div><div class="read" id="frontRead">スリップ率 0%<br>荷重 0 N</div></div><div class="axle"><b id="rearDrive">後輪</b><div class="griptrack"><div class="gripbar" id="rearGrip"></div></div><div class="state" id="rearState">グリップ</div><div class="read" id="rearRead">スリップ率 0%<br>荷重 0 N</div></div></div><p>バーは摩擦限界の使用率　4輪ごとの材質・荷重・巻き込み・沈み込みを計算し、限界を超えると空転・ロック・横滑りが発生する　<span id="driveHelp"></span></p></section></details></div></main><section id="settingsScreen" hidden><div class="settingsShell"><aside class="settingsNav"><div class="settingsLabel">SETTINGS / MENU</div><h2>設定</h2><p>走行を一時停止中</p><nav aria-label="設定カテゴリ"><button type="button" data-settings-tab="map">地図・コース</button><button type="button" data-settings-tab="controls">操作・クラッチ</button><button type="button" data-settings-tab="road">路面・表示・音声</button><button type="button" data-settings-tab="garage">ガレージ</button><button type="button" data-settings-tab="help">操作説明</button></nav></aside><div class="settingsContent"><div class="settingsHead"><h2 id="settingsTitle">地図・コース</h2><span>PAUSED</span></div><section class="settingsPage" id="settings-map"><section id="realPanel" class="panel detail settingsCard">
@@ -616,7 +626,7 @@ body.drive-mode{scrollbar-gutter:stable}
 <div class="destBar destFoot"><div><strong id="destSelection"></strong><small>付近の道路に移動して車両を初期化</small></div><button type="button" id="destGo" disabled>ここへ移動</button></div>
 </div></dialog>
 <script src="../mt_simulator_datas/auto_simulate/controller_v2.js"></script>
-<script src="../mt_simulator_datas/auto_simulate/navigation_v5.js"></script>
+<script src="../mt_simulator_datas/auto_simulate/navigation_v8.js"></script>
 <script>
 'use strict';
 // All server data catalogs are embedded in the shared manifest in mt_simulator_datas.
@@ -2132,7 +2142,7 @@ function flattenTunnelForks(d){
  }
  if(d.passageFix)d.passageFix.forks=count;
 }
-// v3.84: branches of one shallow fork share a group, so lines inside a sibling's pavement are hidden.
+// v3.87: branches of one shallow fork share a group, so lines inside a sibling's pavement are hidden.
 function tagForkBranches(d){
  const adj=new Map();let id=0;
  for(const z of d.segments)for(const n of [z.a,z.b]){if(!adj.has(n))adj.set(n,[]);adj.get(n).push(z);}
@@ -2146,6 +2156,70 @@ function tagForkBranches(d){
  }
 }
 const sameFork=(z,q)=>!!z.forkIds&&!!q.forkIds&&[...z.forkIds].some(i=>q.forkIds.has(i));
+// Reconcile real non-connected crossings AFTER ramp/fork geometry is final.
+// The old pinned bridge ends can otherwise flatten a short bridge into a road below.
+function repairCrossingClearance(d,moved){
+ const level=z=>{const t=z.osm?.signTags||{},n=Number(t.layer);return Number.isFinite(n)&&n!==0?n:t.bridge&&t.bridge!=='no'?1:t.tunnel&&t.tunnel!=='no'?-1:z.kind==='bridge'?1:z.kind==='tunnel'?-1:0;};
+ const checks=[],seen=new Set(),gap=c=>Math.min(c.top.a.h,c.top.b.h)-Math.max(c.low.a.h,c.low.b.h);
+ for(const z of d.segments){
+  const l=level(z);if(!l)continue;
+  seen.clear();
+  for(let ix=Math.floor(Math.min(z.x,z.x2)/d.cell);ix<=Math.floor(Math.max(z.x,z.x2)/d.cell);ix++)for(let iy=Math.floor(Math.min(z.y,z.y2)/d.cell);iy<=Math.floor(Math.max(z.y,z.y2)/d.cell);iy++)for(const q of d.grid.get(ix+','+iy)||[]){
+   if(q===z||seen.has(q))continue;seen.add(q);
+   const k=level(q);
+   if(l===k||k&&q.at<z.at||z.osm?.wayId!=null&&z.osm.wayId===q.osm?.wayId||z.a===q.a||z.a===q.b||z.b===q.a||z.b===q.b||sameFork(z,q)||z.highwayForkIds?.some(id=>q.highwayForkIds?.includes(id)))continue;
+   const det=z.dx*q.dy-z.dy*q.dx;
+   if(Math.abs(det)<.20*z.l*q.l)continue;
+   const x=q.x-z.x,y=q.y-z.y,t=(x*q.dy-y*q.dx)/det,u=(x*z.dy-y*z.dx)/det;
+   if(t<-.001||t>1.001||u<-.001||u>1.001)continue;
+   const top=l>k?z:q,low=top===z?q:z;
+   // Leave room for the slab, crossfall and the adjacent overlapping pieces.
+   const posted=osmElevationValue(low.osm?.signTags?.['maxheight:physical'])??osmElevationValue(low.osm?.signTags?.maxheight);
+   checks.push({top,low,need:Math.max(6.65,posted>0&&posted<12?posted+1.45:0)});
+  }
+ }
+ const invalid=()=>checks.filter(c=>gap(c)<c.need-.025);
+ let pending=invalid();
+ if(!d.passageFix)d.passageFix={};
+ d.passageFix.crossings=checks.length;d.passageFix.clearanceBefore=pending.length;
+ if(!pending.length){d.passageFix.clearanceRemaining=0;return;}
+ // Only build the full connected graph for a map that actually needs repair.
+ const graph=new Map(),material=roadMaterialTable();
+ const v=n=>{if(!graph.has(n))graph.set(n,{n,original:n.h,links:[]});return graph.get(n);};
+ const link=(a,b,c)=>{a=v(a);b=v(b);a.links.push([b,c]);b.links.push([a,c]);};
+ for(const z of d.segments){
+  const end=n=>n.n!==2||n.rampJoinNormal||n.verticalJoin;
+  link(z.a,z.b,z.tollFlat?0:surfaceGradeLimit(z,material)*z.l*(end(z.a)||end(z.b)?2/3:.875));
+ }
+ for(const [n] of graph)if(n.verticalMate&&graph.has(n.verticalMate))link(n,n.verticalMate,0);
+ if(moved)for(const [main,ramp] of moved)if(ramp.rampJoinNormal&&graph.has(ramp)&&graph.has(ramp.rampJoinBase||main))link(ramp,ramp.rampJoinBase||main,0);
+ // A sparse envelope propagates changed elevations into connected approaches.
+ // It stops as soon as the neighbouring road can absorb the change by its grade.
+ function propagate(targets,sign){
+  const queue=[],queued=new Set();
+  const set=(a,h)=>{h=Math.max(a.original-12,Math.min(a.original+12,h));if(sign*(h-a.n.h)<.00001)return;a.n.h=h;if(!queued.has(a)){queue.push(a);queued.add(a);}};
+  for(const [n,h] of targets)set(v(n),h);
+  for(let i=0;i<queue.length;i++){const a=queue[i];queued.delete(a);for(const [b,c] of a.links)set(b,a.n.h-sign*c);}
+ }
+ for(let pass=0;pass<12&&pending.length;pass++){
+  const up=new Map(),down=new Map();
+  for(const c of pending){
+   const deficit=c.need-gap(c),hi=Math.min(c.top.a.h,c.top.b.h),lo=Math.max(c.low.a.h,c.low.b.h);
+   const share=level(c.top)<=0?.15:level(c.low)<0?.35:.70;
+   for(const n of [c.top.a,c.top.b])up.set(n,Math.max(up.get(n)??n.h,hi+deficit*share));
+   for(const n of [c.low.a,c.low.b])down.set(n,Math.min(down.get(n)??n.h,lo-deficit*(1-share)));
+  }
+  propagate(up,1);propagate(down,-1);
+  pending=invalid();
+ }
+ for(const z of d.segments){
+  if(Math.max(Math.abs(z.h0-z.a.h),Math.abs(z.h1-z.b.h))>.001)z.gradeAdjusted=true;
+  z.h0=z.a.h;z.h1=z.b.h;
+ }
+ d.passageFix.clearanceRemaining=pending.length;
+ d.passageFix.clearanceMin=checks.reduce((m,c)=>Math.min(m,gap(c)),Infinity);
+}
+
 function buildNetwork(d,roads=d.roads,imported=false,buildings=null){
  let segments=[],grid=new Map(),cell=16,total=0,nodes=new Map(),minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
  const key=(x,y,h)=>Math.round(x*10)+','+Math.round(y*10)+','+Math.round(h*5);
@@ -2165,7 +2239,7 @@ function buildNetwork(d,roads=d.roads,imported=false,buildings=null){
   smoothExpressAlignment(result,moved,spans);
   if(spans)limitSurveyedSurfaceGrades(result,moved,spans);
  }
- if(imported){tuckRampTails(result);flattenTunnelForks(result);tagForkBranches(result);}
+ if(imported){tuckRampTails(result);flattenTunnelForks(result);tagForkBranches(result);repairCrossingClearance(result,moved);}
  buildVerticalCurves(result);
  let startSeg=segments.reduce((a,b)=>{let score=z=>Math.hypot((z.x+z.x2)/2,(z.y+z.y2)/2)+(z.l<10?100:0)+(z.a.n>=3||z.b.n>=3?50:0)+(z.kind!=="ground"?3000:0);return score(b)<score(a)?b:a;});let a=Math.atan2(startSeg.dx,-startSeg.dy);let start={x:(startSeg.x+startSeg.x2)/2-Math.cos(a)*startSeg.w/4,y:(startSeg.y+startSeg.y2)/2-Math.sin(a)*startSeg.w/4,a,h:(startSeg.h0+startSeg.h1)/2};
  if(imported)start.h=deckHeight(result,startSeg,.5,start.x,start.y);
@@ -2938,20 +3012,35 @@ function formatDistance(m){return m>=1000?(m/1000).toFixed(2)+' km':Math.round(m
 for(const [k,d] of Object.entries(courseDefs)){if(k==='longStraight'||k==='realR12'||k==='netSapporo'||k==='netSosei'||k==='netOhashi'||k==='wideSapporo'){let h=document.createElement('h3');h.className='course-group';h.textContent=k==='wideSapporo'?'広域実道路（範囲指定・外部JSON対応）':k==='netOhashi'?'複雑な実在JCT・IC（模式 / OSM対応）':k==='netSosei'?'立体・曲線市街地（近似）':d.network?'実在市街地・自由走行':d.real?'実在道路モチーフ（近似）':'長距離コース';$('coursePicker').append(h);}let b=document.createElement('button');b.dataset.spawn=k;b.innerHTML=d.name+'<small>'+(d.wide?'範囲指定可 / 要データ取得':d.network?'自由走行 / 道路網':d.long?formatDistance(courses[k].total)+(d.loop?' / 周回':'')+(d.real?' / 近似':''):d.tag)+'</small>';$('coursePicker').append(b);if(courses[k]){let st=courses[k].start;spawn[k]=d.network?st:d.real?{...st,x:st.x-Math.cos(st.a)*d.width/4,y:st.y-Math.sin(st.a)*d.width/4}:st;}}
 let progress={index:0,time:0,started:false,done:false,hits:0,hitCones:new Set()}, bestTimes={};
 let roadQueryCache=[];let roadQueryCourse=null;
+let contactCellMap=null,contactCellGrid=null,contactCellX=NaN,contactCellY=NaN,contactCellList=null;
+function contactNeighbors(d,x,y){
+ const i=Math.floor(x/d.cell),j=Math.floor(y/d.cell);
+ if(d===contactCellMap&&d.grid===contactCellGrid&&i===contactCellX&&j===contactCellY)return contactCellList;
+ contactCellMap=d;contactCellGrid=d.grid;contactCellX=i;contactCellY=j;return contactCellList=d.grid.get(i+','+j)||[];
+}
 function nearestRoad(x,y,h=car?.h,previous=null){let d=courses[mode];if(roadQueryCourse!==d){roadQueryCourse=d;roadQueryCache=[];}for(let i=roadQueryCache.length-1;i>=0;i--){let q=roadQueryCache[i];if(q.x===x&&q.y===y&&q.h===h&&q.previous===previous)return q.result;}let result=nearestRoadUncached(x,y,h,previous);if(roadQueryCache.length>=12)roadQueryCache.shift();roadQueryCache.push({x,y,h,previous,result});return result;}
-function nearestRoadUncached(x,y,h=car?.h,previous=null,d=courses[mode],match=null){if(!d)return null;let list=d.grid.get(Math.floor(x/d.cell)+','+Math.floor(y/d.cell))||[],best=null,best2=Infinity;for(let z of list){
+function nearestRoadUncached(x,y,h=car?.h,previous=null,d=courses[mode],match=null){if(!d)return null;let list=contactNeighbors(d,x,y),best=null,best2=Infinity;for(let z of list){
  if(match&&(z.kind!==match.kind||z.osm?.wayId!==match.osm?.wayId))continue;
  let t=clamp(((x-z.x)*z.dx+(y-z.y)*z.dy)/(z.l*z.l),0,1),dx=x-z.x-z.dx*t,dy=y-z.y-z.dy*t,dd=roadHitDistance(z,t,dx,dy);
  if(d.network){if(z.a.n>=3&&!z.a.fillets)roundJunction(d,z.a);if(z.b.n>=3&&!z.b.fillets)roundJunction(d,z.b);}
  const bend=dd>(z.w/2)**2&&filletHit(d,z,x,y);
  if(bend)dd=(z.w/2)**2;
- let height=bend?filletLevel(bend,x,y):d.network?deckHeight(d,z,t,x,y):d.gradeIntegral?gradeHeight(d,z,t):roadHeightAt(z,t);let connected=previous&&(z===previous||z.a===previous.a||z.a===previous.b||z.b===previous.a||z.b===previous.b);if(d.network&&Number.isFinite(h)&&Math.abs(height-h)>(connected?Math.max(1.6,Math.abs(z.h1-z.h0)+.2):1.6))continue;let raw=((x-z.x)*z.dx+(y-z.y)*z.dy)/(z.l*z.l),over=Math.abs(raw-t)*z.l;let score=d.network?Math.sqrt(dd)-z.w/2+(dd>(z.w/2+.15)**2?20:0)+(Number.isFinite(h)?Math.abs(height-h)*3:0)-(connected?2:0)+over*1.5:dd;if(score<best2){best2=score;best={z,t,dd,bend};}}return best;}
+ let connected=previous&&(z===previous||z.a===previous.a||z.a===previous.b||z.b===previous.a||z.b===previous.b);
+ const raw=((x-z.x)*z.dx+(y-z.y)*z.dy)/(z.l*z.l),over=Math.abs(raw-t)*z.l;
+ const base=d.network?Math.sqrt(dd)-z.w/2+(dd>(z.w/2+.15)**2?20:0)-(connected?2:0)+over*1.5:dd;
+ if(base>=best2)continue;
+ const height=bend?filletLevel(bend,x,y):d.network?deckHeight(d,z,t,x,y):d.gradeIntegral?gradeHeight(d,z,t):roadHeightAt(z,t);
+ if(d.network&&Number.isFinite(h)&&Math.abs(height-h)>(connected?Math.max(1.6,Math.abs(z.h1-z.h0)+.2):1.6))continue;
+ const score=base+(d.network&&Number.isFinite(h)?Math.abs(height-h)*3:0);if(score<best2){best2=score;best={z,t,dd,bend};}}return best;}
 // Physical support is not a nearest-centreline lookup. Test the same
 // interpolated cross sections that form the drawn pavement, including aux lanes.
 function roadDeckFootprint(d,z,x,y){
  const raw=((x-z.x)*z.dx+(y-z.y)*z.dy)/(z.l*z.l),t0=clamp(raw,0,1),dx=x-z.x-z.dx*t0,dy=y-z.y-z.dy*t0;
- const dd0=roadHitDistance(z,t0,dx,dy);
  const ordinary=z.kind==='ground'&&!expressKind(z);
+ const maxW=z.contactHalfWidth??(z.contactHalfWidth=z.w/2+Math.max(auxWidth(z,-1,0),auxWidth(z,-1,1),auxWidth(z,1,0),auxWidth(z,1,1)));
+ const distant=dx*dx+dy*dy>(maxW*2+1)**2;
+ if(distant&&(!ordinary||(!z.roundCuts&&(z.a.n<3||z.a.fillets)&&(z.b.n<3||z.b.fillets))))return null;
+ const dd0=roadHitDistance(z,t0,dx,dy);
  // A clamped projection beyond a segment is not a patch of level pavement.
  // Use the mesh cross sections first, and reserve caps for actual openings.
  if(ordinary&&dd0>(z.w/2+.15)**2){
@@ -2961,8 +3050,7 @@ function roadDeckFootprint(d,z,x,y){
   if(bend)return {z,t:t0,dd:(z.w/2)**2,bend};
  }
  // Reject distant candidates before touching the cached render normals.
- const maxW=z.w/2+Math.max(auxWidth(z,-1,0),auxWidth(z,-1,1),auxWidth(z,1,0),auxWidth(z,1,1));
- if(Math.hypot(dx,dy)>maxW*2+1)return null;
+ if(distant)return null;
  const [a,b]=renderSections(d,z),dnx=b[0]-a[0],dny=b[1]-a[1];
  let t=raw;
  for(let i=0;i<3;i++){
@@ -3000,11 +3088,22 @@ function deckConnected(a,b){
  }
  return false;
 }
+const contactBounds=new WeakMap();
+function deckProbeBounds(z){
+ let b=contactBounds.get(z);if(b)return b;
+ const ordinary=z.kind==='ground'&&!expressKind(z);
+ const padding=(z.w/2+Math.max(auxWidth(z,-1,0),auxWidth(z,-1,1),auxWidth(z,1,0),auxWidth(z,1,1)))*2+1;
+ b={loX:Math.min(z.x,z.x2)-padding,hiX:Math.max(z.x,z.x2)+padding,loY:Math.min(z.y,z.y2)-padding,hiY:Math.max(z.y,z.y2)+padding,ordinary};
+ contactBounds.set(z,b);return b;
+}
 function contactDeckAt(d,x,y,ref,slot=null){
  if(!d?.network)return null;
- const list=expressNeighbors(d,x,y);let best=null,bestScore=-Infinity;
+ const list=contactNeighbors(d,x,y);let best=null,bestScore=-Infinity;
  const previous=slot?.segment,lastH=slot?.lastH,move=Number.isFinite(slot?.sx+slot?.sy)?Math.hypot(x-slot.sx,y-slot.sy):0;
  for(const z of list){
+  // Do not cull a rounded junction until its fillets have been generated.
+  const bounds=deckProbeBounds(z);
+  if((x<bounds.loX||x>bounds.hiX||y<bounds.loY||y>bounds.hiY)&&(!bounds.ordinary||(!z.roundCuts&&(z.a.n<3||z.a.fillets)&&(z.b.n<3||z.b.fillets))))continue;
   const q=roadDeckFootprint(d,z,x,y);if(!q)continue;
   const h=supportHeight(d,q,x,y);if(!Number.isFinite(h))continue;
   const connected=deckConnected(previous,z);
@@ -4268,20 +4367,45 @@ function drawDivider(q,emit){
  }
 }
 
+const guardContactCache=new WeakMap(),guardBeamCache=new WeakMap(),collisionBaseCache=new WeakMap();
+function guardContactCandidates(d,ix,ex,iy,ey){
+ let cache=guardContactCache.get(d);
+ if(!cache||cache.grid!==d.grid){cache={grid:d.grid,items:new Map()};guardContactCache.set(d,cache);}
+ const key=ix+','+ex+','+iy+','+ey;let list=cache.items.get(key);if(list)return list;
+ list=[];const seen=new Set();for(let i=ix;i<=ex;i++)for(let j=iy;j<=ey;j++)for(const z of d.grid.get(i+','+j)||[]){
+  if(seen.has(z))continue;seen.add(z);if(expressKind(z)&&z.kind!=='tunnel')list.push(z);
+ }
+ if(cache.items.size>=48)cache.items.delete(cache.items.keys().next().value);
+ cache.items.set(key,list);return list;
+}
+function guardBeamPoint(d,z,t,side){
+ const [a,b]=renderSections(d,z),w=roadEdge(z,side,t)+side*.10;
+ return [z.x+z.dx*t+(a[0]+(b[0]-a[0])*t)*w,z.y+z.dy*t+(a[1]+(b[1]-a[1])*t)*w];
+}
+function guardBeamPieces(d,z,side){
+ let p=guardBeamCache.get(z);if(!p){p=[];guardBeamCache.set(z,p);}
+ const i=side<0?0:1;if(p[i])return p[i];
+ return p[i]=expressGuardRuns(d,z,side).map(r=>{
+  const a=guardBeamPoint(d,z,r.lo/z.l,side),b=guardBeamPoint(d,z,r.hi/z.l,side),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+  return {r,a,b,len,tx:dx/len,ty:dy/len};
+ }).filter(q=>q.len>=1e-6);
+}
+function collisionBuildingBase(d,o){
+ let cache=collisionBaseCache.get(d);if(!cache){cache=new WeakMap();collisionBaseCache.set(d,cache);}
+ if(cache.has(o))return cache.get(o);const h=buildingBase(d,o);cache.set(o,h);return h;
+}
 function expressGuardContact(c,d,old){
  dividerContact(c,d,old);
  const reach=(c.tractor?Math.hypot(5.8,vehicle.h):c.body3?.reach||Math.hypot(vehicle.w/2,vehicle.l/2))+.25;
- const ox=old.x,oy=old.y,cell=d.cell,seen=new Set();
- for(let ix=Math.floor((Math.min(ox,c.x)-reach)/cell);ix<=Math.floor((Math.max(ox,c.x)+reach)/cell);ix++)for(let iy=Math.floor((Math.min(oy,c.y)-reach)/cell);iy<=Math.floor((Math.max(oy,c.y)+reach)/cell);iy++)for(let z of d.grid.get(ix+','+iy)||[]){
-  if(seen.has(z))continue;seen.add(z);if(!expressKind(z)||z.kind==='tunnel')continue;
+ const ox=old.x,oy=old.y,cell=d.cell,movement=Math.hypot(c.x-ox,c.y-oy);
+ const candidates=guardContactCandidates(d,Math.floor((Math.min(ox,c.x)-reach)/cell),Math.floor((Math.max(ox,c.x)+reach)/cell),Math.floor((Math.min(oy,c.y)-reach)/cell),Math.floor((Math.max(oy,c.y)+reach)/cell));
+ for(const z of candidates){
   let t=clamp(((c.x-z.x)*z.dx+(c.y-z.y)*z.dy)/(z.l*z.l),0,1);
   if(Math.abs(c.h-deckHeight(d,z,t,c.x,c.y))>((c.tractor||c).body3?reach+1.2:1.5))continue;
   for(let side of [-1,1]){
-   const beam=t=>roadCrossPoint(d,z,t,roadEdge(z,side,t)+side*.10);
-   let mid=beam(t);if(Math.hypot(c.x-mid[0],c.y-mid[1])>reach+Math.hypot(c.x-ox,c.y-oy)+2)continue;
-   for(let r of expressGuardRuns(d,z,side)){
-    let a=beam(r.lo/z.l),b=beam(r.hi/z.l),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(len<1e-6)continue;
-    let tx=dx/len,ty=dy/len,nx=-ty,ny=tx;
+   const mid=guardBeamPoint(d,z,t,side);if((c.x-mid[0])**2+(c.y-mid[1])**2>(reach+movement+2)**2)continue;
+   for(const {r,a,b,len,tx,ty} of guardBeamPieces(d,z,side)){
+    let nx=-ty,ny=tx;
     let oldSide=(ox-a[0])*nx+(oy-a[1])*ny,sign=oldSide<0?-1:1;nx*=sign;ny*=sign;
     let pts=bodyCorners(c),lo=Infinity,hi=-Infinity,min=Infinity,max=-Infinity;
     for(let [x,y] of pts){let u=(x-a[0])*tx+(y-a[1])*ty,v=(x-a[0])*nx+(y-a[1])*ny;lo=Math.min(lo,u);hi=Math.max(hi,u);min=Math.min(min,v);max=Math.max(max,v);}
@@ -4347,7 +4471,7 @@ function buildingWallResponse(c,hit,h,foot,height){
  return true;
 }
 let collisionBuildingCache=null;
-function buildingContacts(c,d){if(!d?.buildingGrid||!$('showBuildings').checked)return;let reach=Math.max(c.body3?.reach||0,Math.hypot(vehicle.w,vehicle.semi?11.6:vehicle.l)/2),cell=d.buildingCell,pad=(d.buildingMaxRadius??250)+reach+2,ix=Math.floor((c.x-pad)/cell),ex=Math.floor((c.x+pad)/cell),iy=Math.floor((c.y-pad)/cell),ey=Math.floor((c.y+pad)/cell),key=ix+','+ex+','+iy+','+ey+','+reach;if(!collisionBuildingCache||collisionBuildingCache.d!==d||collisionBuildingCache.grid!==d.buildingGrid||collisionBuildingCache.key!==key){let groups=[];for(let i=ix;i<=ex;i++)for(let j=iy;j<=ey;j++){let items=d.buildingGrid.get(i+','+j);if(!items?.length)continue;let rad=0;for(let o of items)rad=Math.max(rad,o.radius+reach);groups.push({items,i,j,rad});}collisionBuildingCache={d,key,groups,grid:d.buildingGrid};}for(let group of collisionBuildingCache.groups){let dx=Math.max(group.i*cell-c.x,0,c.x-(group.i+1)*cell),dy=Math.max(group.j*cell-c.y,0,c.y-(group.j+1)*cell);if(dx*dx+dy*dy>group.rad*group.rad)continue;for(let o of group.items){if(replacedFuelBuilding(d,o))continue;if((c.x-o.x)**2+(c.y-o.y)**2>(o.radius+reach)**2)continue;let h=buildingBase(d,o);if(c.h>h+o.height&&(!c.body3||c.body3.z-c.body3.reach>h+o.height))continue;
+function buildingContacts(c,d){if(!d?.buildingGrid||!$('showBuildings').checked)return;let reach=Math.max(c.body3?.reach||0,Math.hypot(vehicle.w,vehicle.semi?11.6:vehicle.l)/2),cell=d.buildingCell,pad=(d.buildingMaxRadius??250)+reach+2,ix=Math.floor((c.x-pad)/cell),ex=Math.floor((c.x+pad)/cell),iy=Math.floor((c.y-pad)/cell),ey=Math.floor((c.y+pad)/cell),key=ix+','+ex+','+iy+','+ey+','+reach;if(!collisionBuildingCache||collisionBuildingCache.d!==d||collisionBuildingCache.grid!==d.buildingGrid||collisionBuildingCache.key!==key){let groups=[];for(let i=ix;i<=ex;i++)for(let j=iy;j<=ey;j++){let items=d.buildingGrid.get(i+','+j);if(!items?.length)continue;let rad=0;for(let o of items)rad=Math.max(rad,o.radius+reach);groups.push({items,i,j,rad});}collisionBuildingCache={d,key,groups,grid:d.buildingGrid};}for(let group of collisionBuildingCache.groups){let dx=Math.max(group.i*cell-c.x,0,c.x-(group.i+1)*cell),dy=Math.max(group.j*cell-c.y,0,c.y-(group.j+1)*cell);if(dx*dx+dy*dy>group.rad*group.rad)continue;for(let o of group.items){if(replacedFuelBuilding(d,o))continue;if((c.x-o.x)**2+(c.y-o.y)**2>(o.radius+reach)**2)continue;let h=collisionBuildingBase(d,o);if(c.h>h+o.height&&(!c.body3||c.body3.z-c.body3.reach>h+o.height))continue;
  if(c.h+vehicle.h<h){
   if((c.body3?c.body3.z+c.body3.reach:c.h+vehicle.h)<buildingFooting(d,o,h))continue;
   const contact=nearestRoad(c.x,c.y,c.h);
@@ -5151,7 +5275,7 @@ function gradeHeight(d,z,t){return d.gradeIntegral?.((z.at+z.l*t)/d.total)||0;}
 function terrainHeight(x,y){let d=courses[mode];if(!d)return .08*clamp(-y-75,0,110);if(d.network)return d.ground?(d.imported&&d.elevation?vergeHeight(d,x,y,0,0):d.ground(x,y)):0;if(!d.grade)return 0;let n=nearestRoad(x,y);if(!n){let dd=Infinity;const check=z=>{let t=clamp(((x-z.x)*z.dx+(y-z.y)*z.dy)/(z.l*z.l),0,1),q=(x-z.x-z.dx*t)**2+(y-z.y-z.dy*t)**2;if(q<dd){dd=q;n={z,t,dd:q};}};if(d.terrainGrid.size){let c=d.terrainCell,ix=Math.floor(x/c),iy=Math.floor(y/c);for(let r=0;r<=64;r++){for(let a=ix-r;a<=ix+r;a++)for(let b=iy-r;b<=iy+r;b++){if(r&&Math.abs(a-ix)!==r&&Math.abs(b-iy)!==r)continue;for(let z of d.terrainGrid.get(a+','+b)||[])check(z);}let limit=Math.min(x-(ix-r)*c,(ix+r+1)*c-x,y-(iy-r)*c,(iy+r+1)*c-y);if(dd<=limit*limit)break;}if(!n)for(let z of d.segments)check(z);}else for(let z of d.segments)check(z);}return n?gradeHeight(d,n.z,n.t):0;}
 function v3(x,y,h=terrainHeight(x,y)){return {x,y,h};}
 // Expressway geometry: join consecutive strips and hide edges inside a neighboring ramp/mainline.
-function expressKind(z){let r=z.osm||{},h=r.highway,t=r.signTags||{};return h==='motorway_link'||(/_link$/.test(h||'')&&t.motorroad==='yes')?'ramp':h==='motorway'||t.motorroad==='yes'?'main':null;}
+function expressKind(z){const r=z.osm;if(!r)return null;if(r._expressClass!==undefined)return r._expressClass;const h=r.highway,m=r.signTags?.motorroad==='yes';return r._expressClass=h==='motorway_link'||m&&h?.endsWith('_link')?'ramp':h==='motorway'||m?'main':null;}
 function expressNeighbors(d,x,y){return d.grid.get(Math.floor(x/d.cell)+','+Math.floor(y/d.cell))||[];}
 function expressSection(d,z,end){let nx=-z.dy/z.l,ny=z.dx/z.l,n=end?z.b:z.a;if(!n)return [nx,ny];if(n.rampJoinNormal&&expressKind(z)==='ramp')return n.rampJoinNormal;if(n.localRampNormal&&!expressKind(z)){let a=n.localRampNormal,k=a[0]*nx+a[1]*ny;if(Math.abs(k)>.4)return k>0?a:[-a[0],-a[1]];}let best=null,score=.65;for(let q of expressNeighbors(d,n.x,n.y)){if(q===z||expressKind(q)!==expressKind(z)||(!expressKind(z)&&Math.abs(q.w-z.w)>.55&&!(n.n===2&&z.kind==='tunnel'&&q.kind==='tunnel'))||!(q.a===n||q.b===n)||!expressKind(z)&&((q.osm?.wayId!==z.osm?.wayId&&!(q.kind==='tunnel'&&z.kind==='tunnel'))||n.n>2))continue;let sign=(q.a===n?1:-1)*(end?1:-1),ux=q.dx/q.l*sign,uy=q.dy/q.l*sign,dot=ux*z.dx/z.l+uy*z.dy/z.l;if(dot>score){score=dot;best=[-uy,ux];}}if(!best)return [nx,ny];let mx=nx+best[0],my=ny+best[1],den=mx*nx+my*ny;return den>1e-6?[mx/den,my/den]:[nx,ny];}
 function expressOverlap(d,z,x,y,h){let kind=expressKind(z);if(!kind)return false;for(let q of expressNeighbors(d,x,y)){let k=expressKind(q);if(q===z||!k||k===kind)continue;let dot=(z.dx*q.dx+z.dy*q.dy)/(z.l*q.l);if(Math.abs(dot)<.55)continue;let raw=((x-q.x)*q.dx+(y-q.y)*q.dy)/(q.l*q.l),t=clamp(raw,0,1);if(Math.abs(raw-t)*q.l>q.w/2)continue;let hh=roadHeightAt(q,t);if(Math.abs(h-hh)>.65)continue;if(roadHitDistance(q,t,x-q.x-q.dx*t,y-q.y-q.dy*t)<(q.w/2-.10)**2)return true;}return false;}
@@ -9833,13 +9957,14 @@ $('mapFit').onclick=()=>{fitOverview();$('mapFit').blur();};$('mapCenter').oncli
 let jumpSequence=0;
 const navigation=typeof createMTNavigation==='function'?createMTNavigation():null;
 if(navigation){
- const recordedStep=autoStep,recordedEnd=autoEnd,recordedTelemetry=autoTelemetry;
+ const recordedStep=autoStep,recordedEnd=autoEnd,recordedTelemetry=autoTelemetry,recordedReset=autoReset;
+ autoReset=()=>{navigation.resetNotice();if(autoSession?.navigation)navigation.end('リセット');recordedReset();};
  autoStep=dt=>autoSession?.navigation?navigation.step(dt,autoSession):recordedStep(dt);
  autoEnd=(reason,...args)=>autoSession?.navigation?navigation.end(reason):recordedEnd(reason,...args);
  autoTelemetry=()=>autoSession?.navigation?navigation.telemetry(autoSession):recordedTelemetry();
  $('autoStop').addEventListener('click',()=>{if(autoSession?.navigation)autoEnd('中止')},true);
  document.addEventListener('pointerdown',e=>{if(autoSession?.navigation&&e.target.closest?.('[data-key],[data-gear],#start,#parking,#pickVehicle'))autoEnd('手動操作へ')},true);
-}else $('navOpen').onclick=()=>say('navigation_v5.js を mt_simulator_datas/auto_simulate に配置してね',true,5);
+}else $('navOpen').onclick=()=>say('navigation_v8.js を mt_simulator_datas/auto_simulate に配置してね',true,5);
 
 async function jumpToRoad(x,y){
  if(courses[mode]?.jp)return jpMove(courses[mode],{x,y},true,overviewTransform().scale);
@@ -9909,7 +10034,7 @@ $('spawnBridge').onclick=()=>{spawnOnLevel('bridge');$('spawnBridge').blur();};$
 function roadDumpData(radius=150){
  const d=courses[mode],ids=new Map(),id=n=>{if(!ids.has(n))ids.set(n,ids.size);return ids.get(n);},r=v=>Math.round(v*100)/100;
  const segments=(d?.segments||[]).filter(z=>Math.hypot((z.x+z.x2)/2-car.x,(z.y+z.y2)/2-car.y)<radius).map(z=>({a:id(z.a),b:id(z.b),x:r(z.x),y:r(z.y),x2:r(z.x2),y2:r(z.y2),h0:r(z.h0),h1:r(z.h1),w:r(z.w),kind:z.kind,way:z.osm?.wayId??null,highway:z.osm?.highway??null,tags:z.osm?.signTags??null,ground:d.ground?[r(d.ground(z.x,z.y)),r(d.ground(z.x2,z.y2))]:null}));
- return {version:'3.84',car:{x:r(car.x),y:r(car.y),h:r(car.h),a:r(car.a)},center:d?.center,passageFix:d?.passageFix??null,segments};
+ return {version:'3.87',car:{x:r(car.x),y:r(car.y),h:r(car.h),a:r(car.a)},center:d?.center,passageFix:d?.passageFix??null,segments};
 }
 $('roadDump').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(roadDumpData())],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='mt_roads_nearby.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('roadDump').blur();};
 $('restoreNetwork').onclick=()=>{let k=mode;if(courseDefs[k].network&&!osmBusy){if(courseDefs[k].elevation||k==='wideCustom'){say('外部JSONを再読み込みして変更',true);}else applyNetwork(k,courseDefs[k].roads,false);}$('restoreNetwork').blur();};
