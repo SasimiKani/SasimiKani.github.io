@@ -1,4 +1,4 @@
-// Navigation revision 20 — drop-in for navigation_v19.js (v2.124 / v3.110).
+// Navigation revision 21 — drop-in for navigation_v19.js (v2.127 / v3.113).
 // Estimated Japanese statutory limits when explicit OSM limits are absent.
 function mtNavLimit(t={},w=6,info={},direction=0){
  const common=info.common??parseSpeedLimit(t.maxspeed),f=info.forward??parseSpeedLimit(t['maxspeed:forward']),b=info.backward??parseSpeedLimit(t['maxspeed:backward']);
@@ -236,7 +236,7 @@ function mtNavFreeConditions(c,policy){
 }
 // Build a lane-centred route with corner rounding that respects the available width.
 function mtRouteSamples(path,stopAtEnd=true,policy=null,control=null){
- const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),lerp=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,limit:Math.min(a.limit||14,b.limit||14),w:Math.min(a.w||6,b.w||6),way:t<.5?a.way:b.way,controlled:!!(a.controlled||b.controlled)});
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),lerp=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,limit:Math.min(a.limit||14,b.limit||14),w:Math.min(a.w||6,b.w||6),way:t<.5?a.way:b.way,laneWay:b.laneWay??b.way,bx:(a.bx??a.x)+((b.bx??b.x)-(a.bx??a.x))*t,by:(a.by??a.y)+((b.by??b.y)-(a.by??a.y))*t,controlled:!!(a.controlled||b.controlled)});
  const raw=[];
  for(const p of path){if(raw.length&&dist(raw.at(-1),p)<.08)continue;raw.push(p)}
  // Remove redundant nearly collinear map vertices. Keep changes in road width or speed limit.
@@ -251,7 +251,7 @@ function mtRouteSamples(path,stopAtEnd=true,policy=null,control=null){
  if(simple.length<2)return simple.map((p,i)=>({...p,s:i,v:0}));
  const unit=(a,b)=>{const l=dist(a,b)||1;return {x:(b.x-a.x)/l,y:(b.y-a.y)/l}};
  const lane=simple.map((p,i)=>{
-  if(!i&&stopAtEnd)return p;
+  if(!i&&stopAtEnd)return {...p,bx:p.x,by:p.y,laneWay:p.way};
   const a=i?unit(simple[i-1],p):unit(p,simple[1]),b=i+1<simple.length?unit(p,simple[i+1]):a;
   const dot=a.x*b.x+a.y*b.y,w=p.w||6,n=p.lanes||Math.max(1,Math.round(w/3.3));
   // Follow the centre of the left travel lane, leaving body clearance to
@@ -261,7 +261,7 @@ function mtRouteSamples(path,stopAtEnd=true,policy=null,control=null){
   const defaultOffset=p.dir&&n===1?0:Math.min(1.55,w*.23);
   const offset=p.controlled||p.lanes>=3?Math.max(0,w*.5-edgeMargin):Math.min(defaultOffset,Math.max(0,w*.5-vehicleWidth*.5-.35));
   const m=offset/Math.max(.75,1+dot);
-  return {...p,x:p.x+(a.y+b.y)*m,y:p.y-(a.x+b.x)*m};
+  return {...p,bx:p.x,by:p.y,laneWay:p.way,x:p.x+(a.y+b.y)*m,y:p.y-(a.x+b.x)*m};
  });
  const pts=[lane[0]];
  for(let i=1;i<lane.length-1;i++){
@@ -270,9 +270,9 @@ function mtRouteSamples(path,stopAtEnd=true,policy=null,control=null){
   const v1=unit(a,b),v2=unit(b,c),angle=Math.acos(Math.max(-1,Math.min(1,v1.x*v2.x+v1.y*v2.y)));
   if(angle<.045){pts.push(b);continue}
   const width=Math.min(a.w||6,b.w||6,c.w||6),cut=Math.min(9,width*.9,l*.43,r*.43,Math.max(Math.max(6.5,control?.turnRadius||0)*Math.tan(angle/2),Math.min(9,0.22/Math.max(.001,Math.sin(angle/2)))));
-  const u=lerp(b,a,cut/l),v=lerp(b,c,cut/r),n=Math.max(4,Math.ceil(cut*2));
+  const u={...lerp(b,a,cut/l),laneWay:b.way},v=lerp(b,c,cut/r),n=Math.max(4,Math.ceil(cut*2));
   pts.push(u);
-  for(let j=1;j<=n;j++){const t=j/n;pts.push({...lerp(lerp(u,b,t),lerp(b,v,t),t),...(b.cue&&j===Math.ceil(n/2)?{cue:b.cue}:{})})}
+  for(let j=1;j<=n;j++){const t=j/n;pts.push({...lerp(lerp(u,b,t),lerp(b,v,t),t),laneWay:t<.5?b.way:c.way,...(b.cue&&j===Math.ceil(n/2)?{cue:b.cue}:{})})}
  }
  pts.push(lane.at(-1));const out=[{...pts[0],s:0,v:policy?policy.maxSpeed:pts[0].limit||14}];
  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],l=dist(a,b);if(l<.02)continue;const n=Math.ceil(l/1.3);for(let j=1;j<=n;j++){const p=lerp(a,b,j/n);out.push({...p,limit:b.limit??p.limit,s:out.at(-1).s+l/n,v:policy?policy.maxSpeed:b.limit??p.limit??14,...(j===n&&b.cue?{cue:b.cue}:{})})}}
@@ -313,12 +313,209 @@ function mtNavTrack(F,loc,c,s,v){
  };
  return {...best,bd,at};
 }
+// Lane guidance works on the route's distance axis; the original A* route is
+// retained for replanning, guidance cues and recovery. Match the actual drawn
+// segments by OSM way, not by the nearest (possibly opposite) carriageway.
+function mtLaneSmooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
+function mtLanePoint(d,z,t,offset){
+ if(typeof roadCrossPoint==='function'){const p=roadCrossPoint(d,z,t,offset);return {x:p[0],y:p[1]};}
+ return {x:z.x+z.dx*t-z.dy/z.l*offset,y:z.y+z.dy*t+z.dx/z.l*offset};
+}
+function mtLaneAux(z,side,t){const a=z.auxWidths?.[side<0?0:1];return a?Math.max(0,a[0]+(a[1]-a[0])*t):0;}
+function mtLaneMatch(d,p,ux,uy,way,car,near){
+ if(way==null||!d.grid||!d.cell)return null;
+ const set=new Set(contactNeighbors(d,p.x,p.y));
+ // Shifted motorway ramps may be outside the original map centreline's cell.
+ for(const dx of [-24,0,24])for(const dy of [-24,0,24])if(dx||dy)
+  for(const z of contactNeighbors(d,p.x+dx,p.y+dy))if(z.osm?.wayId===way)set.add(z);
+ let best=null,score=Infinity;
+ for(const z of set){
+  if(z.osm?.wayId!==way||!z.laneModel?.lanes?.length||z.l<.1)continue;
+  const dot=(z.dx*ux+z.dy*uy)/z.l,dir=dot>=0?1:-1,model=z.laneModel;
+  if(Math.abs(dot)<.50||model.one&&model.one!==dir)continue;
+  const raw=((p.x-z.x)*z.dx+(p.y-z.y)*z.dy)/(z.l*z.l),t=clamp(raw,0,1),over=Math.abs(raw-t)*z.l;
+  const distance=Math.hypot(p.x-z.x-z.dx*t,p.y-z.y-z.dy*t);
+  if(over>(z.rampAligned?8:4)||distance>z.w*.5+(z.rampAligned?27:4))continue;
+  const h=roadHeightAt(z,t);
+  if(near&&Number.isFinite(h)&&Math.abs(h-car.h)>Math.max(2,near*.16+1.4))continue;
+  const rank=distance+over*3+(1-Math.abs(dot))*8+(near&&Number.isFinite(h)?Math.abs(h-car.h)*.6:0);
+  if(rank<score){score=rank;best={z,t,dir,ux:z.dx/z.l*dir,uy:z.dy/z.l*dir};}
+ }
+ return best;
+}
+function mtLaneLegal(m,width){
+ if(!m)return [];
+ const model=m.z.laneModel;
+ return model.lanes.filter(l=>(l.dir===m.dir||!model.one&&model.n===1)&&l.width>=width+.18)
+  .sort((a,b)=>(a.offset-b.offset)*m.dir);
+}
+function mtLaneTurnTag(l,side){
+ const tags=String(l.turn||'').split(';').map(t=>t.trim());
+ if(!tags.some(t=>t&&t!=='none'))return 1;
+ return tags.some(t=>side<0?/^(left|slight_left|sharp_left|merge_to_left)$/.test(t):side>0?/^(right|slight_right|sharp_right|merge_to_right)$/.test(t):t==='through')?2:0;
+}
+function mtLaneChoice(lanes,side,base,force=false){
+ const matching=lanes.filter(l=>mtLaneTurnTag(l,side)>0);
+ if(!matching.length&&!force)return base;
+ const pool=matching.length?matching:lanes;
+ if(side){const explicit=pool.filter(l=>mtLaneTurnTag(l,side)===2);
+  const a=explicit.length?explicit:pool;return side<0?a[0]:a.at(-1);}
+ return pool.reduce((a,b)=>Math.abs(b.offset-base.offset)<Math.abs(a.offset-base.offset)?b:a,pool[0]);
+}
+function mtLaneGuide(d,F,loc,c,s,v){
+ const start=s.progress||0,end=F.at(-1).s,width=s.profile?.width||1.6;
+ const old=s.laneGuide;
+ if(old?.map===d&&old.route===F&&start>=old.from&&(old.to===end||start<old.to-20)&&s.time<old.next)return old;
+ if(!d.grid||!d.cell||!F.some(p=>p.laneWay!=null||p.way!=null))return null;
+ const from=Math.max(0,start-24),to=Math.min(end,start+Math.min(380,Math.max(100,mtNavScanDistance(v,s.profile?.performance||s.profile?.control)+55,v*8+55)));
+ const points=[];let index=Math.max(0,s.i||0);
+ while(index>0&&F[index].s>from)index--;
+ function sample(at){
+  while(index<F.length-2&&F[index+1].s<at)index++;
+  while(index>0&&F[index].s>at)index--;
+  const a=F[index],b=F[index+1],t=clamp((at-a.s)/(b.s-a.s||1),0,1),p=loc(a),q=loc(b),u=loc(a.base||a),w=loc(b.base||b);
+  return {x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t,bx:u.x+(w.x-u.x)*t,by:u.y+(w.y-u.y)*t,way:b.laneWay??b.way,v:a.v+(b.v-a.v)*t,w:Math.min(a.w||6,b.w||6),ux:w.x-u.x,uy:w.y-u.y};
+ }
+ // Include true route way boundaries, so a long edge cannot shift its exit
+ // to the midpoint of the preceding road.
+ const stations=[];for(let at=from;at<to;at+=3)stations.push(at);
+ stations.push(to);
+ for(let i=index+1;i<F.length-1&&F[i].s<to;i++)
+  if(F[i].s>from&&(F[i].laneWay??F[i].way)!==(F[i+1].laneWay??F[i+1].way))stations.push(F[i].s+.015);
+ stations.sort((a,b)=>a-b);
+ for(const at of stations){
+  const p=sample(at),norm=Math.hypot(p.ux,p.uy),m=norm>.02?mtLaneMatch(d,{x:p.bx,y:p.by},p.ux/norm,p.uy/norm,p.way,c,Math.abs(at-start)<18?Math.max(1,Math.abs(at-start)):0):null;
+  const lanes=mtLaneLegal(m,width);
+  points.push({s:at,p,m,lanes,x:p.x,y:p.y,v:p.v,w:p.w});
+ }
+ if(!points.some(p=>p.lanes.length))return null;
+ const runs=[];
+ for(const row of points){
+  const key=row.lanes.length?String(row.p.way)+':'+row.m.dir:null;
+  let run=runs.at(-1);if(!run||run.key!==key){run={key,rows:[]};runs.push(run);}
+  run.rows.push(row);
+ }
+ // Identify the actual fork side, including nearly parallel ramps. A normal
+ // change of OSM way ID alone must never trigger a lane change.
+ for(let i=0;i<runs.length-1;i++){
+  const a=runs[i],b=runs[i+1];if(!a.key||!b.key)continue;
+  const x=a.rows.at(-1),y=b.rows[Math.min(b.rows.length-1,5)],m=x.m,n=y.m;
+  const ramp=typeof expressKind==='function'&&expressKind(m.z)==='main'&&expressKind(n.z)==='ramp';
+  const dot=m.ux*n.ux+m.uy*n.uy,cross=m.ux*n.uy-m.uy*n.ux;
+  const center=mtLanePoint(d,n.z,n.t,0),base=mtLanePoint(d,m.z,m.t,0);
+  const sideDist=(center.y-base.y)*m.ux-(center.x-base.x)*m.uy;
+  const junction=(m.dir>0?m.z.b:m.z.a)?.n>=3;
+  const shallowFork=junction&&dot>.78&&Math.abs(sideDist)>1.15&&Math.abs(cross)>.045;
+  let side=ramp&&Math.abs(sideDist)>.6?Math.sign(sideDist):(Math.abs(cross)>.24||shallowFork)&&dot>-.45?Math.sign(cross):0;
+  // A shallow split can have essentially identical headings. Rendering has
+  // already displaced the ramp lane to the correct side.
+  if(!side&&ramp&&Math.abs(sideDist)>.15)side=Math.sign(sideDist);
+  if(!side&&dot<-.45)continue; // U-turns remain the recovery planner's job.
+  if(side)a.event={side,ramp,at:b.rows[0].s,next:n.z};
+ }
+ let memory=old?.route===F&&old.map===d?old.memory:null,activeMemory=null,last=null;
+ // A persistent reference to the current lane prevents alternating choices
+ // during a lane change. Different ways inherit the nearest physical lane.
+ for(let i=0;i<runs.length;i++){
+  const run=runs[i];if(!run.key){last=null;continue;}
+  const rows=run.rows,first=rows[0],tail=rows.at(-1),isCurrent=first.s<=start+.02&&tail.s>=start-3&&(!runs[i+1]||runs[i+1].rows[0].s>start+.02);
+  const anchor=rows.reduce((a,b)=>Math.abs(b.s-start)<Math.abs(a.s-start)?b:a,first);
+  const basePoint=isCurrent?c:last||c;
+  let rank;
+  if(isCurrent&&memory?.key===run.key)rank=memory.rank;
+  else{
+   const near=isCurrent?anchor:first;
+   rank=near.lanes.reduce((best,l,j)=>{const p=mtLanePoint(d,near.m.z,near.m.t,l.offset),dist=Math.hypot(p.x-basePoint.x,p.y-basePoint.y);
+    return dist<best.dist?{j,dist}:best;},{j:0,dist:Infinity}).j;
+  }
+  let event=run.event;
+  // Carry a turn across short, straight OSM way splits so the lane change
+  // starts before the final approach segment.
+  if(!event)for(let j=i+1;j<runs.length&&j<=i+8;j++){
+   const rr=runs[j];if(!rr.key||rr.rows[0].s-tail.s>Math.max(55,v*6))break;
+   const a=tail.m,b=rr.rows[0].m;if(a.ux*b.ux+a.uy*b.uy<.85)break;
+   if(rr.event){event=rr.event;break;}
+  }
+  let baseRank=rank;
+  for(const row of rows){
+   const {m,lanes}=row,base=lanes[Math.min(rank,lanes.length-1)],side=event?.side||0;
+   const goal=mtLaneChoice(lanes,side,base,!!event?.ramp);
+   const dist=event?event.at-row.s:0,move=Math.abs(goal.offset-base.offset);
+   const lead=Math.max(28,v*4.2,move*12),finish=Math.max(8,v*.8);
+   let f=event?mtLaneSmooth((lead+finish-dist)/lead):mtLaneSmooth(Math.max(0,row.s-(memory?.key===run.key?memory.s:isCurrent?start:first.s))/Math.max(18,v*3));
+   let offset=base.offset+(goal.offset-base.offset)*f,lw=Math.min(base.width,goal.width);
+   // Only enter the auxiliary lane that actually belongs to the desired
+   // exit. Stay on the main carriageway when passing other exits.
+   const fork=event?.ramp&&m.z.highwayForkIds?.some(id=>event.next.highwayForkIds?.includes(id));
+   if(fork&&dist>=-2){
+    const normalSide=side*m.dir,aux=mtLaneAux(m.z,normalSide,m.t);
+    if(aux>=width+.18){
+     const edge=side<0?lanes[0]:lanes.at(-1),center=normalSide*(m.z.w*.5+aux*.5);
+     const amount=mtLaneSmooth((Math.max(25,v*3.4)-dist)/Math.max(18,v*2.5))*mtLaneSmooth((aux-width-.18)/Math.max(.35,3.3-width-.18));
+     offset=offset+(center-offset)*amount;lw=Math.min(lw,aux);
+    }
+   }
+   const p=mtLanePoint(d,m.z,m.t,offset);row.x=p.x;row.y=p.y;row.w=lw;
+   // Near the destination preserve the existing exact stopping point.
+   if(end-row.s<5){const a=mtLaneSmooth((end-row.s)/5);row.x=row.p.x+(row.x-row.p.x)*a;row.y=row.p.y+(row.y-row.p.y)*a;}
+   if(row===anchor&&isCurrent&&f>.995&&!fork)baseRank=lanes.indexOf(goal);
+  }
+  if(isCurrent)activeMemory={key:run.key,rank:baseRank,s:memory?.key===run.key?memory.s:start};
+  last=tail;
+ }
+ // Bridge short missing/ambiguous junction geometry with adjacent verified
+ // lane targets, rather than jumping to the old offset at each map seam.
+ for(let i=1;i<points.length-1;i++)if(!points[i].lanes.length){
+  let a=i-1,b=i+1;while(a>=0&&!points[a].lanes.length)a--;while(b<points.length&&!points[b].lanes.length)b++;
+  if(a>=0&&b<points.length&&points[b].s-points[a].s<18){
+   const f=(points[i].s-points[a].s)/(points[b].s-points[a].s);
+   points[i].x=points[a].x+(points[b].x-points[a].x)*f;points[i].y=points[a].y+(points[b].y-points[a].y)*f;
+  }
+ }
+ // Smooth short target discontinuities at segment joins, preserving the
+ // lane-change distance. Recalculate curvature and upstream braking on
+ // that very same line used by the steering and obstacle predictor.
+ for(let pass=0;pass<2;pass++){
+  const copy=points.map(p=>({x:p.x,y:p.y}));
+  for(let i=1;i<points.length-1;i++){
+   const a=points[i-1],b=points[i],c=points[i+1],span=c.s-a.s;if(span<.1)continue;
+   const f=(b.s-a.s)/span;
+   if(Math.min(b.s-a.s,c.s-b.s)<.2)continue;
+   b.x=copy[i].x*.7+(copy[i-1].x+(copy[i+1].x-copy[i-1].x)*f)*.3;
+   b.y=copy[i].y*.7+(copy[i-1].y+(copy[i+1].y-copy[i-1].y)*f)*.3;
+  }
+ }
+ const policy=s.profile?.performance||s.profile?.control||{},decel=policy.brake||1.65;
+ for(let i=1;i<points.length-1;i++){
+  const a=points[i-1],b=points[i],c=points[i+1],ab=Math.hypot(b.x-a.x,b.y-a.y),bc=Math.hypot(c.x-b.x,c.y-b.y),ac=Math.hypot(c.x-a.x,c.y-a.y);
+  if(Math.min(ab,bc)<.35)continue;
+  const k=2*Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))/Math.max(.001,ab*bc*ac);
+  if(k>.0001)b.v=Math.min(b.v,Math.sqrt((policy.lateral||2.4)/k));
+ }
+ for(let i=points.length-2;i>=0;i--)points[i].v=Math.min(points[i].v,Math.sqrt(points[i+1].v**2+2*decel*(points[i+1].s-points[i].s)));
+ const at=distance=>{
+  if(distance<from||distance>to)return null;
+  let lo=0,hi=points.length-1;while(hi-lo>1){const k=(hi+lo)>>1;if(points[k].s<distance)lo=k;else hi=k;}
+  const a=points[lo],b=points[hi],t=clamp((distance-a.s)/(b.s-a.s||1),0,1);
+  return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,v:a.v+(b.v-a.v)*t,w:Math.min(a.w,b.w)};
+ };
+ return s.laneGuide={map:d,route:F,from,to,next:s.time+.35,memory:activeMemory,at};
+}
+// Maintain the original distance index but project onto the guided centre.
+function mtLaneTrack(F,loc,c,state,v,guide){
+ if(!guide)return mtNavTrack(F,loc,c,state,v);
+ const T=mtNavTrack(F,p=>guide.at(p.s)||loc(p),c,state,v);
+ if(!T)return T;
+ const orig=T.at;
+ T.at=at=>guide.at(at)||orig(at);
+ return T;
+}
 // Physical tyre contact can report the transverse road in an intersection.
  // Navigation instead prefers the planned approach at the same level when
  // position and heading still agree with the route.
 function mtNavRoadMatch(d,c,F,T,s,v,offset,width){
  const hit=contactDeckAt(d,c.x,c.y,c.h+.25),routeWays=new Set();
- for(let j=Math.max(0,s.i-8);j<F.length&&F[j].s<s.progress+Math.max(20,v*1.3);j++)if(F[j].way!=null)routeWays.add(F[j].way);
+ for(let j=Math.max(0,s.i-8);j<F.length&&F[j].s<s.progress+Math.max(20,v*1.3);j++){if(F[j].way!=null)routeWays.add(F[j].way);if(F[j].laneWay!=null)routeWays.add(F[j].laneWay);}
  const id=hit?.z.osm?.wayId;
  if(id==null||!routeWays.size||routeWays.has(id))return {hit,wrong:false};
  const len=Math.hypot(T.dx,T.dy),ux=T.dx/len,uy=T.dy/len;
@@ -1106,7 +1303,7 @@ function createMTNavigation(){
    });
   }finally{clearTimeout(timer);if(cancelSolve===cancel)cancelSolve=null;worker?.terminate();URL.revokeObjectURL(url);}
  }
- function worldRoute(origin,samples){return samples.map(p=>({...world(origin,p.x,p.y),s:p.s,v:p.v,w:p.w,way:p.way,controlled:p.controlled,...(p.cue?{cue:p.cue}:{})}));}
+ function worldRoute(origin,samples){return samples.map(p=>({...world(origin,p.x,p.y),s:p.s,v:p.v,w:p.w,way:p.way,laneWay:p.laneWay??p.way,base:world(origin,p.bx??p.x,p.by??p.y),controlled:p.controlled,...(p.cue?{cue:p.cue}:{})}));}
  async function plan(graph,d,pose,dest,profile,blocks,moving=false,alive=()=>true,forceRecovery=false){
   const origin=graph.d,goal=local(origin,dest),target=local(d,dest),blocked=blocks.map(b=>({...b,...local(origin,b)}));
   const solveFrom=async(p)=>{
@@ -1419,19 +1616,20 @@ function createMTNavigation(){
   if(s.phase==='braking'||s.phase==='reverse'){recoverStep(dt,s,d,c,v);return;}
   s.clock+=dt;
   if(s.clock>.045||!s.cmd){
-   const elapsed=s.clock;s.clock=0;const trackState=s.deviationSince!=null?{i:s.i,progress:s.progress||0}:s;const oldT=mtNavTrack(F,p=>local(d,p),c,trackState,v);
+   const elapsed=s.clock;s.clock=0;const trackState=s.deviationSince!=null?{i:s.i,progress:s.progress||0}:s;const guide=mtLaneGuide(d,F,p=>local(d,p),c,s,v),oldT=mtLaneTrack(F,p=>local(d,p),c,trackState,v,guide);
    if(!oldT){end('経路データ異常',true);return}
    const q=oldT.at(s.progress),remain=F.at(-1).s-s.progress,finish=local(d,F.at(-1)),goalDist=Math.hypot(c.x-finish.x,c.y-finish.y),offset=Math.sqrt(oldT.bd);
    if(s.progress>(s.progressMark||0)+.7){s.progressMark=s.progress;if(s.deviationSince==null){s.lastProgress=s.time;if(s.progress>30)s.retries=0}}
    const waiting=d.jp&&Math.max(Math.abs(c.x-d.jp.x),Math.abs(c.y-d.jp.y))>650;
-   const outside=mtNavDeparture(s,offset,q.w),sense=!waiting&&s.time>=(s.nextSense||0)&&!s.stopping;
+   const roadWidth=F[s.i]?.w||q.w;
+   const outside=mtNavDeparture(s,offset,roadWidth),sense=!waiting&&s.time>=(s.nextSense||0)&&!s.stopping;
    if(waiting){s.deviationSince=null;s.outsideRoute=false;s.blockedTime=0;}
    if(sense){
     s.nextSense=s.time+.20;
     s.freeConditions=mtNavFreeConditions(c,free||s.profile.control);
-    const match=mtNavRoadMatch(d,c,F,oldT,s,v,offset,q.w),hit=match.hit;
+    const match=mtNavRoadMatch(d,c,F,oldT,s,v,offset,roadWidth),hit=match.hit;
     const directionDot=(oldT.dx*Math.sin(c.a)-oldT.dy*Math.cos(c.a))/Math.max(.01,Math.hypot(oldT.dx,oldT.dy));
-    const offGround=!hit&&!match.ambiguous&&offset>Math.max(2.3,q.w*.42);
+    const offGround=!hit&&!match.ambiguous&&offset>Math.max(2.3,roadWidth*.42);
     s.offGroundSince=offGround?(s.offGroundSince??s.time):null;
     s.wrongSince=directionDot<-.45?(s.wrongSince??s.time):null;
     s.wrongRoad=match.wrong||offGround||(s.wrongSince!=null&&s.time-s.wrongSince>1.1);
