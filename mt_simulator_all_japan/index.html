@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.121</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MT DRIVING LAB · v2.125</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#10151a;--panel:#1b242c;--line:#34414a;--text:#e8eff2;--muted:#9babb5;--accent:#64d7c2;--warn:#ffb35b}body{margin:0;background:var(--bg);font:14px system-ui,sans-serif;color:var(--text);user-select:none}button,input{font:inherit}button{cursor:pointer;touch-action:none;border:1px solid var(--line);background:#29343e;color:var(--text);border-radius:7px;padding:9px 12px}button:hover{background:#354653}button.active{background:#245b53;border-color:var(--accent);color:#fff}button:focus-visible{outline:2px solid var(--accent)}header{max-width:1250px;margin:auto;padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:.12em;margin:0}header small,.muted{color:var(--muted)}.toolbar{display:flex;gap:7px;flex-wrap:wrap}main{max-width:1250px;margin:auto;padding:0 18px 20px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.scene{position:relative;min-height:410px;aspect-ratio:1.45}#world{width:100%;height:100%;display:block;background:#526954}.hud{position:absolute;left:12px;top:12px;background:#10191de8;padding:10px 13px;border:1px solid #ffffff25;border-radius:8px;pointer-events:none}.hud b{font-size:14px}.hud div{margin-top:4px;color:#c9d6d9;font-size:12px}.notice{min-height:52px;padding:11px 14px;display:flex;align-items:center;gap:10px}.notice:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.notice.warn:before{background:var(--warn)}.notice.warn{color:#ffd3a3}.instrument{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.dial{position:relative;min-width:0;text-align:center}.dial canvas{width:100%;height:auto;display:block}.readout{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:-12px;font-variant-numeric:tabular-nums}.readout strong{font-size:30px;line-height:1}.readout span{font-size:11px;color:var(--muted)}.status{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}.status>div{background:var(--panel);padding:10px;text-align:center}.status small{display:block;color:var(--muted);font-size:11px}.status strong{font-size:18px;font-variant-numeric:tabular-nums}.controls{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.section-title{font-size:11px;color:var(--muted);letter-spacing:.13em;margin:0 0 8px}.shifter{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;position:relative}.shifter button{padding:5px 3px;min-height:43px;font-weight:700;font-size:17px;line-height:1.1}.shifter small{display:block;font-size:10px;font-weight:400;color:#b5c6ce}.shifter .neutral{grid-column:1/-1;min-height:30px;font-size:14px}.shifter .neutral small{display:inline;margin-left:6px}.pedals{display:flex;gap:7px;align-items:stretch;justify-content:space-between}.pedal{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none!important}.pedal .track{width:100%;height:91px;border-radius:6px;background:#10171c;border:1px solid var(--line);position:relative;overflow:hidden}.fill{position:absolute;bottom:0;left:0;right:0;height:0;background:var(--accent);transition:height .04s linear;opacity:.8}.pedal:nth-child(2) .fill{background:#ef8a79}.pedal:nth-child(3) .fill{background:#e7c374}.pedal .track:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18px,#ffffff14 18px 19px)}.pedal small{font-size:10px;white-space:nowrap;color:var(--muted)}.pedal b{font-size:11px;white-space:nowrap}.pedal .pct{font-size:11px;font-variant-numeric:tabular-nums;line-height:16px;height:16px;white-space:nowrap}
 .pedal .holdBadge{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-size:11px;line-height:16px;font-weight:700;padding:0 6px;color:#90f6df;background:#0b242b;border-radius:4px;box-shadow:0 0 0 1px #64d7c288}.steer{display:flex;align-items:center;gap:8px;grid-column:1/-1}.steer button{flex:1;min-width:0;padding:6px 2px;line-height:1.3}.steer button small{font-size:10px;color:var(--muted)}.steer .wheel{flex:none}.wheel{width:44px;height:44px;border:5px solid #91a3ac;border-radius:50%;position:relative;transition:transform .05s linear}.wheel:before{content:'';height:4px;background:#91a3ac;position:absolute;left:0;right:0;top:14px}.wheel:after{content:'';width:4px;background:#91a3ac;position:absolute;top:14px;bottom:0;left:15px}.detail{padding:12px 14px}.detail h2{font-size:13px;margin:0 0 8px}.detail p{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.6}.detail input{width:100%;accent-color:var(--accent)}.detail label{font-size:12px}.left,.right{display:flex;flex-direction:column;gap:12px}.practice{display:flex;gap:6px;flex-wrap:wrap}.practice button{font-size:12px;padding:6px 9px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:0 12px 10px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.warntext{color:var(--warn)!important}@media(max-width:800px){main{grid-template-columns:1fr;padding:0 9px 12px}header{padding:12px 9px}.scene{min-height:290px}.controls{gap:10px}.dial canvas{max-height:160px}} 
@@ -178,18 +178,18 @@ body{padding-top:0}
  #driveScreen .driveTelemetry .dial canvas{max-height:clamp(54px,7.5dvh,78px)}
  #driveScreen .drivePedals{padding:5px 8px}
  #driveScreen .drivePedals h2{margin-bottom:4px}
- #driveScreen>#mapStack{
+ #driveScreen>#driveSide>#mapStack{
   position:static;grid-area:1/2/3/3;display:grid;min-width:0;width:auto;pointer-events:auto;z-index:auto;
   grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) min(47%,clamp(174px,calc(46dvh - 145px),302px));gap:5px
  }
- #driveScreen>#mapStack .mapCard{height:auto;max-height:none;align-self:stretch;min-width:0;box-shadow:none;background:#10191d}
- #driveScreen>#mapStack .mapCard #courseMap{width:100%;height:100%;aspect-ratio:auto}
- #driveScreen>#mapStack .mapHeading{padding:5px 7px;font-size:12px}
- #driveScreen>#mapStack .mapHelp{padding:4px 7px}
- #driveScreen>#mapStack .mapHelp #mapZoomLabel{flex:1;min-width:100px}
+ #driveScreen>#driveSide>#mapStack .mapCard{height:auto;max-height:none;align-self:stretch;min-width:0;box-shadow:none;background:#10191d}
+ #driveScreen>#driveSide>#mapStack .mapCard #courseMap{width:100%;height:100%;aspect-ratio:auto}
+ #driveScreen>#driveSide>#mapStack .mapHeading{padding:5px 7px;font-size:12px}
+ #driveScreen>#driveSide>#mapStack .mapHelp{padding:4px 7px}
+ #driveScreen>#driveSide>#mapStack .mapHelp #mapZoomLabel{flex:1;min-width:100px}
 }
 @media(min-width:951px) and (max-height:780px){
- #driveScreen>#mapStack{grid-template-rows:minmax(0,1fr) min(42%,calc(12.83vw + 14px),245px)}
+ #driveScreen>#driveSide>#mapStack{grid-template-rows:minmax(0,1fr) min(42%,calc(12.83vw + 14px),245px)}
 }
 @media(min-width:951px) and (max-width:1120px){
  #driveScreen{grid-template-columns:minmax(0,1fr) 22vw}
@@ -458,7 +458,7 @@ body.drive-mode{scrollbar-gutter:stable}
 #driveScreen #navRestartBtn{width:100%;padding:7px 8px;font-size:12px;font-weight:700;background:#f5bd68;border-color:#f5bd68;color:#24251f;line-height:1.4}
 #driveScreen #navRestartBtn:hover{background:#ffd28a}
 #driveScreen #navRestartBtn:disabled{opacity:.6;cursor:wait}
-#driveScreen #navStuckNotice{top:148px;z-index:13}#mapStack:has(#courseReloadNotice[hidden]) #navStuckNotice{top:45px}#navStuckCancel{width:100%;margin-top:6px;font-size:12px}
+#navStuckCancel{width:100%;margin-top:6px;font-size:12px}
 
 </style><style>.realHeader,.realTests label{display:flex;align-items:center;gap:12px}
 #realPanel h2{margin:0}
@@ -579,10 +579,53 @@ body.drive-mode{scrollbar-gutter:stable}
 .environmentControls label{display:flex;align-items:center;gap:4px;white-space:nowrap;color:var(--muted);font-size:12px}
 .environmentControls select{min-height:28px;max-width:145px;padding:3px 5px;font-size:12px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:5px}
 @media(max-width:650px){.environmentControls select{max-width:125px;font-size:11px}.environmentControls label{font-size:11px}}
-</style></head><body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.121</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>共通 manifest.json に登録されたコースから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="viewToggle" class="active">三人称視点 [P]</button><button id="roadDump" type="button">周辺道路を書き出す</button><button id="fullscreen">全画面・キー優先</button></div><div id="volumeMenu"><button id="volumeToggle" type="button" aria-expanded="false" aria-controls="volumePanel">音量 <span id="volumeHeaderValue">100%</span> ▾</button><section id="volumePanel" hidden aria-label="音量調整"><div class="volumePanelHead"><strong>音量調整</strong><button id="volumeClose" type="button" aria-label="音量操作盤を閉じる">閉じる ×</button></div><div class="volumeField"><label for="volume_master">全体音量<output id="volumeVal_master" for="volume_master">100%</output></label><input id="volume_master" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_engine">エンジン・駆動音<output id="volumeVal_engine" for="volume_engine">100%</output></label><input id="volume_engine" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_tire">タイヤ・路面音<output id="volumeVal_tire" for="volume_tire">100%</output></label><input id="volume_tire" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_effects">警告音・操作音<output id="volumeVal_effects" for="volume_effects">100%</output></label><input id="volume_effects" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_ground">ダート・雪の走行音<output id="volumeVal_ground" for="volume_ground">40%</output></label><input id="volume_ground" type="range" min="0" max="100" step="5" value="40"></div><div class="volumePanelFoot"><button id="volumeReset" type="button">初期値に戻す</button><button id="volumeMute" type="button" aria-pressed="false">ミュート</button></div></section></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><span id="perfHud" style="font-size:10px;color:var(--muted);white-space:nowrap" title="描画更新回数（1秒間の実測）">FPS —</span><span class="view-label" id="viewLabel">運転席 / 前方</span><div id="steerModeHud" data-mode="angle" role="status" aria-live="polite" aria-atomic="true" title="Mキーで操舵モード切替 / H・L 2連打で急操舵"><span class="steerModeHudLabel">操舵</span><strong id="steerModeHudValue">角度保持</strong><kbd aria-label="Mキーで切替">M</kbd></div><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
+</style>
+<style>
+/* Out-of-viewport driving HUD and compact notification stack.
+   No fixed offsets: a hidden card is removed from the normal flow. */
+#driveScreen #driveSide{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0;align-self:stretch}
+#driveScreen #drivePopups{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex:none;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+#driveScreen #drivePopups:not(:has(> :not([hidden]))){display:none}
+#driveScreen #drivePopups> :is(#navCue,#autoBadge,#bodyHud,#brakeAlert,#navStuckNotice,#courseReloadNotice){
+ position:static!important;inset:auto!important;transform:none!important;z-index:auto!important;
+ flex:0 0 auto;max-width:none;width:100%;min-width:0;margin:0;box-sizing:border-box;
+ white-space:normal;pointer-events:auto;overflow-wrap:anywhere;
+}
+#driveScreen #drivePopups> :is(#navCue,#autoBadge,#bodyHud,#brakeAlert,#navStuckNotice,#courseReloadNotice)[hidden]{display:none!important}
+#driveScreen #drivePopups #autoBadge,#driveScreen #drivePopups #bodyHud{flex-wrap:wrap;gap:5px 8px}
+#driveScreen #drivePopups :is(#autoStatus,#bodyRead){min-width:0;flex:1 1 100px;white-space:normal;overflow-wrap:anywhere}
+#driveScreen #drivePopups :is(#autoStop,#upright){flex:none;max-width:100%;white-space:normal}
+#driveScreen #drivePopups #navCue{padding:7px 8px;gap:8px}
+#driveScreen #drivePopups #navCue>div{flex:1;min-width:0}
+#driveScreen #drivePopups #navCueText{white-space:normal;overflow-wrap:anywhere}
+#driveScreen #drivePopups #navCueRoad{max-width:100%}
+#driveScreen #drivePopups #brakeAlert{font-size:12px;text-align:center;line-height:1.4;padding:7px}
+#driveScreen #drivePopups :is(#navStuckNotice,#courseReloadNotice){padding:9px 10px;box-shadow:none}
+#driveScreen #drivePopups :is(#navRestartBtn,#navStuckCancel,#courseReloadBtn){white-space:normal;overflow-wrap:anywhere}
+#driveScreen #driveSide #mapStack{position:static;flex:1 1 auto;min-width:0;width:100%;height:auto;min-height:0;align-self:stretch}
+@media(min-width:951px){
+ #driveScreen>#driveSide{grid-area:1/2/3/3;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain}
+ /* On short screens keep the map controls reachable by scrolling this
+    column, instead of clipping warning text or covering the map. */
+ #driveScreen>#driveSide>#mapStack{min-height:250px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(144px,1fr) minmax(100px,43%)}
+ #driveScreen>#driveSide>#mapStack .mapCard{min-width:0;width:100%;height:auto;max-height:none;align-self:stretch}
+ #driveScreen>#driveSide>#mapStack .mapCard #courseMap{width:100%;height:100%;aspect-ratio:auto}
+ #driveScreen>#driveSide>#mapStack .mapHelp #mapZoomLabel{min-width:0}
+}
+@media(min-width:651px) and (max-width:950px){
+ #driveScreen .driveLayout{grid-template-columns:minmax(0,1fr) minmax(185px,27%);align-items:start}
+}
+@media(max-width:650px){
+ #driveScreen .driveLayout{grid-template-columns:minmax(0,1fr);align-items:start}
+ #driveScreen #driveSide{width:100%;gap:6px}
+ #driveScreen #drivePopups{align-self:flex-end;width:100%;max-width:360px}
+ #driveScreen #driveSide #mapStack{min-width:0}
+}
+</style>
+<style>#navReloadPanel[hidden],#navReloadRetry[hidden],#destReloadRetry[hidden]{display:none!important}#navReloadPanel:not([hidden]){padding:4px 0}#destDialog #destStatus{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style></head><body><header class="appHeader"><div class="brand"><h1>MT DRIVING LAB <small>v2.125</small></h1><small id="screenCaption">DRIVE / 運転画面</small></div><button id="bookOpen" title="F1" aria-haspopup="dialog">取扱説明書</button><button id="pickVehicle" aria-haspopup="dialog">車輌選択</button><div class="headerMapGroup" id="serverMenu"><button id="serverToggle" type="button" class="headerImport" aria-expanded="false" aria-controls="serverCourseCard">サーバーのコース</button><section class="panel detail" id="serverCourseCard" hidden aria-label="サーバーのコース"><h2>サーバーのコース（MTMAP）</h2><p>共通 manifest.json に登録されたコースから読み込む</p><div class="serverCourseRow"><select id="serverCourseSelect" aria-label="サーバーのコース一覧"><option value="">コースを選択</option></select><button id="serverCourseRefresh" type="button">一覧更新</button></div><label for="serverCourseName">ファイル名（一覧にない場合は直接入力）</label><div class="serverCourseRow"><input type="text" id="serverCourseName" placeholder="sapporo.mtmap" autocomplete="off" spellcheck="false"><button id="serverCourseLoad" type="button" disabled>読み込み</button></div><div id="serverCourseStatus" role="status" aria-live="polite">サーバーのコース一覧を取得できる</div></section></div><div id="driveActions" class="toolbar"><button id="viewToggle" class="active">三人称視点 [P]</button><button id="roadDump" type="button">周辺道路を書き出す</button><button id="fullscreen">全画面・キー優先</button></div><div id="volumeMenu"><button id="volumeToggle" type="button" aria-expanded="false" aria-controls="volumePanel">音量 <span id="volumeHeaderValue">100%</span> ▾</button><section id="volumePanel" hidden aria-label="音量調整"><div class="volumePanelHead"><strong>音量調整</strong><button id="volumeClose" type="button" aria-label="音量操作盤を閉じる">閉じる ×</button></div><div class="volumeField"><label for="volume_master">全体音量<output id="volumeVal_master" for="volume_master">100%</output></label><input id="volume_master" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_engine">エンジン・駆動音<output id="volumeVal_engine" for="volume_engine">100%</output></label><input id="volume_engine" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_tire">タイヤ・路面音<output id="volumeVal_tire" for="volume_tire">100%</output></label><input id="volume_tire" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_effects">警告音・操作音<output id="volumeVal_effects" for="volume_effects">100%</output></label><input id="volume_effects" type="range" min="0" max="100" step="1" value="100"></div><div class="volumeField"><label for="volume_ground">ダート・雪の走行音<output id="volumeVal_ground" for="volume_ground">40%</output></label><input id="volume_ground" type="range" min="0" max="100" step="5" value="40"></div><div class="volumePanelFoot"><button id="volumeReset" type="button">初期値に戻す</button><button id="volumeMute" type="button" aria-pressed="false">ミュート</button></div></section></div><button id="settingsOpen" type="button" aria-expanded="false">設定・メニュー</button><button id="driveBack" type="button" hidden>運転に戻る →</button></header><main id="driveScreen"><div class="left"><section class="panel"><div class="driveInfo"><button type="button" id="perfHud" title="パフォーマンス設定" aria-haspopup="dialog" aria-controls="quickPerf" aria-label="FPS・パフォーマンス設定">FPS —</button><span class="view-label" id="viewLabel">運転席 / 前方</span><div id="steerModeHud" data-mode="angle" role="status" aria-live="polite" aria-atomic="true" title="Mキーで操舵モード切替 / H・L 2連打で急操舵"><span class="steerModeHudLabel">操舵</span><strong id="steerModeHudValue">角度保持</strong><kbd aria-label="Mキーで切替">M</kbd></div><div class="hud"><b id="location">練習場</b><div id="slope">勾配 0%</div><div id="distance">走行距離 0 m</div><div id="surfaceHud">乾燥舗装</div><div id="skidHud"></div><div id="courseProgress"></div></div><div id="headingHud" title="車体の向き（北を0°として時計回り）"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#10181e" stroke="#536570"/><path d="M20 4V8M36 20H32M20 36V32M4 20H8" stroke="#91a3ad" stroke-width="1"/><text x="20" y="3.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">N</text><text x="37.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">E</text><text x="20" y="39.8" fill="#b3c4cc" text-anchor="middle" font-size="5.5">S</text><text x="2.5" y="22" fill="#b3c4cc" text-anchor="middle" font-size="5.5">W</text><g id="headingArrow"><path d="M20 8L25 25L20 22L15 25Z" fill="#64d7c2" stroke="#d0f6ee" stroke-width=".6"/><circle cx="20" cy="20" r="1.3" fill="#172027"/></g></svg><span class="headingText"><small>車体方位</small><span id="headingValue">北 000°</span></span></div></div><div class="navigationHud"><div class="navPlace"><div class="navLabel">現在地 / LOCATION</div><div id="addressBlock"><div id="addressHud">練習場</div><div id="addressCoords"></div><div id="addressMeta"></div></div></div><div class="navRoad"><div class="navRoadText"><div class="navLabel">走行中の道路 / ROAD</div><div id="currentRoadHud">練習場</div><div id="currentRoadMeta"></div></div><div class="navRoadSigns"><div id="routeHud" hidden aria-label="現在走行中の路線番号"><small>走行中の路線</small><div id="routeHudShields"></div></div><div id="oneWayHud" hidden role="status" aria-live="polite" aria-atomic="true">
 <svg class="allowedSign" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="#075eb1" stroke="#f3faff" stroke-width="1.7"/><path id="oneWayArrow" d="M16 4 27 16H19.5V27H12.5V16H5Z" fill="#fff"/></svg>
 <svg class="wrongSign" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dc2632" stroke="#fff" stroke-width="1.7"/><path fill="#fff" d="M5 13H27V19H5Z"/></svg>
-<span id="oneWayLabel">一方通行</span></div><div id="speedLimitHud" hidden aria-label="現在の制限速度"><small>制限速度</small><svg viewBox="0 0 60 60" role="img" aria-label="制限速度"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c5c9cc" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="#fff" stroke="#d42c35" stroke-width="6"/><text id="speedLimitValue" x="30" y="31" dominant-baseline="central" text-anchor="middle" fill="#16438a" font-size="26" font-weight="800">--</text></svg></div></div></div><div id="chunkHud" hidden></div></div><div class="driveLayout"><div class="scene"><canvas id="world"></canvas><div id="navCue" hidden aria-label="次の進路"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path id="navCueArrow"/></svg><div style="min-width:0"><div id="navCueDistance"></div><div id="navCueText"></div><div id="navCueRoad" hidden></div></div></div><div id="autoBadge" hidden><span id="autoStatus" role="status"></span><button id="autoStop" type="button">中止 / Esc</button></div><div id="brakeAlert" role="alert" hidden>⚠ サイドブレーキ作動中　B で解除</div></div><div id="mapStack" aria-label="走行マップ"><aside id="navStuckNotice" hidden role="status" aria-live="polite"><div class="courseReloadTop"><span class="courseReloadIcon" aria-hidden="true">!</span><strong>自動運転：スタック</strong></div><p id="navStuckReason"></p><button type="button" id="navRestartBtn">近くの道路から再発進</button><button type="button" id="navStuckCancel">自動運転を中止</button></aside><aside id="courseReloadNotice" hidden role="status" aria-live="polite"><div class="courseReloadTop"><span class="courseReloadIcon" aria-hidden="true">!</span><strong>コースの再読み込みが必要</strong></div><p id="courseReloadReason"></p><button type="button" id="courseReloadBtn">現在地からコースを再読み込み</button></aside><div class="mapCard"><div class="mapHeading"><span id="overviewTitle">全域マップ</span><button id="destOpen" type="button" aria-haspopup="dialog" title="停車中に地名・道路名・座標から移動先を検索">検索</button><button id="navOpen" type="button" title="地図で目的地を選んで自動運転">目的地設定</button><button id="autoOpen" class="autoMapButton" type="button" aria-haspopup="dialog" title="自動運転シミュレートを選択"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="2"/><path d="M2.5 8h5.8m3.4 0h5.8M10 12v6"/></svg>自動運転</button><button id="mapFit" type="button" title="全域倍率に戻す（走行中の追従ON時は車両中心）">全域</button><button id="mapCenter" type="button" title="車両位置を中心にする">現在地</button></div><div class="mapViewport"><canvas id="courseMap" width="480" height="352" aria-label="コース全域：ホイールで拡大縮小、ドラッグで移動"></canvas></div><div class="mapHelp"><span id="mapZoomLabel">1.0×</span><br><button id="mapFollow" type="button" aria-pressed="true" title="走行中に車両位置を自動追従する">自動追従 ON</button> <span id="mapFollowHint">ホイール：拡大縮小 / ドラッグ：移動</span></div></div><div class="mapCard"><span>現在地周辺 <small id="parkingCount">北↑</small></span><div class="mapViewport"><canvas id="localMap" width="480" height="352" aria-label="現在地周辺の拡大マップ"></canvas></div></div></div></div><div class="driveNoticeRow"><div class="notice" id="notice">ニュートラルでエンジン始動中　クラッチを踏んで1速に入れよう</div><div class="driveControlButtons"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [B]</button><button id="rearToggle">後方確認 [N]</button><button type="button" id="timeMode" aria-keyshortcuts="T" title="Tで昼・夕方・夜・明け方を切替"></button><button type="button" id="lamps" aria-keyshortcuts="O" title="Oで前照灯の点灯・消灯を切替" aria-pressed="false"></button><button type="button" id="lampBeam" aria-keyshortcuts="I" title="Iでロービーム・ハイビームを切替" aria-pressed="false"></button><button type="button" id="wiperToggle" aria-keyshortcuts="A" aria-pressed="false" title="AでワイパーのON/OFF">ワイパー OFF [A]</button><button type="button" id="driveGoogleMap"  disabled title="実在する道路コースで利用可能">Googleマップで実際の道路を見る ↗</button><button type="button" id="driveReset" title="現在のコースの開始地点に戻る">↻ リセット</button></div></div><div class="environmentControls" aria-label="走行環境"><label>路面<select id="driveSurface"><option value="auto">コース標準</option><option value="dry">乾燥</option><option value="wet">湿潤</option><option value="snow">圧雪</option><option value="ice">凍結</option></select></label><label>道路材質<select id="driveRoadType"></select></label><label>道路外材質<select id="driveSoilType"></select></label><label>天候<select id="driveWeather"></select></label></div></section>
+<span id="oneWayLabel">一方通行</span></div><div id="speedLimitHud" hidden aria-label="現在の制限速度"><small>制限速度</small><svg viewBox="0 0 60 60" role="img" aria-label="制限速度"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c5c9cc" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="#fff" stroke="#d42c35" stroke-width="6"/><text id="speedLimitValue" x="30" y="31" dominant-baseline="central" text-anchor="middle" fill="#16438a" font-size="26" font-weight="800">--</text></svg></div></div></div><div id="chunkHud" hidden></div></div><div class="driveLayout"><div class="scene"><canvas id="world"></canvas></div><div id="driveSide"><div id="drivePopups" aria-label="運転中の通知"><div id="navCue" hidden aria-label="次の進路"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path id="navCueArrow"/></svg><div style="min-width:0"><div id="navCueDistance"></div><div id="navCueText"></div><div id="navCueRoad" hidden></div></div></div><div id="autoBadge" hidden><span id="autoStatus" role="status"></span><button id="autoStop" type="button">中止 / Esc</button></div><div id="brakeAlert" role="alert" hidden>⚠ サイドブレーキ作動中　B で解除</div><aside id="navStuckNotice" hidden role="status" aria-live="polite"><div class="courseReloadTop"><span class="courseReloadIcon" aria-hidden="true">!</span><strong>自動運転：スタック</strong></div><p id="navStuckReason"></p><button type="button" id="navRestartBtn">近くの道路から再発進</button><button type="button" id="navStuckCancel">自動運転を中止</button></aside><aside id="courseReloadNotice" hidden role="status" aria-live="polite"><div class="courseReloadTop"><span class="courseReloadIcon" aria-hidden="true">!</span><strong id="courseReloadTitle">コースの再読み込みが必要</strong></div><p id="courseReloadReason"></p><button type="button" id="courseReloadBtn">現在地から再読み込み</button></aside></div><div id="mapStack" aria-label="走行マップ"><div class="mapCard"><div class="mapHeading"><span id="overviewTitle">全域マップ</span><button id="destOpen" type="button" aria-haspopup="dialog" title="停車中に地名・道路名・座標から移動先を検索">検索</button><button id="navOpen" type="button" title="地図で目的地を選んで自動運転">目的地設定</button><button id="autoOpen" class="autoMapButton" type="button" aria-haspopup="dialog" title="自動運転シミュレートを選択"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="2"/><path d="M2.5 8h5.8m3.4 0h5.8M10 12v6"/></svg>自動運転</button><button id="mapFit" type="button" title="全域倍率に戻す（走行中の追従ON時は車両中心）">全域</button><button id="mapCenter" type="button" title="車両位置を中心にする">現在地</button></div><div class="mapViewport"><canvas id="courseMap" width="480" height="352" aria-label="コース全域：ホイールで拡大縮小、ドラッグで移動"></canvas></div><div class="mapHelp"><span id="mapZoomLabel">1.0×</span><br><button id="mapFollow" type="button" aria-pressed="true" title="走行中に車両位置を自動追従する">自動追従 ON</button> <span id="mapFollowHint">ホイール：拡大縮小 / ドラッグ：移動</span></div></div><div class="mapCard"><span>現在地周辺 <small id="parkingCount">北↑</small></span><div class="mapViewport"><canvas id="localMap" width="480" height="352" aria-label="現在地周辺の拡大マップ"></canvas></div></div></div></div></div><div class="driveNoticeRow"><div class="notice" id="notice">ニュートラルでエンジン始動中　クラッチを踏んで1速に入れよう</div><div class="driveControlButtons"><button id="start">エンジン始動 [Backspace]</button><button id="parking" class="active">サイドブレーキ ON [B]</button><button id="rearToggle">後方確認 [N]</button><button type="button" id="timeMode" aria-keyshortcuts="T" title="Tで昼・夕方・夜・明け方を切替"></button><button type="button" id="lamps" aria-keyshortcuts="O" title="Oで前照灯の点灯・消灯を切替" aria-pressed="false"></button><button type="button" id="lampBeam" aria-keyshortcuts="I" title="Iでロービーム・ハイビームを切替" aria-pressed="false"></button><button type="button" id="wiperToggle" aria-keyshortcuts="A" aria-pressed="false" title="AでワイパーのON/OFF">ワイパー OFF [A]</button><button type="button" id="driveGoogleMap"  disabled title="実在する道路コースで利用可能">Googleマップで実際の道路を見る ↗</button><button type="button" id="driveReset" title="現在のコースの開始地点に戻る">↻ リセット</button></div></div><div class="environmentControls" aria-label="走行環境"><label>路面<select id="driveSurface"><option value="auto">コース標準</option><option value="dry">乾燥</option><option value="wet">湿潤</option><option value="snow">圧雪</option><option value="ice">凍結</option></select></label><label>道路材質<select id="driveRoadType"></select></label><label>道路外材質<select id="driveSoilType"></select></label><label>天候<select id="driveWeather"></select></label></div></section>
 </div><div class="right driveTelemetry"><section class="panel"><div class="instrument"><div class="dial"><canvas id="rpm" width="230" height="156"></canvas><div class="readout"><strong id="rpmNum">0</strong><span>rpm</span></div></div><div class="dial"><canvas id="speed" width="230" height="156"></canvas><div class="readout"><strong id="speedNum">0</strong><span>km/h</span></div></div></div><div class="status"><div><small>ギア</small><strong id="gearNum">N</strong></div><div><small>エンジン</small><strong id="engine">OFF</strong></div><div><small>クラッチ伝達</small><strong id="couple">100%</strong></div></div></section>
 <div class="panel detail driveMechanics"><p id="mechanics">動力伝達：ニュートラル</p></div><section class="panel detail drivePedals" aria-label="ペダル表示"><h2>PEDALS</h2><div class="pedals"><button class="pedal" data-key="KeyV"><div class="track"><div class="fill" id="clutchFill"></div></div><b>クラッチ</b><small>V / 左Shift</small><span class="pct" id="clutchPct">0%</span></button><button class="pedal" data-key="Space"><div class="track"><div class="fill" id="brakeFill"></div><span class="holdBadge" id="brakeHold" hidden>固定</span></div><b>ブレーキ</b><small>Space</small><span class="pct" id="brakePct">0%</span></button><button class="pedal" data-key="ShiftRight"><div class="track"><div class="fill" id="throttleFill"></div><span class="holdBadge" id="throttleHold" hidden>固定</span></div><b>アクセル</b><small>右Shift</small><span class="pct" id="throttlePct">0%</span></button></div></section><details class="panel driveExtra"><summary>シフト・操舵パネル</summary><section class="panel controls"><div><h2 class="section-title">SHIFT / Hパターン</h2><div class="shifter"><button data-gear="-1">R<small>Q</small></button><button data-gear="2">2<small>W</small></button><button data-gear="4">4<small>E</small></button><button class="neutral" data-gear="0">N<small>S</small></button><button data-gear="1">1<small>Z</small></button><button data-gear="3">3<small>X</small></button><button data-gear="5">5<small>C</small></button></div></div><div><h2 class="section-title">STEER</h2><div class="steer"><button data-key="KeyH">H<br><small>左</small></button><button data-key="KeyJ">J<br><small>微左</small></button><div class="wheel" id="wheel"></div><button data-key="KeyK">K<br><small>微右</small></button><button data-key="KeyL">L<br><small>右</small></button></div></div></section>
 </details><details class="panel driveExtra"><summary>タイヤ・グリップ情報</summary><section class="panel detail"><h2>タイヤ / 路面グリップ</h2><div class="tireSummary"><span id="surfaceRead">摩擦係数 μ 0.95</span><span id="bodySlip">横滑り角 0.0°</span></div><div id="contactGrid" class="contactGrid" aria-label="4輪の路面接触"></div><div id="surfaceDynamics" class="tireSummary" style="margin-top:8px"></div><div class="tiregrid"><div class="axle"><b id="frontDrive">前輪 / 駆動輪</b><div class="griptrack"><div class="gripbar" id="frontGrip"></div></div><div class="state" id="frontState">グリップ</div><div class="read" id="frontRead">スリップ率 0%<br>荷重 0 N</div></div><div class="axle"><b id="rearDrive">後輪</b><div class="griptrack"><div class="gripbar" id="rearGrip"></div></div><div class="state" id="rearState">グリップ</div><div class="read" id="rearRead">スリップ率 0%<br>荷重 0 N</div></div></div><p>バーは摩擦限界の使用率　4輪ごとの材質・荷重・巻き込み・沈み込みを計算し、限界を超えると空転・ロック・横滑りが発生する　<span id="driveHelp"></span></p></section></details></div></main><section id="settingsScreen" hidden><div class="settingsShell"><aside class="settingsNav"><div class="settingsLabel">SETTINGS / MENU</div><h2>設定</h2><p>走行を一時停止中</p><nav aria-label="設定カテゴリ"><button type="button" data-settings-tab="map">地図・コース</button><button type="button" data-settings-tab="controls">操作・クラッチ</button><button type="button" data-settings-tab="road">路面・表示・音声</button><button type="button" data-settings-tab="garage">ガレージ</button><button type="button" data-settings-tab="help">操作説明</button></nav></aside><div class="settingsContent"><div class="settingsHead"><h2 id="settingsTitle">地図・コース</h2><span>PAUSED</span></div><section class="settingsPage" id="settings-map">
@@ -591,7 +634,7 @@ body.drive-mode{scrollbar-gutter:stable}
 <h2>森林データ</h2><p id="forestStatus" role="status">森林データ確認中</p><label><input id="forestEnabled" type="checkbox" checked>追加森林データを描画</label><div class="surfaceOptions"><button id="forestServer">manifest の森林を読み込む</button><label>森林フォルダ選択 <input id="forestFolder" type="file" webkitdirectory multiple></label></div><p>forest_extract.py の出力フォルダを選択、または manifest.json に森林データを登録</p><h2>実地図の地表</h2><p id="landResult" role="status"></p>
 <div class="surfaceOptions"><button id="landGet">自車周辺 2 km四方を取得</button><button id="landOpen">地表JSONを追加</button><button id="landSave" disabled>追加分を保存</button></div>
 <input id="landFile" type="file" accept=".json" hidden>
-<p>取得時は自車周辺の範囲をOpenStreetMapのOverpass APIに送信　移動先でも追加可能<br>PBF抽出版の地表は自動で反映　手動追加分は地表JSONで復元　道路・道路外を自動にすると地図を反映<br>© OpenStreetMap contributors / ODbL</p></div><div class="panel detail settingsCard"><h2>地図・描画・位置情報</h2><label for="renderPreset">描画品質 </label><select id="renderPreset"><option value="ultra">超軽量（推奨）</option><option value="balanced">標準</option></select><p id="renderPresetHint">超軽量：遠景・ミラー・窓の描画を抑える　道路形状・720Hz物理演算は共通</p><label for="shadeLevel">シェーディング </label><select id="shadeLevel" aria-describedby="shadeHint"><option value="0">オフ</option><option value="0.55">弱め（軽量）</option><option value="1" selected>標準</option></select><p id="shadeHint">運転席・三人称の陰影を調整する　標準では建物や高架が落とす影も描く</p><label style="display:block;font-size:12px;margin:5px 0"><input type="checkbox" id="showBuildings" checked> 建物を表示</label> <label><input type="checkbox" id="showWater" checked> 河川・海・湖を表示（全域マップの海は常時表示）</label> <label><input type="checkbox" id="showRailways" checked> 鉄道・駅を表示</label> <label><input type="checkbox" id="showParks" checked> 駐車場を地図に表示（橙＝有料・緑＝無料・灰＝不明／条件付き）</label> <strong id="streetCount" style="color:#88e2ce"></strong> <span id="waterStatus"></span> <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">標高出典：国土地理院</a><div id="addressControls"><label><input type="checkbox" id="onlineAddress"> 町丁目をオンラインで自動取得（国土地理院）</label><div>シミュレーター内の座標のみ送信 / 15秒以上・100m以上移動した場合に更新</div><a id="positionLink" target="_blank" rel="noopener noreferrer">現在の走行位置をGoogleマップで見る</a></div></div><div class="panel detail settingsCard"><h2>音声・キーボード</h2><button id="sound">音声 ON</button><div style="margin:10px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:8px"><label for="groundSoundLevel">ダート・雪の走行音量</label><strong id="groundSoundValue" style="font-variant-numeric:tabular-nums">40%</strong></div><input id="groundSoundLevel" type="range" min="0" max="100" step="5" value="40" aria-label="ダート・雪の走行音量"><span id="lockStatus" role="status">通常モード</span></div></section><section class="settingsPage" id="settings-garage" hidden><div id="garageBlocked" class="panel detail" hidden><h2>車両が走行中</h2><p>車両を停止してからガレージを開く</p><button type="button" id="garageBackDrive">運転に戻る</button></div><section id="garageDialog" aria-labelledby="garageTitle" class="panel"><div class="garageInner"><div class="garageHead"><div><div class="garageKicker">MT DRIVING LAB / GARAGE</div><h2 id="garageTitle">ガレージ — 車両セッティング</h2><div class="garageMuted">設定中は走行を一時停止　適用すると物理演算に反映される</div></div><button id="garageCancel" type="button" aria-label="閉じる">戻る</button></div><section class="garageViewer" id="garageViewer" aria-label="3D車両ビュー">
+<p>取得時は自車周辺の範囲をOpenStreetMapのOverpass APIに送信　移動先でも追加可能<br>PBF抽出版の地表は自動で反映　手動追加分は地表JSONで復元　道路・道路外を自動にすると地図を反映<br>© OpenStreetMap contributors / ODbL</p></div><div class="panel detail settingsCard"><h2>地図・描画・位置情報</h2><div id="perfHome"><div id="perfControls"><label for="renderPreset">描画品質 </label><select id="renderPreset"><option value="mobile">軽量・くっきり（スマホ推奨）</option><option value="ultra">超軽量</option><option value="balanced">標準</option></select><p id="renderPresetHint">超軽量：遠景・ミラー・窓の描画を抑える　道路形状・720Hz物理演算は共通</p><label for="shadeLevel">シェーディング </label><select id="shadeLevel" aria-describedby="shadeHint"><option value="0">オフ</option><option value="0.55">弱め（軽量）</option><option value="1" selected>標準</option></select><p id="shadeHint">運転席・三人称の陰影を調整する　標準では建物や高架が落とす影も描く</p><label style="display:block;font-size:12px;margin:5px 0"><input type="checkbox" id="showBuildings" checked> 建物を表示</label> <label><input type="checkbox" id="showWater" checked> 河川・海・湖を表示（全域マップの海は常時表示）</label> <label><input type="checkbox" id="showRailways" checked> 鉄道・駅を表示</label><small>建物を非表示にすると建物との接触判定もオフになるよ</small></div></div> <label><input type="checkbox" id="showParks" checked> 駐車場を地図に表示（橙＝有料・緑＝無料・灰＝不明／条件付き）</label> <strong id="streetCount" style="color:#88e2ce"></strong> <span id="waterStatus"></span> <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">標高出典：国土地理院</a><div id="addressControls"><label><input type="checkbox" id="onlineAddress"> 町丁目をオンラインで自動取得（国土地理院）</label><div>シミュレーター内の座標のみ送信 / 15秒以上・100m以上移動した場合に更新</div><a id="positionLink" target="_blank" rel="noopener noreferrer">現在の走行位置をGoogleマップで見る</a></div></div><div class="panel detail settingsCard"><h2>音声・キーボード</h2><button id="sound">音声 ON</button><div style="margin:10px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:8px"><label for="groundSoundLevel">ダート・雪の走行音量</label><strong id="groundSoundValue" style="font-variant-numeric:tabular-nums">40%</strong></div><input id="groundSoundLevel" type="range" min="0" max="100" step="5" value="40" aria-label="ダート・雪の走行音量"><span id="lockStatus" role="status">通常モード</span></div></section><section class="settingsPage" id="settings-garage" hidden><div id="garageBlocked" class="panel detail" hidden><h2>車両が走行中</h2><p>車両を停止してからガレージを開く</p><button type="button" id="garageBackDrive">運転に戻る</button></div><section id="garageDialog" aria-labelledby="garageTitle" class="panel"><div class="garageInner"><div class="garageHead"><div><div class="garageKicker">MT DRIVING LAB / GARAGE</div><h2 id="garageTitle">ガレージ — 車両セッティング</h2><div class="garageMuted">設定中は走行を一時停止　適用すると物理演算に反映される</div></div><button id="garageCancel" type="button" aria-label="閉じる">戻る</button></div><section class="garageViewer" id="garageViewer" aria-label="3D車両ビュー">
  <div class="garageViewerHead"><div><h3>3D車両ビュー</h3><span id="garageViewerVehicle" class="garageViewerMeta"></span></div><label class="garageViewerSelect">閲覧車種<select id="garageViewerSelect" aria-label="閲覧する車種"></select></label></div>
  <div class="garageViewerTools">
   <div class="garageViewModes" role="group" aria-label="表示モード"><button type="button" data-garage-view="exterior" aria-pressed="true">外装</button></div>
@@ -640,26 +683,44 @@ body.drive-mode{scrollbar-gutter:stable}
 <h4>トレーラーの後退</h4><p>左右のドアミラーには被牽引車の側面と後輪、中央には荷台後端からの後方が映るよ　後退では荷台を左に振りたいときにまず右へ小さく切り、角度がついたら左へ切り返して車体をそろえる　折れすぎたら前進して伸ばそう</p></details></article><article><h3>設定とガレージ</h3><div class="guideCards"><div class="guideCard" data-tip="操舵速度とクラッチの戻り時間を調整&#10;操作しやすい値を選ぶ" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><g transform="translate(40,12)"><path d="M0 0L12 30" stroke="#9bb2c3" stroke-width="7"></path><rect fill="#3986ad" height="59" rx="6" stroke="#d7e6ed" width="42" x="-9" y="28"></rect><path d="M0 42h24m-24 12h24m-24 12h24" stroke="#203344" stroke-width="3"></path><text fill="white" font-size="12" text-anchor="middle" x="12" y="104">V</text></g><g transform="translate(105,12)"><path d="M0 0L12 30" stroke="#9bb2c3" stroke-width="7"></path><rect fill="#ba665d" height="59" rx="6" stroke="#d7e6ed" width="42" x="-9" y="28"></rect><path d="M0 42h24m-24 12h24m-24 12h24" stroke="#203344" stroke-width="3"></path><text fill="white" font-size="12" text-anchor="middle" x="12" y="104">Space</text></g><g transform="translate(170,12)"><path d="M0 0L12 30" stroke="#9bb2c3" stroke-width="7"></path><rect fill="#509d77" height="59" rx="6" stroke="#d7e6ed" width="42" x="-9" y="28"></rect><path d="M0 42h24m-24 12h24m-24 12h24" stroke="#203344" stroke-width="3"></path><text fill="white" font-size="12" text-anchor="middle" x="12" y="104">右Shift</text></g></svg><h4>操作・クラッチ</h4><p>操舵速度・クラッチを離す時間</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="路面の摩擦や描画品質を変更&#10;音声の有無も設定可能" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#304b60" height="16" rx="5" width="170" x="35" y="20"></rect><rect fill="#54bca8" height="16" rx="5" width="90" x="35" y="20"></rect><circle cx="125" cy="28" fill="#e5f4f5" r="8"></circle><rect fill="#304b60" height="16" rx="5" width="170" x="35" y="52"></rect><rect fill="#5c9cd0" height="16" rx="5" width="130" x="35" y="52"></rect><circle cx="165" cy="60" fill="#e5f4f5" r="8"></circle><rect fill="#304b60" height="16" rx="5" width="170" x="35" y="84"></rect><rect fill="#d4a66b" height="16" rx="5" width="55" x="35" y="84"></rect><circle cx="90" cy="92" fill="#e5f4f5" r="8"></circle></svg><h4>路面・表示・音声</h4><p>摩擦・描画品質・音声</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="排気量・重量・減速比などを調整&#10;停車中に適用する" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><path d="M12 96H228" stroke="#718899" stroke-width="3"></path><rect fill="#739bb2" height="58" rx="3" width="120" x="28" y="25"></rect><path d="M150 43H190L213 67V83H150Z" fill="#57b7a9"></path><path d="M166 48H187L199 65H166Z" fill="#183447"></path><circle cx="65" cy="85" fill="#18232d" r="15" stroke="#9bb2c3" stroke-width="4"></circle><circle cx="181" cy="85" fill="#18232d" r="15" stroke="#9bb2c3" stroke-width="4"></circle></svg><h4>ガレージ</h4><p>排気量・出力・重量・減速比・グリップ</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="コースの読み込みやリセット&#10;地図関連の設定を変更" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#304c43" height="104" rx="8" width="200" x="20" y="8"></rect><path d="M20 37H220M20 85H220M65 8V112M170 8V112" stroke="#a1adb0" stroke-width="10"></path><path d="M20 108L220 12" stroke="#d0b879" stroke-width="12"></path><path d="M120 39L103 80L120 70L137 80Z" fill="#1677ff" stroke="white" stroke-width="3"></path></svg><h4>地図・コース</h4><p>コース選択・地図読み込み・リセット</p><span class="guideHint">ⓘ 詳しい説明</span></div></div><details class="guideDetail"><summary>詳しい説明・注意事項</summary><p>上部の「設定・メニュー」で走行を一時停止　「運転に戻る」で再開するよ</p>
 <h4>地図・コース</h4><p>練習場所の変更、外部ファイルの読み込み、オンラインの道路取得、走行の初期化　コースによっては高架上・地下道・地上から開始できるよ</p>
 <h4>操作・クラッチ</h4><p>操舵モードと通常・微小操舵の速度を個別に調整できるよ　初期値は毎秒130°と34°　クラッチを離す時間は初期値0.85秒で、短いほど素早くつながるよ</p>
-<h4>路面・表示・音声</h4><p>運転画面からも路面状態・道路材質・道路外材質・天候を変更できるよ　天候と路面状態は独立していて、雨や雪は前方の窓に付着する　Aでワイパーを切り替えると、拭き取り範囲が徐々にきれいになるよ　描画品質は超軽量と標準、シェーディングはオフ・弱め・標準　建物・水域・鉄道の表示、音声も切り替えられるよ</p><p>町丁目のオンライン取得はシミュ内の座標を外部に送る機能だよ　Googleマップのボタンから実際の場所も確認できるよ</p>
+<h4>路面・表示・音声</h4><p>運転画面からも路面状態・道路材質・道路外材質・天候を変更できるよ　天候と路面状態は独立していて、雨や雪は前方の窓に付着する　Aでワイパーを切り替えると、拭き取り範囲が徐々にきれいになるよ　運転画面上部の⚙ FPSからパフォーマンス設定を直接開けるよ　描画品質は軽量・くっきり、超軽量、標準、シェーディングはオフ・弱め・標準　建物・水域・鉄道の表示、音声も切り替えられるよ</p><p>町丁目のオンライン取得はシミュ内の座標を外部に送る機能だよ　Googleマップのボタンから実際の場所も確認できるよ</p>
 <h4>ガレージ</h4><p>停車中に排気量、出力、最終減速比、制動力、車重、前後のグリップ、前輪の最大切れ角（25〜50°）、前輪荷重配分、重心高を調整できるよ　最終減速比を大きくすると低速で力が出やすく、同じ車速で回転数が高くなるよ</p><p>プリセットは性能の設定用　車体を変えるときは「車輌選択」を使う　調整後は「適用して走行に戻る」で車種ごとに保存されるよ</p></details></article><article><h3>困ったとき</h3><div class="guideCards"><div class="guideCard" data-tip="駐車ブレーキを確認&#10;1速に入れ、クラッチを戻す" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#304b60" height="44" rx="8" stroke="#a5d9e8" stroke-width="2" width="92" x="14" y="8"></rect><text fill="white" font-size="15" text-anchor="middle" x="60" y="35">N</text><rect fill="#304b60" height="44" rx="8" stroke="#a5d9e8" stroke-width="2" width="92" x="134" y="8"></rect><text fill="white" font-size="15" text-anchor="middle" x="180" y="35" data-shift-key="1">Z</text></svg><h4>進まない</h4><p>駐車ブレーキ解除・1速・クラッチを戻す</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="停止してSで中立にする&#10;Backspaceで再始動" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#304b60" height="44" rx="8" stroke="#a5d9e8" stroke-width="2" width="92" x="14" y="8"></rect><text fill="white" font-size="15" text-anchor="middle" x="60" y="35">S</text><rect fill="#304b60" height="44" rx="8" stroke="#a5d9e8" stroke-width="2" width="92" x="134" y="8"></rect><text fill="white" font-size="15" text-anchor="middle" x="180" y="35">Backspace</text></svg><h4>エンスト</h4><p>停止 → N → 再始動</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="アクセルを緩める&#10;タイヤのグリップが戻るのを待つ" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><g transform="translate(40,12)"><path d="M0 0L12 30" stroke="#9bb2c3" stroke-width="7"></path><rect fill="#3986ad" height="59" rx="6" stroke="#d7e6ed" width="42" x="-9" y="28"></rect><path d="M0 42h24m-24 12h24m-24 12h24" stroke="#203344" stroke-width="3"></path><text fill="white" font-size="12" text-anchor="middle" x="12" y="104">V</text></g><g transform="translate(105,12)"><path d="M0 0L12 30" stroke="#9bb2c3" stroke-width="7"></path><rect fill="#ba665d" height="59" rx="6" stroke="#d7e6ed" width="42" x="-9" y="28"></rect><path d="M0 42h24m-24 12h24m-24 12h24" stroke="#203344" stroke-width="3"></path><text fill="white" font-size="12" text-anchor="middle" x="12" y="104">Space</text></g><g transform="translate(170,12)"><path d="M0 0L12 30" stroke="#9bb2c3" stroke-width="7"></path><rect fill="#509d77" height="59" rx="6" stroke="#d7e6ed" width="42" x="-9" y="28"></rect><path d="M0 42h24m-24 12h24m-24 12h24" stroke="#203344" stroke-width="3"></path><text fill="white" font-size="12" text-anchor="middle" x="12" y="104">右Shift</text></g></svg><h4>空転</h4><p>アクセルを緩める</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="画面にフォーカスを戻す&#10;クラッチはVでも操作できる" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#304b60" height="44" rx="8" stroke="#a5d9e8" stroke-width="2" width="92" x="14" y="8"></rect><text fill="white" font-size="15" text-anchor="middle" x="60" y="35">V</text><rect fill="#304b60" height="44" rx="8" stroke="#a5d9e8" stroke-width="2" width="92" x="134" y="8"></rect><text fill="white" font-size="15" text-anchor="middle" x="180" y="35">F1</text></svg><h4>キーが効かない</h4><p>クラッチはVでも可　全画面・キー優先</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" data-tip="描画品質を超軽量にする&#10;陰影や建物表示を減らす" tabindex="0"><svg aria-hidden="true" viewbox="0 0 240 120"><rect fill="#304b60" height="16" rx="5" width="170" x="35" y="20"></rect><rect fill="#54bca8" height="16" rx="5" width="90" x="35" y="20"></rect><circle cx="125" cy="28" fill="#e5f4f5" r="8"></circle><rect fill="#304b60" height="16" rx="5" width="170" x="35" y="52"></rect><rect fill="#5c9cd0" height="16" rx="5" width="130" x="35" y="52"></rect><circle cx="165" cy="60" fill="#e5f4f5" r="8"></circle><rect fill="#304b60" height="16" rx="5" width="170" x="35" y="84"></rect><rect fill="#d4a66b" height="16" rx="5" width="55" x="35" y="84"></rect><circle cx="90" cy="92" fill="#e5f4f5" r="8"></circle></svg><h4>映像が重い</h4><p>超軽量・陰影オフ　建物非表示で接触判定も無効</p><span class="guideHint">ⓘ 詳しい説明</span></div></div><details class="guideDetail"><summary>詳しい説明・注意事項</summary><h4>エンジンが動いても進まない</h4><p>まずBキーでサイドブレーキをOFFにする　Sはニュートラルなので発進はZの1速を使うよ　SpaceとEnterを離し、クラッチペダルが0％まで戻るか確認しよう</p>
 <h4>エンスト・ギアが入らない</h4><p>ブレーキで停止し、SでニュートラルにしてBackspaceで再始動　変速はVを先に押してクラッチが十分に切れてから行うよ</p>
 <h4>タイヤが空転する</h4><p>アクセルを緩めてタイヤが路面をつかむのを待つ　圧雪・凍結で練習していたら乾燥路面でも試してみよう</p>
 <h4>キーが効かない</h4><p>左右のShiftは別の操作だよ　ブラウザのショートカットと重なるときはクラッチにVを使うか「全画面・キー優先」を試してね　F1がブラウザに使われるときは画面上部のボタンで開けるよ</p>
-<h4>映像が重い</h4><p>描画品質を超軽量、シェーディングを弱めかオフにする　建物を非表示にすると建物の接触判定もなくなる点に注意してね</p></details></article><article><h3>MT車の仕組み</h3><div class="guideCards"><div class="guideCard" tabindex="0" data-tip="燃焼でピストンを動かす&#10;クランクシャフトが回転する"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="35" y="25" width="170" height="70" rx="10" fill="#304b60"/><path d="M65 35v38m55-38v38m55-38v38M55 83h130" stroke="#88e6d4" stroke-width="8"/><circle cx="120" cy="83" r="13" fill="#d0b879"/></svg><h4>エンジン</h4><p>燃料の燃焼でクランクシャフトを回す</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="踏むと動力が切れる&#10;離すと動力が伝わる"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M15 60H225" stroke="#a5d9e8" stroke-width="9"/><rect x="75" y="15" width="20" height="90" rx="5" fill="#57b7a9"/><rect x="120" y="15" width="20" height="90" rx="5" fill="#d0b879"/><path d="M160 35h-15m15 50h-15" stroke="white" stroke-width="3"/></svg><h4>クラッチ</h4><p>エンジンと変速機の動力をつなぐ・切る</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="低いギアは駆動力が大きい&#10;高いギアは同じ速度で低回転"><svg viewBox="0 0 240 120" aria-hidden="true"><g fill="#304b60" stroke="#88e6d4" stroke-width="7" stroke-dasharray="8 4"><circle cx="80" cy="60" r="42"/><circle cx="153" cy="60" r="25"/></g><g fill="#d0b879"><circle cx="80" cy="60" r="8"/><circle cx="153" cy="60" r="8"/></g></svg><h4>変速機</h4><p>ギア比で駆動力と速度を変える</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="変速機から車輪へ動力が伝わる&#10;タイヤの摩擦で車が進む"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M45 60H195" stroke="#a5d9e8" stroke-width="9"/><rect x="25" y="15" width="42" height="90" rx="12" fill="#304b60" stroke="#88e6d4" stroke-width="3"/><rect x="173" y="15" width="42" height="90" rx="12" fill="#304b60" stroke="#88e6d4" stroke-width="3"/><circle cx="120" cy="60" r="24" fill="#d0b879"/></svg><h4>駆動輪</h4><p>変速機から伝わる力で車を動かす</p><span class="guideHint">ⓘ 詳しい説明</span></div></div><details><summary>詳しい説明・注意事項</summary><h4>エンジン</h4><p>回転数はエンジンの速さ、トルクは回す力。低回転で負荷が大きすぎるとエンストする</p><h4>クラッチ</h4><p>踏み切ると動力が切れ、離すとつながる。半クラッチは摩擦で回転差を吸収するが、長時間続けると発熱・摩耗する</p><h4>変速機</h4><p>低いギアは車輪に大きなトルクを伝え、高いギアは同じ車速でエンジン回転数を下げる。ニュートラルでは駆動力が伝わらない</p><h4>駆動輪</h4><p>差動装置は左右の車輪の回転差を許容する。路面の摩擦限界を超えると空転する</p></details></article><article><h3>半クラッチと変速</h3><div class="guideCards"><div class="guideCard" tabindex="0" data-tip="摩擦でエンジンと車輪の回転差を吸収&#10;長時間使うと実車では発熱する"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M15 60H225" stroke="#a5d9e8" stroke-width="9"/><rect x="75" y="15" width="20" height="90" rx="5" fill="#57b7a9"/><rect x="120" y="15" width="20" height="90" rx="5" fill="#d0b879"/><path d="M160 35h-15m15 50h-15" stroke="white" stroke-width="3"/></svg><h4>半クラッチ</h4><p>回転差を吸収しながら徐々に発進</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="アクセルを緩めてクラッチを切る&#10;上のギアへ入れて滑らかにつなぐ"><svg viewBox="0 0 240 120" aria-hidden="true"><g fill="#304b60" stroke="#88e6d4" stroke-width="7" stroke-dasharray="8 4"><circle cx="80" cy="60" r="42"/><circle cx="153" cy="60" r="25"/></g><g fill="#d0b879"><circle cx="80" cy="60" r="8"/><circle cx="153" cy="60" r="8"/></g></svg><h4>シフトアップ</h4><p>アクセルを緩め、クラッチを切って上のギアへ</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="先に車速を落とす&#10;回転数が高くなりすぎないギアを選ぶ"><svg viewBox="0 0 240 120" aria-hidden="true"><g fill="#304b60" stroke="#88e6d4" stroke-width="7" stroke-dasharray="8 4"><circle cx="80" cy="60" r="42"/><circle cx="153" cy="60" r="25"/></g><g fill="#d0b879"><circle cx="80" cy="60" r="8"/><circle cx="153" cy="60" r="8"/></g></svg><h4>シフトダウン</h4><p>減速してから適切な低いギアへ</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="アクセルを離すと駆動系が減速を助ける&#10;低いギアほど強くなりやすい"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M45 60H195" stroke="#a5d9e8" stroke-width="9"/><rect x="25" y="15" width="42" height="90" rx="12" fill="#304b60" stroke="#88e6d4" stroke-width="3"/><rect x="173" y="15" width="42" height="90" rx="12" fill="#304b60" stroke="#88e6d4" stroke-width="3"/><circle cx="120" cy="60" r="24" fill="#d0b879"/></svg><h4>エンジンブレーキ</h4><p>アクセルを離すと駆動系を通じて減速</p><span class="guideHint">ⓘ 詳しい説明</span></div></div><details><summary>詳しい説明・注意事項</summary><h4>半クラッチ</h4><p>実車では左足で接続点を探り、アクセルで必要なトルクを補う。シミュレーターではVを離す時間の設定で接続速度を調整できる</p><h4>シフトアップ</h4><p>同じ車速では上のギアほど必要なエンジン回転数が低い。回転が合うと接続時の衝撃が小さい</p><h4>シフトダウン</h4><p>先に減速し、クラッチを切って適切なギアを選ぶ　車速に対して回転数が高すぎる変速と走行中の逆方向のギアへの変速は制限される</p><h4>エンジンブレーキ</h4><p>ギアが入ってクラッチがつながっているときに作用する。下り坂では適切なギアとフットブレーキを併用する</p></details></article><article><h3>実車の運転と安全</h3><div class="guideCards"><div class="guideCard" tabindex="0" data-tip="駐車ブレーキで後退を防ぐ&#10;駆動力が出てから解除する"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M15 60H225" stroke="#a5d9e8" stroke-width="9"/><rect x="75" y="15" width="20" height="90" rx="5" fill="#57b7a9"/><rect x="120" y="15" width="20" height="90" rx="5" fill="#d0b879"/><path d="M160 35h-15m15 50h-15" stroke="white" stroke-width="3"/></svg><h4>坂道発進</h4><p>駐車ブレーキで後退を防ぎながら発進</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="回転数が低すぎると停止する&#10;クラッチを切って安全に再始動"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="35" y="25" width="170" height="70" rx="10" fill="#304b60"/><path d="M65 35v38m55-38v38m55-38v38M55 83h130" stroke="#88e6d4" stroke-width="8"/><circle cx="120" cy="83" r="13" fill="#d0b879"/></svg><h4>エンスト</h4><p>回転数が維持できずエンジンが停止</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="加速・制動・旋回は摩擦力に依存&#10;滑りやすい路面では操作を穏やかに"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M45 60H195" stroke="#a5d9e8" stroke-width="9"/><rect x="25" y="15" width="42" height="90" rx="12" fill="#304b60" stroke="#88e6d4" stroke-width="3"/><rect x="173" y="15" width="42" height="90" rx="12" fill="#304b60" stroke="#88e6d4" stroke-width="3"/><circle cx="120" cy="60" r="24" fill="#d0b879"/></svg><h4>タイヤと摩擦</h4><p>加速・制動・旋回はタイヤの摩擦力に依存</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="実車の挙動を簡略化したモデル&#10;実際の運転は教習や安全確認を優先"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="35" y="25" width="170" height="70" rx="10" fill="#304b60"/><path d="M65 35v38m55-38v38m55-38v38M55 83h130" stroke="#88e6d4" stroke-width="8"/><circle cx="120" cy="83" r="13" fill="#d0b879"/></svg><h4>実車との違い</h4><p>シミュレーターは操作練習用の近似モデル</p><span class="guideHint">ⓘ 詳しい説明</span></div></div><details><summary>詳しい説明・注意事項</summary><h4>坂道発進</h4><p>実車では周囲を確認し、半クラッチとアクセルで駆動力を作ってから駐車ブレーキを解除する。車種により坂道発進補助がある</p><h4>エンスト</h4><p>安全に停止し、クラッチを踏み、ニュートラルを確認して再始動する。発進時は急なクラッチ接続を避ける</p><h4>タイヤと摩擦</h4><p>濡れた路面や雪道では摩擦力が小さい。急な操作を避け、十分な車間距離を確保する</p><h4>実車との違い</h4><p>実車のクラッチ感覚、視界、交通状況、車種別の操作は完全には再現されない。実車では教習や車両の取扱説明書に従う</p></details></article><p id="noGuide" hidden>一致する章がないよ　短い単語で検索してね</p></div></div><div class="guidePager"><button id="guidePrev">← 前の章</button><span id="guideCount"></span><button id="guideNext">次の章 →</button></div></dialog>
+<h4>映像が重い</h4><p>上部の⚙ FPSで「軽量・くっきり」を選び、さらに重い場合は超軽量やシェーディング弱めを試す　建物を非表示にすると建物の接触判定もなくなる点に注意してね</p></details></article><article><h3>MT車の仕組み</h3><div class="guideCards"><div class="guideCard" tabindex="0" data-tip="燃焼でピストンを動かす&#10;クランクシャフトが回転する"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="35" y="25" width="170" height="70" rx="10" fill="#304b60"/><path d="M65 35v38m55-38v38m55-38v38M55 83h130" stroke="#88e6d4" stroke-width="8"/><circle cx="120" cy="83" r="13" fill="#d0b879"/></svg><h4>エンジン</h4><p>燃料の燃焼でクランクシャフトを回す</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="踏むと動力が切れる&#10;離すと動力が伝わる"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M15 60H225" stroke="#a5d9e8" stroke-width="9"/><rect x="75" y="15" width="20" height="90" rx="5" fill="#57b7a9"/><rect x="120" y="15" width="20" height="90" rx="5" fill="#d0b879"/><path d="M160 35h-15m15 50h-15" stroke="white" stroke-width="3"/></svg><h4>クラッチ</h4><p>エンジンと変速機の動力をつなぐ・切る</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="低いギアは駆動力が大きい&#10;高いギアは同じ速度で低回転"><svg viewBox="0 0 240 120" aria-hidden="true"><g fill="#304b60" stroke="#88e6d4" stroke-width="7" stroke-dasharray="8 4"><circle cx="80" cy="60" r="42"/><circle cx="153" cy="60" r="25"/></g><g fill="#d0b879"><circle cx="80" cy="60" r="8"/><circle cx="153" cy="60" r="8"/></g></svg><h4>変速機</h4><p>ギア比で駆動力と速度を変える</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="変速機から車輪へ動力が伝わる&#10;タイヤの摩擦で車が進む"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M45 60H195" stroke="#a5d9e8" stroke-width="9"/><rect x="25" y="15" width="42" height="90" rx="12" fill="#304b60" stroke="#88e6d4" stroke-width="3"/><rect x="173" y="15" width="42" height="90" rx="12" fill="#304b60" stroke="#88e6d4" stroke-width="3"/><circle cx="120" cy="60" r="24" fill="#d0b879"/></svg><h4>駆動輪</h4><p>変速機から伝わる力で車を動かす</p><span class="guideHint">ⓘ 詳しい説明</span></div></div><details><summary>詳しい説明・注意事項</summary><h4>エンジン</h4><p>回転数はエンジンの速さ、トルクは回す力。低回転で負荷が大きすぎるとエンストする</p><h4>クラッチ</h4><p>踏み切ると動力が切れ、離すとつながる。半クラッチは摩擦で回転差を吸収するが、長時間続けると発熱・摩耗する</p><h4>変速機</h4><p>低いギアは車輪に大きなトルクを伝え、高いギアは同じ車速でエンジン回転数を下げる。ニュートラルでは駆動力が伝わらない</p><h4>駆動輪</h4><p>差動装置は左右の車輪の回転差を許容する。路面の摩擦限界を超えると空転する</p></details></article><article><h3>半クラッチと変速</h3><div class="guideCards"><div class="guideCard" tabindex="0" data-tip="摩擦でエンジンと車輪の回転差を吸収&#10;長時間使うと実車では発熱する"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M15 60H225" stroke="#a5d9e8" stroke-width="9"/><rect x="75" y="15" width="20" height="90" rx="5" fill="#57b7a9"/><rect x="120" y="15" width="20" height="90" rx="5" fill="#d0b879"/><path d="M160 35h-15m15 50h-15" stroke="white" stroke-width="3"/></svg><h4>半クラッチ</h4><p>回転差を吸収しながら徐々に発進</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="アクセルを緩めてクラッチを切る&#10;上のギアへ入れて滑らかにつなぐ"><svg viewBox="0 0 240 120" aria-hidden="true"><g fill="#304b60" stroke="#88e6d4" stroke-width="7" stroke-dasharray="8 4"><circle cx="80" cy="60" r="42"/><circle cx="153" cy="60" r="25"/></g><g fill="#d0b879"><circle cx="80" cy="60" r="8"/><circle cx="153" cy="60" r="8"/></g></svg><h4>シフトアップ</h4><p>アクセルを緩め、クラッチを切って上のギアへ</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="先に車速を落とす&#10;回転数が高くなりすぎないギアを選ぶ"><svg viewBox="0 0 240 120" aria-hidden="true"><g fill="#304b60" stroke="#88e6d4" stroke-width="7" stroke-dasharray="8 4"><circle cx="80" cy="60" r="42"/><circle cx="153" cy="60" r="25"/></g><g fill="#d0b879"><circle cx="80" cy="60" r="8"/><circle cx="153" cy="60" r="8"/></g></svg><h4>シフトダウン</h4><p>減速してから適切な低いギアへ</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="アクセルを離すと駆動系が減速を助ける&#10;低いギアほど強くなりやすい"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M45 60H195" stroke="#a5d9e8" stroke-width="9"/><rect x="25" y="15" width="42" height="90" rx="12" fill="#304b60" stroke="#88e6d4" stroke-width="3"/><rect x="173" y="15" width="42" height="90" rx="12" fill="#304b60" stroke="#88e6d4" stroke-width="3"/><circle cx="120" cy="60" r="24" fill="#d0b879"/></svg><h4>エンジンブレーキ</h4><p>アクセルを離すと駆動系を通じて減速</p><span class="guideHint">ⓘ 詳しい説明</span></div></div><details><summary>詳しい説明・注意事項</summary><h4>半クラッチ</h4><p>実車では左足で接続点を探り、アクセルで必要なトルクを補う。シミュレーターではVを離す時間の設定で接続速度を調整できる</p><h4>シフトアップ</h4><p>同じ車速では上のギアほど必要なエンジン回転数が低い。回転が合うと接続時の衝撃が小さい</p><h4>シフトダウン</h4><p>先に減速し、クラッチを切って適切なギアを選ぶ　車速に対して回転数が高すぎる変速と走行中の逆方向のギアへの変速は制限される</p><h4>エンジンブレーキ</h4><p>ギアが入ってクラッチがつながっているときに作用する。下り坂では適切なギアとフットブレーキを併用する</p></details></article><article><h3>実車の運転と安全</h3><div class="guideCards"><div class="guideCard" tabindex="0" data-tip="駐車ブレーキで後退を防ぐ&#10;駆動力が出てから解除する"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M15 60H225" stroke="#a5d9e8" stroke-width="9"/><rect x="75" y="15" width="20" height="90" rx="5" fill="#57b7a9"/><rect x="120" y="15" width="20" height="90" rx="5" fill="#d0b879"/><path d="M160 35h-15m15 50h-15" stroke="white" stroke-width="3"/></svg><h4>坂道発進</h4><p>駐車ブレーキで後退を防ぎながら発進</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="回転数が低すぎると停止する&#10;クラッチを切って安全に再始動"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="35" y="25" width="170" height="70" rx="10" fill="#304b60"/><path d="M65 35v38m55-38v38m55-38v38M55 83h130" stroke="#88e6d4" stroke-width="8"/><circle cx="120" cy="83" r="13" fill="#d0b879"/></svg><h4>エンスト</h4><p>回転数が維持できずエンジンが停止</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="加速・制動・旋回は摩擦力に依存&#10;滑りやすい路面では操作を穏やかに"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M45 60H195" stroke="#a5d9e8" stroke-width="9"/><rect x="25" y="15" width="42" height="90" rx="12" fill="#304b60" stroke="#88e6d4" stroke-width="3"/><rect x="173" y="15" width="42" height="90" rx="12" fill="#304b60" stroke="#88e6d4" stroke-width="3"/><circle cx="120" cy="60" r="24" fill="#d0b879"/></svg><h4>タイヤと摩擦</h4><p>加速・制動・旋回はタイヤの摩擦力に依存</p><span class="guideHint">ⓘ 詳しい説明</span></div><div class="guideCard" tabindex="0" data-tip="実車の挙動を簡略化したモデル&#10;実際の運転は教習や安全確認を優先"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="35" y="25" width="170" height="70" rx="10" fill="#304b60"/><path d="M65 35v38m55-38v38m55-38v38M55 83h130" stroke="#88e6d4" stroke-width="8"/><circle cx="120" cy="83" r="13" fill="#d0b879"/></svg><h4>実車との違い</h4><p>シミュレーターは操作練習用の近似モデル</p><span class="guideHint">ⓘ 詳しい説明</span></div></div><details><summary>詳しい説明・注意事項</summary><h4>坂道発進</h4><p>実車では周囲を確認し、半クラッチとアクセルで駆動力を作ってから駐車ブレーキを解除する。車種により坂道発進補助がある</p><h4>エンスト</h4><p>安全に停止し、クラッチを踏み、ニュートラルを確認して再始動する。発進時は急なクラッチ接続を避ける</p><h4>タイヤと摩擦</h4><p>濡れた路面や雪道では摩擦力が小さい。急な操作を避け、十分な車間距離を確保する</p><h4>実車との違い</h4><p>実車のクラッチ感覚、視界、交通状況、車種別の操作は完全には再現されない。実車では教習や車両の取扱説明書に従う</p></details></article><p id="noGuide" hidden>一致する章がないよ　短い単語で検索してね</p></div></div><div class="guidePager"><button id="guidePrev">← 前の章</button><span id="guideCount"></span><button id="guideNext">次の章 →</button></div></dialog>
 <dialog id="autoDialog" aria-labelledby="autoTitle"><div class="autoBody"><div class="autoRow"><h2 id="autoTitle">自動運転シミュレート</h2><button id="autoClose" type="button">閉じる</button></div><div id="autoInfo" role="status">検索で対応する入口へ移動してね</div><label>シミュレート一覧<select id="autoList"></select></label><small id="autoModeNote">走行中だけ専用のガレージ設定を適用</small><div class="autoRow"><button id="autoLoadLocal" type="button">ローカルデータを選択</button><button id="autoStart" type="button" disabled>スタート</button></div><input id="autoLocalFile" type="file" accept=".json" hidden></div></dialog>
-<dialog id="navDialog" aria-label="目的地設定"><div class="navTop"><strong>目的地設定</strong><span id="navStatus" role="status" aria-live="polite"></span><label style="display:flex;gap:6px;align-items:center;white-space:nowrap;cursor:pointer"><input id="navTurns" type="checkbox" checked style="width:18px;height:18px;accent-color:#70dbc4">右左折を減らす</label><label class="navRoadOption"><select id="navRoadPreference" aria-label="道路の優先設定"><option value="balanced">道路優先：指定なし</option><option value="express">高速・有料道路優先</option><option value="local">一般道優先</option></select></label><button type="button" id="navSearch" style="background:#20534d;border-color:#4da796;color:#dcfff4;flex:none">検索</button><button type="button" id="navCancel">戻る / Esc</button></div><div id="navMapHost"></div></dialog>
+<dialog id="navDialog" aria-label="目的地設定"><div class="navTop"><strong>目的地設定</strong><span id="navStatus" role="status" aria-live="polite"></span><label style="display:flex;gap:6px;align-items:center;white-space:nowrap;cursor:pointer"><input id="navTurns" type="checkbox" checked style="width:18px;height:18px;accent-color:#70dbc4">右左折を減らす</label><label class="navRoadOption"><select id="navRoadPreference" aria-label="道路の優先設定"><option value="balanced">道路優先：指定なし</option><option value="express">高速・有料道路優先</option><option value="local">一般道優先</option></select></label><button type="button" id="navSearch" style="background:#20534d;border-color:#4da796;color:#dcfff4;flex:none">検索</button><button type="button" id="navCancel">戻る / Esc</button><div id="navReloadPanel" hidden role="status" aria-live="polite" style="flex:1 0 100%;color:#ffd28a;overflow-wrap:anywhere"><span id="navReloadText"></span> <button id="navReloadRetry" type="button" hidden>再試行</button></div></div><div id="navMapHost"></div></dialog>
 <dialog id="navChoice" style="background:#142128;color:#edf6f8;border:1px solid #466069;border-radius:12px;padding:24px"><form method="dialog"><h3>目的地への運転方法</h3><p id="navSummary" style="color:#a9ddd8"></p><div class="navDriveChoices"><button value="manual">自分で運転</button><button value="auto">自動運転</button><button value="unlimited" title="シミュレーター内の速度制限を解除">自動運転 / リミッター解除</button><button value="cancel">戻る</button></div></form></dialog>
 <dialog id="destDialog" aria-labelledby="destTitle">
 <div class="destBody">
-<div class="destBar"><h2 id="destTitle">移動先を検索</h2><button type="button" id="destClose">閉じる</button></div>
+<div class="destBar"><h2 id="destTitle">移動先を検索</h2><button type="button" id="destClose">閉じる</button><button id="destReloadRetry" type="button" hidden>再試行</button></div>
 <div class="destBar"><span id="destScope"></span><button id="atlasToggle" type="button" hidden>全域取得</button></div>
 <input type="search" aria-label="地名・道路名・住所・施設・座標を検索" id="destInput" maxlength="120" placeholder="例　札幌市 東区 / 札幌 国道5号" title="全角・半角スペースでAND検索 / 緯度, 経度も指定可能" autocomplete="off" spellcheck="false">
 <div id="destStatus" role="status"></div>
 <div id="destList" aria-label="移動先の候補"></div>
 <div class="destBar destFoot"><div><strong id="destSelection"></strong><small>付近の道路に移動して車両を初期化</small></div><button type="button" id="destGo" disabled>ここへ移動</button></div>
 </div></dialog>
+<style>
+#driveScreen #perfHud{min-height:36px;white-space:nowrap;font:600 11px/1.1 system-ui;font-variant-numeric:tabular-nums;color:#bdeee4;background:#183431;border:1px solid #34605d;border-radius:7px;padding:4px 7px;touch-action:manipulation;flex-shrink:0}
+#perfHud:before{content:'⚙ ';color:#67e5ca}
+#perfHud:focus-visible,#perfHud:hover{outline:2px solid #65d8c3}
+#quickPerf{box-sizing:border-box;width:min(94vw,465px);max-height:92dvh;overflow:auto;border:1px solid #496469;background:#132129;color:#eff6f6;border-radius:14px;padding:0;box-shadow:0 16px 58px #0008}
+#quickPerf::backdrop{background:#061116b0}
+#quickPerf .perfTop{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#182c34;padding:10px 14px;gap:6px;border-bottom:1px solid #36505b;z-index:1}
+#quickPerf h2{font-size:16px;margin:0}
+#perfReturn{min-height:40px;background:#85e4d0;color:#112629;border:none;font-weight:700;padding:7px 13px;white-space:nowrap}
+#perfSummary{color:#9bded4;margin:10px 15px 0;font-size:12px}
+#perfSlot{padding:12px 15px}
+#perfSlot label{display:block;font-size:13px;line-height:1.5}
+#perfSlot select{display:block;width:100%;min-height:40px;margin:4px 0}
+#perfSlot p{margin:5px 0 12px;color:#b0c4ca;font-size:12px}
+#perfSlot label:has(input){padding:5px 0}
+@media(max-width:500px){#driveScreen #perfHud{font-size:10px;padding:3px 5px}#quickPerf h2{font-size:14px}}
+</style>
+<dialog id="quickPerf" aria-labelledby="perfTitle"><div class="perfTop"><h2 id="perfTitle">パフォーマンス設定</h2><button type="button" id="perfReturn">運転に戻る</button></div><div id="perfSummary"></div><div id="perfSlot"></div></dialog>
 <script src="../mt_simulator_datas/auto_simulate/controller_v2.js"></script>
-<script src="../mt_simulator_datas/auto_simulate/navigation_v17.js"></script>
+<script src="../mt_simulator_datas/auto_simulate/navigation_v19.js"></script>
 <script>
 'use strict';
 // All server data catalogs are embedded in the shared manifest in mt_simulator_datas.
@@ -2300,7 +2361,19 @@ function buildCourse(d){
  if(d.long&&d.grade)for(let z of segments){for(let ix=Math.floor(Math.min(z.x,z.x2)/terrainCell);ix<=Math.floor(Math.max(z.x,z.x2)/terrainCell);ix++)for(let iy=Math.floor(Math.min(z.y,z.y2)/terrainCell);iy<=Math.floor(Math.max(z.y,z.y2)/terrainCell);iy++){let key=ix+','+iy;if(!terrainGrid.has(key))terrainGrid.set(key,[]);terrainGrid.get(key).push(z);}}
  return {...d,pts,segments,total,grid,cell,gates,cones,terrainGrid,terrainCell,bounds:{minX,maxX,minY,maxY},start:pointAt(0)};
 }
-const courses=Object.fromEntries(Object.entries(courseDefs).filter(([,d])=>d.points||d.network).map(([k,d])=>[k,d.network?buildNetwork(d):buildCourse(d)]));
+// Delay the expensive street networks until first selection. Assignment by
+// map import replaces a pending course without building the bundled example.
+const courses={};
+for(const [key,def] of Object.entries(courseDefs)){
+ if(!def.network){if(def.points)courses[key]=buildCourse(def);continue;}
+ function install(value){
+  Object.defineProperty(courses,key,{value,enumerable:true,writable:true,configurable:true});
+  spawn[key]=value?.start;
+  return value;
+ }
+ Object.defineProperty(courses,key,{enumerable:true,configurable:true,get(){return install(buildNetwork(def));},set:install});
+}
+
 function clipSegment(a,b,box){let [xmin,ymin,xmax,ymax]=box,dx=b[0]-a[0],dy=b[1]-a[1],lo=0,hi=1;for(let [p,q] of [[-dx,a[0]-xmin],[dx,xmax-a[0]],[-dy,a[1]-ymin],[dy,ymax-a[1]]]){if(Math.abs(p)<1e-12){if(q<0)return null;continue;}let r=q/p;if(p<0)lo=Math.max(lo,r);else hi=Math.min(hi,r);if(lo>hi)return null;}return [[a[0]+dx*lo,a[1]+dy*lo],[a[0]+dx*hi,a[1]+dy*hi]];}
 function osmElevationValue(v){if(v==null||v==='')return null;let m=String(v).trim().match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(m|ft|feet)?$/i);if(!m)return null;let n=Number(m[1])*(m[2]&&m[2].toLowerCase()!=='m'?.3048:1);return Number.isFinite(n)&&n>=-1000&&n<=10000?n:null;}
 // Clearance correction uses geographic intersections, not nearest-road guesses.
@@ -3041,7 +3114,7 @@ function drawOsmFeatures(cam,d){if(!d?.osmExtras?.features?.length)return;let it
 
 function applyNetwork(k,roads,imported,buildings=null,addresses=[],water=null,extras=null){let d=buildNetwork(courseDefs[k],roads,imported,buildings);d.addresses=addresses;d.water=water;d=indexOsmExtras(d,typeof extras==='function'?extras(d):extras);courses[k]=d;spawn[k]=d.start;miniBackground=null;renderCache=null;if(mode===k)reset(k);}
 function formatDistance(m){return m>=1000?(m/1000).toFixed(2)+' km':Math.round(m)+' m';}
-for(const [k,d] of Object.entries(courseDefs)){if(k==='longStraight'||k==='realR12'||k==='netSapporo'||k==='netSosei'||k==='netOhashi'||k==='wideSapporo'){let h=document.createElement('h3');h.className='course-group';h.textContent=k==='wideSapporo'?'広域実道路（範囲指定・外部JSON対応）':k==='netOhashi'?'複雑な実在JCT・IC（模式 / OSM対応）':k==='netSosei'?'立体・曲線市街地（近似）':d.network?'実在市街地・自由走行':d.real?'実在道路モチーフ（近似）':'長距離コース';$('coursePicker').append(h);}let b=document.createElement('button');b.dataset.spawn=k;b.innerHTML=d.name+'<small>'+(d.wide?'範囲指定可 / 要データ取得':d.network?'自由走行 / 道路網':d.long?formatDistance(courses[k].total)+(d.loop?' / 周回':'')+(d.real?' / 近似':''):d.tag)+'</small>';$('coursePicker').append(b);if(courses[k]){let st=courses[k].start;spawn[k]=d.network?st:d.real?{...st,x:st.x-Math.cos(st.a)*d.width/4,y:st.y-Math.sin(st.a)*d.width/4}:st;}}
+for(const [k,d] of Object.entries(courseDefs)){if(k==='longStraight'||k==='realR12'||k==='netSapporo'||k==='netSosei'||k==='netOhashi'||k==='wideSapporo'){let h=document.createElement('h3');h.className='course-group';h.textContent=k==='wideSapporo'?'広域実道路（範囲指定・外部JSON対応）':k==='netOhashi'?'複雑な実在JCT・IC（模式 / OSM対応）':k==='netSosei'?'立体・曲線市街地（近似）':d.network?'実在市街地・自由走行':d.real?'実在道路モチーフ（近似）':'長距離コース';$('coursePicker').append(h);}let b=document.createElement('button');b.dataset.spawn=k;b.innerHTML=d.name+'<small>'+(d.wide?'範囲指定可 / 要データ取得':d.network?'自由走行 / 道路網':d.long?formatDistance(courses[k].total)+(d.loop?' / 周回':'')+(d.real?' / 近似':''):d.tag)+'</small>';$('coursePicker').append(b);if(!d.network&&courses[k]){let st=courses[k].start;spawn[k]=d.network?st:d.real?{...st,x:st.x-Math.cos(st.a)*d.width/4,y:st.y-Math.sin(st.a)*d.width/4}:st;}}
 let progress={index:0,time:0,started:false,done:false,hits:0,hitCones:new Set()}, bestTimes={};
 let roadQueryCache=[];let roadQueryCourse=null;
 let contactCellMap=null,contactCellGrid=null,contactCellX=NaN,contactCellY=NaN,contactCellList=null;
@@ -3211,7 +3284,24 @@ function drawCourse(d){
 let miniBackground=null;
 // Keep the local map at 180 m. Give the overview its own viewport, with square pixels.
 {
- const layout=document.querySelector('#driveScreen .driveLayout'),stack=$('mapStack'),cv=$('courseMap');
+ const layout=document.querySelector('#driveScreen .driveLayout'),stack=$('driveSide'),cv=$('courseMap');
+ // Move the entire side column at the existing responsive breakpoint.
+ // Keep its notices and maps together, without touching their event handlers.
+ const popupStack=$('drivePopups'),popupVisible=new Map();
+ for(const card of popupStack.children)popupVisible.set(card,!card.hidden);
+ // New/returning notices join the bottom. Repeated assignments to hidden
+ // (for example bodyHud every frame) must not reorder an existing notice.
+ const popupObserver=new MutationObserver(records=>{
+  for(const card of new Set(records.map(record=>record.target))){
+   if(card.parentElement!==popupStack)continue;
+   const shown=!card.hidden,was=popupVisible.get(card);
+   if(shown===was)continue;
+   popupVisible.set(card,shown);
+   if(shown)popupStack.appendChild(card);
+  }
+ });
+ for(const card of popupStack.children)popupObserver.observe(card,{attributes:true,attributeFilter:['hidden']});
+
  const desktop=matchMedia('(min-width:951px)');
  function placeMaps(){
   const parent=desktop.matches?$('driveScreen'):layout;
@@ -3563,7 +3653,7 @@ function resetDrive(){
  reset()
 }
 
-function reset(m=mode){if(typeof autoReset==='function')autoReset();stopReverseBeep(audio);updateOneWayHud(null);resetAddress();mode=m;syncCourseReloadNotice(courses[m]);let s=spawn[m];progress={index:0,time:0,started:false,done:false,hits:0,hitCones:new Set()};setSurface(courses[m]?'auto':'dry');document.querySelectorAll('[data-spawn]').forEach(b=>b.classList.toggle('active',b.dataset.spawn===m));$('courseHint').textContent=courseDefs[m].hint;let def=courseDefs[m];$('realRoadRefs').hidden=!def.real;if(def.real){$('realMapLink').href=def.map;$('realSourceLink').href=def.source;}$('networkTools').hidden=!def.network;syncWideTools(m);let levels=courses[m]?.segments||[];$('levelSpawns').hidden=!courses[m]?.hasLevels;$('spawnBridge').hidden=!levels.some(z=>z.kind==='bridge'&&relativeHeight(courses[m],z)>3);$('spawnTunnel').hidden=!levels.some(z=>z.kind==='tunnel'&&relativeHeight(courses[m],z)< -3);if(def.network){$('networkStatus').textContent=(def.wide?coverageText(courses[m])+' / 建物 '+courses[m].buildings.length+'棟':courses[m].imported?'OSM道路座標 / 建物 '+courses[m].buildings.length+'棟（高さ欠損は推定）':'近似マップ / 仮の建物 '+courses[m].buildings.length+'棟（オフライン可）');$('realDisclaimer').textContent=courses[m].imported?'OSM道路中心線・建物輪郭・bridge/tunnel/layerを使用 / 高さ・勾配・交通規制は推定または簡略化　現実の運転案内には使用しない':'実在市街地をモチーフにした近似マップ / 道路・仮の建物位置は実測ではない';}else $('realDisclaimer').textContent='実在道路をモチーフにした近似モデル：正確な道路座標・標高・交差点・沿道建物は取得していない　現実の運転案内には使用しない';car={x:s.x,y:s.y,a:s.a,h:s.h??0,v:0,u:0,bank:0,lean:0,leanRate:0,roll:0,yaw:0,ax:0,wf:0,wr:0,front:tireInfo(),rear:tireInfo(),omega:0,gear:0,running:false,ignitionOff:true,parking:true,clutch:0,brake:0,throttle:0,steer:0,dist:0,stallTime:0,slip:0,torque:0,engineDamage:0,clutchTemp:30,overrev:false,clutchHot:false};skidMarks=[];lastMark=null;clearControls();resetRenderAfterJump();syncDrivingGoogleMap();say('エンジン停止 / サイドブレーキ ON　Backspace で始動、B で解除',false,4);}
+function reset(m=mode,preserveAuto=false){if(!preserveAuto&&typeof autoReset==='function')autoReset();stopReverseBeep(audio);updateOneWayHud(null);resetAddress();mode=m;syncCourseReloadNotice(courses[m]);let s=spawn[m];progress={index:0,time:0,started:false,done:false,hits:0,hitCones:new Set()};setSurface(courses[m]?'auto':'dry');document.querySelectorAll('[data-spawn]').forEach(b=>b.classList.toggle('active',b.dataset.spawn===m));$('courseHint').textContent=courseDefs[m].hint;let def=courseDefs[m];$('realRoadRefs').hidden=!def.real;if(def.real){$('realMapLink').href=def.map;$('realSourceLink').href=def.source;}$('networkTools').hidden=!def.network;syncWideTools(m);let levels=courses[m]?.segments||[];$('levelSpawns').hidden=!courses[m]?.hasLevels;$('spawnBridge').hidden=!levels.some(z=>z.kind==='bridge'&&relativeHeight(courses[m],z)>3);$('spawnTunnel').hidden=!levels.some(z=>z.kind==='tunnel'&&relativeHeight(courses[m],z)< -3);if(def.network){$('networkStatus').textContent=(def.wide?coverageText(courses[m])+' / 建物 '+courses[m].buildings.length+'棟':courses[m].imported?'OSM道路座標 / 建物 '+courses[m].buildings.length+'棟（高さ欠損は推定）':'近似マップ / 仮の建物 '+courses[m].buildings.length+'棟（オフライン可）');$('realDisclaimer').textContent=courses[m].imported?'OSM道路中心線・建物輪郭・bridge/tunnel/layerを使用 / 高さ・勾配・交通規制は推定または簡略化　現実の運転案内には使用しない':'実在市街地をモチーフにした近似マップ / 道路・仮の建物位置は実測ではない';}else $('realDisclaimer').textContent='実在道路をモチーフにした近似モデル：正確な道路座標・標高・交差点・沿道建物は取得していない　現実の運転案内には使用しない';car={x:s.x,y:s.y,a:s.a,h:s.h??0,v:0,u:0,bank:0,lean:0,leanRate:0,roll:0,yaw:0,ax:0,wf:0,wr:0,front:tireInfo(),rear:tireInfo(),omega:0,gear:0,running:false,ignitionOff:true,parking:true,clutch:0,brake:0,throttle:0,steer:0,dist:0,stallTime:0,slip:0,torque:0,engineDamage:0,clutchTemp:30,overrev:false,clutchHot:false};skidMarks=[];lastMark=null;clearControls();resetRenderAfterJump();syncDrivingGoogleMap();say('エンジン停止 / サイドブレーキ ON　Backspace で始動、B で解除',false,4);}
 let pedalHold={brake:null,throttle:null};
 function toggleParking(){car.parking=!car.parking;if(audioCanPlay(audio))pendingParking=[{car,engaged:car.parking,at:performance.now()}];say(car.parking?"サイドブレーキ作動":"サイドブレーキ解除");}
 function engineToggle(){if(car.running){car.running=false;car.ignitionOff=true;say("エンジン停止");}else startEngine();}
@@ -3664,7 +3754,8 @@ window.addEventListener('keydown',e=>{
 },true);
 function shortcut(e){return e.ctrlKey||e.metaKey||e.altKey||/^F(?:[1-9]|1[0-2])$/.test(e.code)||e.code==='ContextMenu';}
 window.addEventListener('keydown',e=>{
- if($('navDialog').open||autoDialog.open||destDialog.open||book.open||mapLoading||garagePaused||settingsPaused)return;
+ if(e.target===$('perfHud')&&['Space','Enter'].includes(e.code))return;
+ if($('navDialog').open||autoDialog.open||destDialog.open||book.open||perfDialog.open||mapLoading||garagePaused||settingsPaused)return;
  if(['KeyT','KeyF','KeyO','KeyI','KeyA'].includes(e.code)&&(e.ctrlKey||e.altKey||e.metaKey))return;
  if(autoSession&&!e.repeat&&[...Object.keys(gearMap),'Escape','Space','KeyH','KeyJ','KeyK','KeyL','KeyV','ShiftLeft','ShiftRight','KeyB','Backspace','KeyQ','KeyZ','KeyW','KeyX','KeyE','KeyC','KeyS'].includes(e.code))autoEnd('手動操作へ');
  if(!serverPanel.hidden&&e.key==='Escape'){
@@ -3685,7 +3776,8 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>{
  keys.delete(e.code);releaseSteer(e.code);
  if(e.code==='Enter')pedalHold.brake=pedalHold.throttle=null;
- if($('navDialog').open||destDialog.open||book.open||mapLoading||garagePaused||settingsPaused||serverPanel.contains(e.target)||e.target===serverToggle&&['Space','Enter'].includes(e.code))return;
+ if(e.target===$('perfHud')&&['Space','Enter'].includes(e.code))return;
+ if($('navDialog').open||destDialog.open||book.open||perfDialog.open||mapLoading||garagePaused||settingsPaused||serverPanel.contains(e.target)||e.target===serverToggle&&['Space','Enter'].includes(e.code))return;
  if(controls.has(e.code)||shortcut(e))cancelKey(e);
 },{capture:true,passive:false});
 window.addEventListener('blur',clearControls);
@@ -4611,7 +4703,16 @@ function recordSkids(c){
  if(skidMarks.length>3200)skidMarks.splice(0,skidMarks.length-3200);
  lastMark={pts,active,x:c.x,y:c.y};
 }
-const world=$('world'); let ctx=world.getContext('2d');let viewW=1,viewH=1,dpr=1;function size(){let r=world.getBoundingClientRect();if(r.width<1||r.height<1)return;viewW=r.width;viewH=r.height;dpr=Math.min(devicePixelRatio||1,2);const w=Math.round(viewW*dpr),h=Math.round(viewH*dpr);if(world.width!==w)world.width=w;if(world.height!==h)world.height=h;}new ResizeObserver(size).observe(world);size();
+const touchDisplay=matchMedia('(pointer: coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
+const presetKey=touchDisplay?'mtRenderTouch1':'mtRenderPreset';
+let preset=touchDisplay?'mobile':'ultra';
+try{
+ const saved=localStorage.getItem(presetKey);
+ if(['balanced','mobile','ultra'].includes(saved))preset=saved;
+ else if(touchDisplay&&localStorage.getItem('mtRenderPreset')==='balanced')preset='balanced';
+}catch{}
+let smartMobile=preset==='mobile',ultra=preset!=='balanced',actualPixels='',frameInterval=33,mobileTier=1,mobileSince=0;
+const world=$('world'); let ctx=world.getContext('2d');let viewW=1,viewH=1,dpr=1;function size(){let r=world.getBoundingClientRect();if(r.width<1||r.height<1)return;viewW=r.width;viewH=r.height;dpr=Math.min(devicePixelRatio||1,smartMobile?Math.max(1,Math.min(2,1300/viewW)):2);const w=Math.round(viewW*dpr),h=Math.round(viewH*dpr);if(world.width!==w)world.width=w;if(world.height!==h)world.height=h;}new ResizeObserver(size).observe(world);size();
 function rect(x,y,w,h,color){ctx.fillStyle=topFinish(color);ctx.fillRect(x,y,w,h)}function line(x1,y1,x2,y2,color,width=.13,dash=[]){ctx.beginPath();ctx.strokeStyle=topFinish(color);ctx.lineWidth=width;ctx.setLineDash(dash);ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])}
 const periods=[
  {name:'昼',sky:['#78a6cb','#a7c5dc','#d6e4e7'],ridge:'#8b9b8b',land:'#637a55',rgb:[1,1,1],veil:'transparent'},
@@ -4741,9 +4842,9 @@ function cpuLights(cam,pixels,depth,w,h,sx,sy,ox,oy){
        cast=fadeLight((h-cam.h-up-.26)/.69)*fadeLight((92-dist)/26)*day*field.rgba[((Y|0)*SHADOW_N+(X|0))*4+2]/255;
       }
      }
-     if(kind>=13&&dist<40){
+     if(kind>=13&&dist<(smartMobile?20:40)){
       const u=Math.floor((cam.x+dx)*512/6)&511,v=Math.floor((cam.y+dy)*512/6)&511;
-      mult+=(finishMaps()[(kind-13)>>2][(v*512+u)*4+((kind-13)&3)]-128)*.0048*fadeLight((40-dist)/31);
+      mult+=(finishMaps()[(kind-13)>>2][(v*512+u)*4+((kind-13)&3)]-128)*(smartMobile?.0022*fadeLight((20-dist)/16):.0048*fadeLight((40-dist)/31));
      }
      if(kind<=MAT.slick||kind===MAT.tunnel){
       const a=1-Math.min(1,Math.abs(up)/Math.max(.2,dist));
@@ -4884,7 +4985,7 @@ function smoothAuthoredGrade(d){
  d.gradeIntegral=f=>{let h=base*f;for(const q of transitions){const t=(f-q.b+q.r)/(2*q.r);
    h+=q.delta*(t<=0?0:t>=1?f-q.b:2*q.r*(t*t*t-.5*t*t*t*t));}return h*d.total;};
 }
-for(const d of Object.values(courses)){if(d.network)continue;smoothAuthoredGrade(d);for(const z of d.segments){z.h0=d.gradeIntegral?.(z.at/d.total)||0;z.h1=d.gradeIntegral?.((z.at+z.l)/d.total)||0;}}
+for(const k of Object.keys(courses)){if(courseDefs[k].network)continue;const d=courses[k];smoothAuthoredGrade(d);for(const z of d.segments){z.h0=d.gradeIntegral?.(z.at/d.total)||0;z.h1=d.gradeIntegral?.((z.at+z.l)/d.total)||0;}}
 function gradeHeight(d,z,t){return d.gradeIntegral?.((z.at+z.l*t)/d.total)||0;}
 function terrainHeight(x,y){let d=courses[mode];if(!d)return .08*clamp(-y-75,0,110);if(d.network)return d.ground?(d.imported&&d.elevation?vergeHeight(d,x,y,0,0):d.ground(x,y)):0;if(!d.grade)return 0;let n=nearestRoad(x,y);if(!n){let dd=Infinity;const check=z=>{let t=clamp(((x-z.x)*z.dx+(y-z.y)*z.dy)/(z.l*z.l),0,1),q=(x-z.x-z.dx*t)**2+(y-z.y-z.dy*t)**2;if(q<dd){dd=q;n={z,t,dd:q};}};if(d.terrainGrid.size){let c=d.terrainCell,ix=Math.floor(x/c),iy=Math.floor(y/c);for(let r=0;r<=64;r++){for(let a=ix-r;a<=ix+r;a++)for(let b=iy-r;b<=iy+r;b++){if(r&&Math.abs(a-ix)!==r&&Math.abs(b-iy)!==r)continue;for(let z of d.terrainGrid.get(a+','+b)||[])check(z);}let limit=Math.min(x-(ix-r)*c,(ix+r+1)*c-x,y-(iy-r)*c,(iy+r+1)*c-y);if(dd<=limit*limit)break;}if(!n)for(let z of d.segments)check(z);}else for(let z of d.segments)check(z);}return n?gradeHeight(d,n.z,n.t):0;}
 function v3(x,y,h=terrainHeight(x,y)){return {x,y,h};}
@@ -5744,14 +5845,48 @@ function shadeColor(color,amt){let c=color.startsWith('#')?color.slice(1):color;
 function perspectivePath(points,cam){if(!points||points.length<3||points.some(q=>!q||!Number.isFinite(q.x)||!Number.isFinite(q.y)||!Number.isFinite(q.h)))return null;if(captureMesh)return true;let p=[],minZ=Infinity,maxZ=-Infinity;for(let q of points){let v=camPoint(q,cam);if(!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.z))return null;p.push(v);minZ=Math.min(minZ,v.z);maxZ=Math.max(maxZ,v.z);}if(maxZ<cam.near||minZ>cam.far)return null;if(minZ<cam.near)p=clipPlane(p,cam.near,true);if(maxZ>cam.far)p=clipPlane(p,cam.far,false);if(p.length<3)return null;let s=[],l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;for(let q of p){let v=project(q,cam);if(!Number.isFinite(v.x)||!Number.isFinite(v.y))return null;s.push(v);l=Math.min(l,v.x);r=Math.max(r,v.x);t=Math.min(t,v.y);b=Math.max(b,v.y);}if(r<0||l>viewW||b<0||t>viewH)return null;return {camPts:p,screen:s};}
 // Render all opaque scene triangles with one shared depth buffer, regardless of submission order.
 let sceneFaces=null,sceneBeaconRays=[], depthRenderer=null, depthUnavailable=false;
-let ultra=true;try{ultra=localStorage.getItem('mtRenderPreset')!=='balanced';}catch{}
-$('renderPreset').value=ultra?'ultra':'balanced';
-$('renderPreset').onchange=()=>{ultra=$('renderPreset').value==='ultra';try{localStorage.setItem('mtRenderPreset',ultra?'ultra':'balanced');}catch{}renderCache=null;mirrorReady=false;sceneStill=null;};
+// A separate preference lets an existing desktop preset survive the phone upgrade.
+const qualityName=()=>smartMobile?'軽量・くっきり':ultra?'超軽量':'標準';
+const perfDialog=$('quickPerf'),perfBox=$('perfControls'),perfHome=$('perfHome');
+function showPresetHint(){
+ $('renderPresetHint').textContent=smartMobile?'前方の解像度を優先し、遠景の森林を簡略化　負荷に応じて画質を自動調整':ultra?'遠景・ミラー・窓の描画を抑えて負荷を軽減':'遠景や建物の細部まで描画';
+}
+$('renderPreset').value=preset;showPresetHint();
+$('renderPreset').onchange=()=>{
+ preset=$('renderPreset').value;smartMobile=preset==='mobile';ultra=preset!=='balanced';
+ try{localStorage.setItem(presetKey,preset)}catch{}
+ showPresetHint();renderCache=null;mirrorReady=false;sceneStill=null;sceneScale=1;lastScaleChange=-Infinity;
+ mobileTier=1;mobileSince=performance.now();frameInterval=33;renderCostEMA=16;actualPixels='';size();
+};
+let perfPausedAt=0;
+$('perfHud').onclick=()=>{
+ if(mapLoading||courseReloadJob||document.querySelector('dialog[open]'))return;
+ $('perfSummary').textContent=$('perfHud').textContent+' ・ '+qualityName()+(actualPixels&&viewMode!=='top'?' ・ 3D '+actualPixels:'');
+ perfPausedAt=performance.now();keys.clear();pointerKeys.clear();clearRapidSteer();blockAudio(audio);$('perfSlot').append(perfBox);perfDialog.showModal();
+};
+$('perfReturn').onclick=()=>perfDialog.close();
+perfDialog.addEventListener('close',()=>{
+ perfHome.append(perfBox);if(viewFlight)viewFlight.start+=performance.now()-perfPausedAt;
+ if(chaseTrack)chaseTrack.time=performance.now();perfStart=last=performance.now();perfFrames=accumulator=0;
+ lastWorldFrame=lastUIFrame=lastMapFrame=-Infinity;sceneStill=null;mirrorReady=false;
+ $('perfHud').blur();size();
+});
+function mobileResolution(){
+ const now=performance.now();
+ // rAF sees GPU/compositor stalls that synchronous JS timers miss.
+ if(now-mobileSince>1250){
+  const cost=Math.max(frameInterval,renderCostEMA);
+  if(cost>53&&mobileTier>0){mobileTier--;mobileSince=now;}
+  else if(cost<36&&mobileTier<2&&now-mobileSince>2400){mobileTier++;mobileSince=now;}
+ }
+ const ceiling=Math.min(dpr,1152/viewW,Math.sqrt(560000/(viewW*viewH)));
+ return Math.min(ceiling,[.78,1,1.24][mobileTier]*Math.max(1,480/viewW));
+}
 let activeGPU=null,staticBatches=[],prioritySignBatches=[],prioritySignRects=[],prioritySignFar=0,captureMesh=null,meshCPU=new WeakMap(),meshGPU=new Map(),meshBytes=0,meshFrame=0;
 // A destination change invalidates the submitted scene, not the course's prepared geometry.
 let gpuRetryAt=0,renderRecovery=false,renderLayerCourse=null,renderLayerErrors=new Map(),lastRecoveryFrame=-Infinity;
 function clearSceneMeshes(){const gl=depthRenderer?.gl;try{if(gl&&!gl.isContextLost())for(const m of meshGPU.values())gl.deleteBuffer(m.buffer);}catch{}meshGPU.clear();meshBytes=0;}
-function discardSceneGPU(){clearSceneMeshes();const r=depthRenderer;depthRenderer=null;if(r)try{r.gl.deleteBuffer(r.buf);r.gl.deleteProgram(r.p);r.gl.getExtension('WEBGL_lose_context')?.loseContext();}catch{}}
+function discardSceneGPU(){clearSceneMeshes();const r=depthRenderer;depthRenderer=null;if(r)try{r.gl.deleteBuffer(r.buf);if(r.horizon){r.gl.deleteBuffer(r.horizon.buf);r.gl.deleteProgram(r.horizon.p);}r.gl.deleteProgram(r.p);r.gl.getExtension('WEBGL_lose_context')?.loseContext();}catch{}}
 function resetRenderSubmission(){sceneFaces=null;sceneBeaconRays=[];activeGPU=null;captureMesh=null;staticBatches=[];prioritySignBatches=[];prioritySignRects=[];prioritySignFar=0;}
 function resetRenderAfterJump(){clearChaseLook();resetRenderSubmission();clearSceneMeshes();renderCache=sceneStill=mirrorPosition=shadowField=null;mirrorReady=false;viewFlight=chaseTrack=null;renderLayerErrors.clear();renderLayerCourse=null;frameFailures.delete('world');lastWorldFrame=lastRecoveryFrame=-Infinity;renderRecovery=false;resetWorldContext();}
 function resetWorldContext(){ctx=world.getContext('2d');if(typeof ctx.reset==='function')ctx.reset();else world.width=world.width;ctx.setTransform(dpr,0,0,dpr,0,0);}
@@ -5765,6 +5900,36 @@ function renderLayer(name,fn){if(ctx.canvas!==world&&name!=='mirrors')name='mirr
 // Triangulate once in a dominant world-space plane, including concave roofs/arrows.
 function worldTriangles(p){if(p.length===3)return [0,1,2];let nx=0,ny=0,nz=0,a=p[0];for(let i=1;i+1<p.length;i++){let b=p[i],c=p[i+1],x=b.x-a.x,y=b.y-a.y,z=b.h-a.h,X=c.x-a.x,Y=c.y-a.y,Z=c.h-a.h;nx+=y*Z-z*Y;ny+=z*X-x*Z;nz+=x*Y-y*X;}let ax=Math.abs(nx),ay=Math.abs(ny),az=Math.abs(nz);return trianglesFor(p.map(v=>ax>=ay&&ax>=az?{x:v.y-a.y,y:v.h-a.h,z:1}:ay>=az?{x:v.x-a.x,y:v.h-a.h,z:1}:{x:v.x-a.x,y:v.y-a.y,z:1}));}
 function enqueueMesh(batch){if(batch?.length)staticBatches.push(batch);}
+// Cull a static batch only when all eight corners fall outside the same plane.
+// Compute the support radius directly, including pitch, roll, and road grade.
+function mobileFrustum(cam){
+ const s=cam.sin,c=cam.cos,a=cam.cp,b=cam.sp,r=cam.cr,t=cam.sr,f=cam.f;
+ const right=[c*r-s*b*t,s*r+c*b*t,a*t],up=[-c*t-s*b*r,-s*t+c*b*r,a*r],forward=[s*a,-c*a,b];
+ const planes=[];
+ function add(axis,m,k,d=0){
+  const x=m*axis[0]+k*forward[0],y=m*axis[1]+k*forward[1],z=m*axis[2]+k*forward[2];
+  planes.push([x,y,z,Math.abs(x),Math.abs(y),Math.abs(z),d]);
+ }
+ add(right,f,cam.ox+2);add(right,-f,viewW-cam.ox+2);
+ add(up,-f,cam.oy+2);add(up,f,viewH-cam.oy+2);
+ add(forward,1,0,-cam.near+.01);add(forward,-1,0,cam.far+.1);
+ return planes;
+}
+const mobileBounds=new WeakMap();
+function visibleMobileBatch(batch,cam,planes){
+ if(!batch.length)return false;
+ let b=mobileBounds.get(batch);
+ if(!b){
+  let l=Infinity,r=-Infinity,t=Infinity,u=-Infinity,lo=Infinity,hi=-Infinity;
+  for(const q of batch)for(const v of q.p){
+   l=Math.min(l,v.x);r=Math.max(r,v.x);t=Math.min(t,v.y);u=Math.max(u,v.y);lo=Math.min(lo,v.h);hi=Math.max(hi,v.h);
+  }
+  b=[(l+r)*.5,(t+u)*.5,(lo+hi)*.5,(r-l)*.5,(u-t)*.5,(hi-lo)*.5];mobileBounds.set(batch,b);
+ }
+ const x=b[0]-cam.x,y=b[1]-cam.y,z=b[2]-cam.h;
+ for(const p of planes)if(p[0]*x+p[1]*y+p[2]*z+p[3]*b[3]+p[4]*b[4]+p[5]*b[5]+p[6]<0)return false;
+ return true;
+}
 function drawStaticMeshes(r,batches){let gl=r.gl;gl.uniform1f(r.worldSpace,1);for(let batch of batches){let m=meshGPU.get(batch);if(!m){let data=meshData(batch);if(!data.length)continue;let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);m={buffer,count:data.length/6,bytes:data.byteLength,last:meshFrame};meshGPU.set(batch,m);meshBytes+=m.bytes;}m.last=meshFrame;bindMesh(r,m.buffer);gl.drawArrays(gl.TRIANGLES,0,m.count);}gl.uniform1f(r.worldSpace,0);}
 function trimSceneMeshes(r){let gl=r.gl;if(meshBytes>48*1024*1024||meshGPU.size>850){for(let [key,m] of meshGPU){if(m.last>=meshFrame-2)continue;gl.deleteBuffer(m.buffer);meshGPU.delete(key);meshBytes-=m.bytes;if(meshBytes<=32*1024*1024&&meshGPU.size<=600)break;}}}
 function* jpRoadBatches(cache){if(!cache.gpuRoadBins){let bins=new Map();let n=0;for(const collection of [cache.road,cache.marks])for(let q of collection){if(!(n++%256))yield;let x=Math.floor(q.x/64),y=Math.floor(q.y/64),k=x+','+y;let b=bins.get(k);if(!b){b={x,y,base:[],near:[],far:[],pad:0};bins.set(k,b);}b[q.guardLOD||'base'].push(q);for(let p of q.p)b.pad=Math.max(b.pad,Math.abs(p.x-(x+.5)*64),Math.abs(p.y-(y+.5)*64));}cache.gpuRoadBins=bins;}}
@@ -5842,7 +6007,7 @@ uniform vec4 shade;
 uniform vec3 haze;
 uniform vec2 carShade;
 uniform vec3 groundUnderCar;
-uniform bool hasShadows;
+uniform bool hasShadows,mobileView;
 uniform highp sampler2D fieldTex,grainTex,finishA,finishB;
 // Filter height premultiplied by coverage. Suppress sunlight below a deck,
 // while allowing the upper surface to stay bright.
@@ -5878,7 +6043,7 @@ vec3 lightSurface(vec3 base){
     vec4 tex=kind<16.5?texture2D(finishA,uv*2.0):texture2D(finishB,uv*2.0);
     float idx=mod(kind-13.0+0.1,4.0);
     float value=idx<1.0?tex.r:idx<2.0?tex.g:idx<3.0?tex.b:tex.a;
-    lit*=1.0+(value-0.5)*1.26+grain.g*0.18+0.20*(surfaceInfo.y-shade.w)*sun;
+    lit*=1.0+(value-0.5)*(mobileView?0.78:1.26)+grain.g*(mobileView?0.09:0.18)+0.20*(surfaceInfo.y-shade.w)*sun;
     if(kind<14.5)lit*=0.82+0.15*sheen;
    }else if(kind>2.5&&kind<3.5)lit*=1.0+grain.g*0.35;
    else if(kind>10.5&&kind<11.5)lit=mix(lit,haze,(0.05+0.23*sheen)*sun);
@@ -5980,7 +6145,7 @@ vec3 lightSurface(vec3 base){
  `));
  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));let buf=gl.createBuffer();return {canvas,gl,p,buf,pos:gl.getAttribLocation(p,'pos'),col:gl.getAttribLocation(p,'col'),
  normal:gl.getAttribLocation(p,'faceNormal'),local:gl.getAttribLocation(p,'localCoord'),
- ...Object.fromEntries(['clearRadius','clearMode','clearRoad','shade','sunDir','haze','grainOrigin','shadowProj','eyeHeight','carShade','groundUnderCar','hasShadows'].map(k=>[k,gl.getUniformLocation(p,k)])),
+ ...Object.fromEntries(['clearRadius','clearMode','clearRoad','shade','sunDir','haze','grainOrigin','shadowProj','eyeHeight','carShade','groundUnderCar','hasShadows','mobileView'].map(k=>[k,gl.getUniformLocation(p,k)])),
  proj:gl.getUniformLocation(p,'proj'),clip:gl.getUniformLocation(p,'clip'),camera:gl.getUniformLocation(p,'camera'),viewRoll:gl.getUniformLocation(p,'viewRoll'),rotation:gl.getUniformLocation(p,'rotation'),worldSpace:gl.getUniformLocation(p,'worldSpace'),maxDepth:gl.getUniformLocation(p,'maxDepth'),lampCount:gl.getUniformLocation(p,'lampCount'),lamps:gl.getUniformLocation(p,'lamps[0]'),lampData:new Float32Array(32),carGrade:gl.getUniformLocation(p,'carGrade'),headlampOrigin:gl.getUniformLocation(p,'headlampOrigin'),lightLoc:['latRow','fwdRow','upRow','lighting'].map(n=>gl.getUniformLocation(p,n))};}catch(e){depthUnavailable=true;console.warn('Depth renderer fallback:',e);return null;}}
 const rgbCache=new Map();function colorRGB(color){if(!rgbCache.has(color)){let h=color.slice(1);if(h.length===3)h=h.split('').map(c=>c+c).join('');let n=parseInt(h,16);rgbCache.set(color,[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]);}return rgbCache.get(color);}
 // Local lighting. Texture coordinates are fixed in map space so steering, mirrors
@@ -6178,12 +6343,12 @@ function setupShade(r,cam){
  const gl=r.gl,light=sunlight[period],{sx,sy,sun,sky}=light;
  const sunPower=cam.underground?0:[1,.82,0,.77][period];
  const field=cam.field;
- gl.uniform4f(r.shade,shadeLevel,sunPower,cam.showVehicle?1:0,sun[2]);
+ gl.uniform4f(r.shade,smartMobile&&cam.lowDetail?0:shadeLevel,sunPower,cam.showVehicle?1:0,sun[2]);
  gl.uniform3fv(r.sunDir,sun);
  gl.uniform3fv(r.haze,cam.underground?[.1,.12,.14]:sky);
  gl.uniform2f(r.grainOrigin,(cam.x%12)/12,(cam.y%12)/12);
  gl.uniform1f(r.eyeHeight,cam.h);
- gl.uniform1i(r.hasShadows,field?1:0);
+ gl.uniform1i(r.hasShadows,field?1:0);gl.uniform1i(r.mobileView,smartMobile?1:0);
  if(cam.showVehicle){
   const s=Math.sin(car.a),c=Math.cos(car.a);
   const b=car.body3,drop=b?Math.max(0,car.h-b.floor):0;
@@ -6379,15 +6544,19 @@ function rasterDepth(cam,faces,key,w,h,sx,sy,ox=0,oy=0,patch=false){let target=c
  }
  if(key!=='chaseBody'&&!fadePass&&sceneBeaconRays.length)rasterFaces(sceneBeaconRays,true);
  if(key!=='chaseBody'&&!fadePass)g.putImageData(cpuDepthPixels,0,0);return cpuDepthCanvas;}
-function softwareDepth(faces,cam){let quality=cam.lowDetail?1:adaptiveSceneScale(performance.now(),renderCostEMA),scale=Math.min(1,(ultra?420:720)/viewW,(ultra?260:500)/viewH)*quality,w=Math.max(1,Math.round(viewW*scale)),h=Math.max(1,Math.round(viewH*scale)),key=cam.lowDetail?(viewW>=200?'room':'door'):'main';let p=signPatch(cam,w,h);saveSignBackdrop(p);ctx.drawImage(rasterDepth(cam,faces,key,w,h,w/viewW,h/viewH),0,0,viewW,viewH);if(p){let cv=rasterDepth(cam,faces,'signPatch',p.w,p.h,p.sx,p.sy,p.x,p.y,true);restoreSignBackdrop(p);ctx.drawImage(cv,p.x/p.sx,p.y/p.sy,p.w/p.sx,p.h/p.sy);}}
+function softwareDepth(faces,cam){let quality=cam.lowDetail?1:adaptiveSceneScale(performance.now(),renderCostEMA),scale=Math.min(1,(smartMobile?500:ultra?420:720)/viewW,(ultra?260:500)/viewH)*quality,w=Math.max(1,Math.round(viewW*scale)),h=Math.max(1,Math.round(viewH*scale)),key=cam.lowDetail?(viewW>=200?'room':'door'):'main';if(!cam.lowDetail)actualPixels=w+'×'+h;let p=signPatch(cam,w,h);saveSignBackdrop(p);ctx.drawImage(rasterDepth(cam,faces,key,w,h,w/viewW,h/viewH),0,0,viewW,viewH);if(p){let cv=rasterDepth(cam,faces,'signPatch',p.w,p.h,p.sx,p.sy,p.x,p.y,true);restoreSignBackdrop(p);ctx.drawImage(cv,p.x/p.sx,p.y/p.sy,p.w/p.sx,p.h/p.sy);}}
 let sceneVertexBuffer=new Float32Array(65536),sceneScale=1,lastScaleChange=-Infinity;
 function adaptiveSceneScale(now,cost){if(now-lastScaleChange<1000)return sceneScale;let next=sceneScale;if(cost>40)next=.72;else if(cost>27&&sceneScale===1)next=.86;else if(cost<17)next=1;else if(cost<23&&sceneScale===.72)next=.86;if(next!==sceneScale){sceneScale=next;lastScaleChange=now;}return sceneScale;}
 function flushScene(cam){
- cam.field=null;cam.street=[];cam.streetGrade=0;renderLayer('shadows',()=>{cam.field=localShadowField(cam,renderCache)});renderLayer('lighting',()=>{const street=streetSources(true)||[],grade=street.length?vehiclePose(car).grade:0;cam.street=street;cam.streetGrade=grade;});
+ cam.field=null;cam.street=[];cam.streetGrade=0;renderLayer('shadows',()=>{cam.field=smartMobile&&cam.lowDetail?null:localShadowField(cam,renderCache)});renderLayer('lighting',()=>{const street=streetSources(true)||[],grade=street.length?vehiclePose(car).grade:0;cam.street=street;cam.streetGrade=grade;});
  let faces=sceneFaces;sceneFaces=null;if(!faces)return;let r=activeGPU;activeGPU=null;
  if(!r){softwareDepth(faces,cam);return;}
  if(r.gl.isContextLost()){delaySceneGPU();throw Error('WebGL context lost during render');}
- let {gl,canvas}=r,scale=cam.lowDetail?1:adaptiveSceneScale(performance.now(),renderCostEMA)*(ultra?.68:1),w=Math.max(1,Math.round(viewW*Math.min(dpr,ultra?1:2)*scale)),h=Math.max(1,Math.round(viewH*Math.min(dpr,ultra?1:2)*scale));if(!w||!h)return;let patch=signPatch(cam,w,h);saveSignBackdrop(patch);let needW=Math.max(w,patch?.w||0),needH=Math.max(h,patch?.h||0);if(canvas.width<needW||canvas.height<needH){canvas.width=Math.max(canvas.width,needW);canvas.height=Math.max(canvas.height,needH);}
+ if(smartMobile&&!cam.flight){
+  const planes=mobileFrustum(cam);
+  staticBatches=staticBatches.filter(b=>visibleMobileBatch(b,cam,planes));
+ }
+ let {gl,canvas}=r,scale=cam.lowDetail?1:smartMobile?mobileResolution():adaptiveSceneScale(performance.now(),renderCostEMA)*(ultra?.68:1),w=Math.max(1,Math.round(viewW*Math.min(dpr,ultra?1:2)*scale)),h=Math.max(1,Math.round(viewH*Math.min(dpr,ultra?1:2)*scale));if(!w||!h)return;if(!cam.lowDetail)actualPixels=w+'×'+h;let patch=signPatch(cam,w,h);saveSignBackdrop(patch);let needW=Math.max(w,patch?.w||0),needH=Math.max(h,patch?.h||0);if(canvas.width<needW||canvas.height<needH){canvas.width=Math.max(canvas.width,needW);canvas.height=Math.max(canvas.height,needH);}
  const body=cam.bodyRange;let firstBody=0,bodyCount=0,faceIndex=0;
  let used=0,opaqueCount=0,bytes=new Uint8Array(sceneVertexBuffer.buffer);
  for(let f of sceneBeaconRays.length?[...faces,...sceneBeaconRays]:faces){
@@ -6415,7 +6584,7 @@ function flushScene(cam){
  if(data.length){bindMesh(r,r.buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);}
  const clearRadius=chaseClearRadius(cam),roadPlane=chaseRoadPlane(cam);
  function pass(W,H,sx,sy,ox=0,oy=0,patchOnly=false){
- gl.uniform4fv(r.clearRoad,roadPlane);gl.uniform1f(r.clearMode,0);gl.uniform1f(r.clearRadius,clearRadius);gl.viewport(0,0,W,H);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.SCISSOR_TEST);gl.uniform4f(r.proj,2*cam.f*sx/W,2*cam.f*sy/H,2*(cam.ox*sx-ox)/W-1,1-2*(cam.oy*sy-oy)/H);gl.uniform1f(r.maxDepth,cam.far);drawStaticMeshes(r,patchOnly?signPatchBatches(staticBatches,cam,patch):staticBatches);gl.uniform1f(r.maxDepth,far);drawStaticMeshes(r,patchOnly?signPatchBatches(prioritySignBatches,cam,patch):prioritySignBatches);if(data.length){bindMesh(r,r.buf);if(bodyCount&&clearRadius){
+ gl.uniform4fv(r.clearRoad,roadPlane);gl.uniform1f(r.clearMode,0);gl.uniform1f(r.clearRadius,clearRadius);gl.viewport(0,0,W,H);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(cam.horizonJob)paintHorizon(r,cam,W,H,sx,sy,ox,oy);gl.disable(gl.SCISSOR_TEST);gl.uniform4f(r.proj,2*cam.f*sx/W,2*cam.f*sy/H,2*(cam.ox*sx-ox)/W-1,1-2*(cam.oy*sy-oy)/H);gl.uniform1f(r.maxDepth,cam.far);drawStaticMeshes(r,patchOnly?signPatchBatches(staticBatches,cam,patch):staticBatches);gl.uniform1f(r.maxDepth,far);drawStaticMeshes(r,patchOnly?signPatchBatches(prioritySignBatches,cam,patch):prioritySignBatches);if(data.length){bindMesh(r,r.buf);if(bodyCount&&clearRadius){
   if(firstBody)gl.drawArrays(gl.TRIANGLES,0,firstBody);
   gl.uniform1f(r.clearRadius,0);
   gl.drawArrays(gl.TRIANGLES,firstBody,bodyCount);
@@ -6475,7 +6644,7 @@ function flushScene(cam){
  }
  pass(w,h,w/viewW,h/viewH);ctx.drawImage(canvas,0,canvas.height-h,w,h,0,0,viewW,viewH);
  if(patch){pass(patch.w,patch.h,patch.sx,patch.sy,patch.x,patch.y,true);restoreSignBackdrop(patch);ctx.drawImage(canvas,0,canvas.height-patch.h,patch.w,patch.h,patch.x/patch.sx,patch.y/patch.sy,patch.w/patch.sx,patch.h/patch.sy);}
- if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR){delaySceneGPU();throw Error('WebGL scene draw failed');}
+ if(gl.isContextLost()||(!smartMobile||meshFrame%45===1)&&gl.getError()!==gl.NO_ERROR){delaySceneGPU();throw Error('WebGL scene draw failed');}
  trimSceneMeshes(r);staticBatches=[];prioritySignBatches=[];
 }
 // Road-aware terrain grading. Use the same XY footprint and world heights as the
@@ -6845,6 +7014,7 @@ function drawLandmarks(cam,d,farItems=null){
  }else if(type==='lattice'){let levels=lod===0?12:4;for(let j=0;j<levels;j++){let z=H*.78*j/levels,Z=H*.78*(j+1)/levels,r=R*(1-.88*j/levels)**1.5,s=R*(1-.88*(j+1)/levels)**1.5,a=ring(r,z),b=ring(s,Z),c=j%4<2?c1:c2;for(let i=0;i<4;i++){let k=(i+1)%4;beam(a[i],b[i],Math.max(.35,r*.055),c);beam(a[i],b[k],Math.max(.2,r*.025),c);beam(a[k],b[i],Math.max(.2,r*.025),c);beam(b[i],b[k],Math.max(.2,r*.03),c);}}shell(R*.32,R*.32,H*.43,H*.49,c2);shell(R*.15,R*.15,H*.72,H*.77,c2);shell(R*.055,R*.025,H*.77,H,c1);}
  else {shell(R,R*.36,0,H*.55,c1,12);shell(R*.36,R*.30,H*.55,H*.77,c1,12);shell(R*.55,R*.55,H*.55,H*.59,'#657d8b',12);shell(R*.38,R*.38,H*.70,H*.73,c2,12);shell(R*.12,R*.025,H*.77,H,c2,8);}
  entry={base,faces};cache.set(key,entry);}
+ if(distant&&farItems.world){farItems.push(entry.faces);continue;}
  for(const f of entry.faces){if(!distant){perspectivePoly(f.p,f.c,cam);continue;}const path=perspectivePath(f.p,drawCam);if(path)farItems.push({q:{shade:0,landmarkColor:f.c},path,z:path.camPts.reduce((a,p)=>a+p.z,0)/path.camPts.length});}
  }
 }
@@ -7659,7 +7829,7 @@ const canopyCache=new WeakMap();
 function forestCanopy(d,cam){
  if(!d?.center||!d.bounds||!$('forestEnabled').checked||cam.lowDetail||cam.underground)return [];
  const s=forestLayer,cx=Math.floor(cam.x/128)*128,cy=Math.floor(cam.y/128)*128;
- const key=[cx,cy,s.generation,s.revision||0].join(',');let old=canopyCache.get(d);if(old?.key===key)return old.faces;
+ const key=[cx,cy,s.generation,s.revision||0,smartMobile].join(',');let old=canopyCache.get(d);if(old?.key===key)return old.faces;
  const faces=[],b=d.bounds,zones=landNear(d,cx-4096,cy-4096,cx+4096,cy+4096).filter(z=>z.trees);
  const sample=(x,y)=>forestClass(d,x,y)|| (zones.some(z=>x>=z.left&&x<=z.right&&y>=z.top&&y<=z.bottom&&landContains(z.rings[0],x,y)&&!z.rings.some((h,k)=>k&&landContains(h,x,y)))?1:0);
  const ground=(x,y)=>d.ground&&d.imported&&d.elevation&&Math.abs(x-cx)<512&&Math.abs(y-cy)<512?fittedGround(d,x,y):d.ground?d.ground(x,y):terrainHeight(x,y);
@@ -7682,17 +7852,104 @@ function forestCanopy(d,cam){
   for(let i=0;i<4;i++)faces.push({p:[corners[i],corners[(i+1)%4],top],x:X,y:Y,shade:[-.08,.04,.12,-.03][i],landmarkColor:color});
  }
  // Quadtree-like rings with fixed world alignment; no overlapping cells.
- function visit(x,y,w){const dx=Math.max(x-cx,0,cx-x-w),dy=Math.max(y-cy,0,cy-y-w),r=Math.max(dx,dy);if(w>32&&r<(w===256?1536:w===128?768:384)){let a=w/2;for(let i=0;i<2;i++)for(let j=0;j<2;j++)visit(x+i*a,y+j*a,a);}else cell(x,y,w);}
+ function visit(x,y,w){const dx=Math.max(x-cx,0,cx-x-w),dy=Math.max(y-cy,0,cy-y-w),r=Math.max(dx,dy);if(w>32&&r<(smartMobile?(w===256?840:w===128?448:288):(w===256?1536:w===128?768:384))){let a=w/2;for(let i=0;i<2;i++)for(let j=0;j<2;j++)visit(x+i*a,y+j*a,a);}else cell(x,y,w);}
  for(let x=Math.floor((cx-4096)/256)*256;x<cx+4096;x+=256)for(let y=Math.floor((cy-4096)/256)*256;y<cy+4096;y+=256)visit(x,y,256);
  canopyCache.set(d,{key,faces});return faces;
 }
 function canopyVisible(q,cam){return Math.hypot(q.x-cam.x,q.y-cam.y)>Math.min(155,cam.far-12);}
-function drawLocalCanopy(cam,d){for(let q of forestCanopy(d,cam)){if(!canopyVisible(q,cam)||Math.hypot(q.x-cam.x,q.y-cam.y)>cam.far+200)continue;perspectivePoly(q.p,shadeColor(q.landmarkColor,q.shade),cam);}}
+function drawLocalCanopy(cam,d){for(let q of localTrees(d,cam)){if(!canopyVisible(q,cam)||Math.hypot(q.x-cam.x,q.y-cam.y)>cam.far+200)continue;perspectivePoly(q.p,shadeColor(q.landmarkColor,q.shade),cam);}}
 
 function distantSceneColor(q,z,time=period){
  const light=periods[time],fog=colorRGB(light.sky[2]),base=q.landmarkColor?colorRGB(q.landmarkColor).map((v,i)=>v*light.rgb[i]):colorRGB(light.land);
  const t=clamp(1-Math.exp(-Math.max(0,z)/18000),0,.88),shade=1+(q.shade||0);
  return base.map((v,i)=>Math.round(clamp((v*shade*(1-t)+fog[i]*t)*255,0,255)));
+}
+// Distant geometry uses a separate depth interval. Changing the weather or the
+// camera updates uniforms only. No CPU reprojection or painter sort per frame.
+function buildHorizonGL(r){
+ const {gl}=r,p=gl.createProgram();
+ function shader(kind,src){
+  const sh=gl.createShader(kind);gl.shaderSource(sh,src);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+  gl.attachShader(p,sh);gl.deleteShader(sh);
+ }
+ shader(gl.VERTEX_SHADER,`precision highp float;
+ attribute vec3 xyz;
+ attribute vec4 tint;
+ uniform vec3 eye,land,ambient,sky;
+ uniform vec4 dir,projection,mist;
+ uniform vec2 roll,clip;
+ uniform float light;
+ varying mediump vec3 rgb;
+ void main(){
+  vec3 d=xyz-eye;
+  float forward=d.x*dir.x-d.y*dir.y;
+  vec3 v=vec3(d.x*dir.y+d.y*dir.x,d.z*dir.z-forward*dir.w,forward*dir.z+d.z*dir.w);
+  vec2 xy=vec2(dot(v.xy,roll),v.y*roll.x-v.x*roll.y);
+  gl_Position=vec4(xy*projection.xy+v.z*projection.zw,v.z*clip.x+clip.y,v.z);
+  vec3 base=tint.w<0.0?land:tint.rgb*ambient;
+  float fade=min(0.88,1.0-exp(-max(0.0,v.z)/18000.0));
+  rgb=mix(mist.rgb,mix(base*abs(tint.w),sky,fade)*light,exp(-mist.w*max(0.0,v.z-1.2)));
+ }`);
+ shader(gl.FRAGMENT_SHADER,`precision mediump float;
+ varying mediump vec3 rgb;
+ void main(){gl_FragColor=vec4(rgb,1.0);}`);
+ gl.bindAttribLocation(p,r.pos,'xyz');gl.bindAttribLocation(p,r.col,'tint');
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ const u={};for(const name of ['eye','land','ambient','sky','dir','projection','mist','roll','clip','light'])u[name]=gl.getUniformLocation(p,name);
+ return {p,u,buf:gl.createBuffer(),count:0};
+}
+const emptyHorizon=[];
+function prepareHorizon(cam,d,land,trees){
+ const r=activeGPU;
+ if(!land.length&&!trees.length&&!d?.bbox)return false;
+ if(r.noHorizon)return false;
+ try{
+  const job=r.horizon||(r.horizon=buildHorizonGL(r)),{gl}=r;
+  const marks=[];marks.world=true;drawLandmarks(cam,d,marks);
+  if(job.land!==land||job.trees!==trees||job.marks.length!==marks.length||marks.some((q,i)=>q!==job.marks[i])){
+   let count=land.length+trees.length;
+   for(const group of marks)for(const q of group)count+=q.p.length-2;
+   const data=new Float32Array(count*21);let n=0;
+   function face(q){
+    const col=q.landmarkColor||q.c,color=col?colorRGB(col):[0,0,0],shade=(col?1:-1)*(1+(q.shade||0));
+    const p=q.p;
+    for(let i=1;i<p.length-1;i++)for(let j=0;j<3;j++){
+     const v=p[j===0?0:i+j-1];
+     data[n++]=v.x;data[n++]=v.y;data[n++]=v.h;
+     data[n++]=color[0];data[n++]=color[1];data[n++]=color[2];data[n++]=shade;
+    }
+   }
+   for(const q of land)face(q);
+   for(const q of trees)face(q);
+   for(const group of marks)for(const q of group)face(q);
+   gl.bindBuffer(gl.ARRAY_BUFFER,job.buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+   job.count=n/7;job.land=land;job.trees=trees;job.marks=marks;
+  }
+  cam.horizonJob=job.count?job:null;return true;
+ }catch(e){r.noHorizon=true;console.warn('遠景を2D描画に切替',e);return false;}
+}
+function paintHorizon(r,cam,W,H,sx,sy,ox,oy){
+ const {gl}=r,{p,u,buf,count}=cam.horizonJob,light=periods[period],a=Math.max(cam.near,cam.far-1),b=100000;
+ gl.useProgram(p);gl.disableVertexAttribArray(r.normal);gl.disableVertexAttribArray(r.local);
+ gl.uniform3f(u.eye,cam.x,cam.y,cam.h);gl.uniform4f(u.dir,cam.sin,cam.cos,cam.cp,cam.sp);
+ gl.uniform2f(u.roll,cam.cr,cam.sr);gl.uniform2f(u.clip,(b+a)/(b-a),-2*b*a/(b-a));
+ gl.uniform4f(u.projection,2*cam.f*sx/W,2*cam.f*sy/H,2*(cam.ox*sx-ox)/W-1,1-2*(cam.oy*sy-oy)/H);
+ gl.uniform3fv(u.land,colorRGB(light.land));gl.uniform3fv(u.sky,colorRGB(light.sky[2]));gl.uniform3fv(u.ambient,light.rgb);
+ gl.uniform4f(u.mist,0,0,0,0);gl.uniform1f(u.light,1);
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(r.pos,3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(r.col,4,gl.FLOAT,false,28,12);
+ gl.drawArrays(gl.TRIANGLES,0,count);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(r.p);gl.enableVertexAttribArray(r.normal);gl.enableVertexAttribArray(r.local);
+}
+// Reuse the short list of trees which can cross the near / distant boundary.
+const nearForest=new WeakMap();
+function localTrees(d,cam){
+ const all=forestCanopy(d,cam);if(!smartMobile||!all.length||cam.flight)return all;
+ let nearby=nearForest.get(all);
+ if(!nearby||Math.abs(nearby.x-cam.x)>48||Math.abs(nearby.y-cam.y)>48){
+  nearby={x:cam.x,y:cam.y,faces:all.filter(q=>(q.x-cam.x)**2+(q.y-cam.y)**2<430*430)};
+  nearForest.set(all,nearby);
+ }
+ return nearby.faces;
 }
 function drawDistantTerrain(cam,d){
  if(cam.lowDetail||cam.flight||cam.underground)return false;
@@ -7701,8 +7958,10 @@ function drawDistantTerrain(cam,d){
  // before perspective division. A small overlap hides numerical seams.
  const joinDepth=Math.max(cam.near,cam.far-1);
  const mesh=d?.elevation&&d.ground&&d.bounds?distantTerrainMesh(d,cam.x,cam.y):{faces:[]},fc={...cam,near:joinDepth,far:100000},light=periods[period],items=[];
+ const trees=forestCanopy(d,cam);
+ if(smartMobile&&activeGPU&&!renderCache.bores.some(p=>{const z=v=>((v.x-cam.x)*cam.sin-(v.y-cam.y)*cam.cos)*cam.cp+(v.h-cam.h)*cam.sp;return ((z(p[0])+z(p[1]))*.5<cam.far)!==((z(p[2])+z(p[3]))*.5<cam.far)})&&prepareHorizon(cam,d,mesh.faces.length?mesh.faces:emptyHorizon,trees.length?trees:emptyHorizon))return true;
  for(let q of mesh.faces){let z=(q.x-cam.x)*cam.sin-(q.y-cam.y)*cam.cos;if(z<-1000&&q.p.every(p=>camPoint(p,fc).z<fc.near))continue;let path=perspectivePath(q.p,fc);if(path)items.push({q,path,z:path.camPts.reduce((a,p)=>a+p.z,0)/path.camPts.length});}
- for(let q of forestCanopy(d,cam)){if(!canopyVisible(q,cam))continue;let path=perspectivePath(q.p,fc);if(path)items.push({q,path,z:path.camPts.reduce((a,p)=>a+p.z,0)/path.camPts.length});}
+ for(let q of trees){if(!canopyVisible(q,cam))continue;let path=perspectivePath(q.p,fc);if(path)items.push({q,path,z:path.camPts.reduce((a,p)=>a+p.z,0)/path.camPts.length});}
  drawLandmarks(cam,d,items);
  items.sort((a,b)=>b.z-a.z);
  for(let {q,path,z} of items){let col=distantSceneColor(q,z);let pts=path.screen;ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i].x,pts[i].y);ctx.closePath();ctx.fillStyle=ctx.strokeStyle='rgb('+col.join(',')+')';ctx.lineWidth=.55;ctx.fill();ctx.stroke();}
@@ -7783,9 +8042,9 @@ function updateMirror(){
   cam.near=.1;
  }
  }renderPerspective(true,false,cam);}
- try{if(vehicle.semi){
+ try{if(vehicle.semi&&(!smartMobile||fresh)){
   renderOne(1);renderOne(2);
-  if(fresh||mirrorCycle%2===0||mirrorCycle===1)renderOne(0);
+  if(fresh||mirrorCycle%2===0||mirrorCycle===1)renderOne(0);if(smartMobile)mirrorNext=1;
   mirrorReady=true;
  }else if(fresh){for(let cv of sideMirrors){cv.width=160;cv.height=76;let g=cv.getContext('2d');g.fillStyle='#35434a';g.fillRect(0,0,160,76);}renderOne(0);mirrorNext=1;mirrorReady=true;}else{renderOne(mirrorNext);mirrorNext=(mirrorNext+1)%3;}mirrorCycle++;mirrorTime=now;mirrorMode=mode;mirrorSurface=surface;}
  finally{[ctx,viewW,viewH,dpr]=old;sceneFaces=null;}
@@ -8286,7 +8545,7 @@ function resumeAudio(ac){
  audioResume=ac;ac.resume().catch(()=>{}).finally(()=>{if(audioResume===ac)audioResume=null;syncSound();});
 }
 function activateSound(){
- if(destDialog.open||book.open||!sound)return;
+ if(destDialog.open||book.open||perfDialog.open||!sound)return;
  try{
   if(audio){resumeAudio(audio.ac);return;}
   if(audioInit){resumeAudio(audioInit);return;}
@@ -8834,12 +9093,12 @@ function atlasStart(s){
     }else buf=await file.slice(m.offset,m.offset+m.size).arrayBuffer();
     if(buf.byteLength!==m.size)throw Error('データ不足');
     if(atlas===a&&w===a.worker)w.postMessage({id:m.id,buf},[buf])
-   }catch(e){if(atlas===a&&w===a.worker)w.postMessage({id:m.id,error:e.message})}
+   }catch(e){if(atlas===a&&w===a.worker){if(!m.url&&navigation?.selecting)noteReloadFailure(activeReloadSource(),'地名検索用地図',e);w.postMessage({id:m.id,error:e.message})}}
    return
   }
   a.progress=m.progress;
   const cur=destSession;
-  if(!cur||cur.atlas!==a)return;
+  if(!cur||cur.atlas!==a||courseReloadJob)return;
   atlasStatus(cur);
   if(m.token!==cur.token||!m.rows||destBusy||!cur.lastQuery)return;
   const sig=m.rows.map(r=>r.id+r.geo.join(',')).join('|');
@@ -9072,7 +9331,8 @@ async function destReadAuto(s){
  }catch(e){console.warn('自動運転マークのデータを取得できなかった',e)}
 }
 function destRender(){
- const s=destSession;if(!s||destBusy)return;
+ const s=destSession;if(!s||destBusy||courseReloadJob)return;
+ const wanted=s.restoreSelection||s.selected;
  clearTimeout(destTimer);
  atlasQuery(s);
  const {rows,status}=destMatches(s,destInput.value);
@@ -9090,10 +9350,11 @@ function destRender(){
   btn.onclick=()=>{
    if(destBusy||s!==destSession)return;
    destList.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
-   btn.setAttribute('aria-pressed','true');s.selected=p;
+   btn.setAttribute('aria-pressed','true');s.selected=p;s.restoreSelection=null;
    const selected=p.name+'　'+region.textContent;
    $('destSelection').textContent=selected;$('destSelection').title=selected;$('destGo').disabled=false
-  }
+  };
+  if(wanted&&p.kind===wanted.kind&&p.name===wanted.name&&Math.hypot(p.geo[0]-wanted.geo[0],p.geo[1]-wanted.geo[1])<.0001)btn.onclick();
  }
 }
 $('navSearch').onclick=()=>{const d=courses[mode];if(!d?.wide||!d.imported){$('navStatus').textContent='地名検索は全国版か任意範囲の地図で使えるよ';return}$('destOpen').click()};
@@ -9105,13 +9366,31 @@ $('destOpen').onclick=()=>{
  if(d.jp?.a.job?.kind==='drive'){jpCancel(d.jp.a);d.jp.a.phase='';jpHUD(d)}
  clearControls();stopReverseBeep(audio);
  if(audio)audio.master.gain.setTargetAtTime(0,audio.ac.currentTime,.025);
- const s=destSession={d,index:new Map(),from:destGeo(d,destPoint(d,car.x,car.y)),bounds:d.jp?.a.bounds||d.bounds,start:performance.now()};
- atlasAttach(s);
- $('destGo').textContent=navigation?.selecting?'目的地に設定':'移動';$('destSelection').nextElementSibling.textContent=navigation?.selecting?'現在地からの経路を探索':'付近の道路に移動して車両を初期化';destDialog.showModal();destInput.focus();destInput.select();destRender();destReadAuto(s);destIndex(s)
+ startDestSearch(d);
 };
+function startDestSearch(d,selected=null,resuming=false){
+ const s=destSession={d,index:new Map(),from:destGeo(d,destPoint(d,car.x,car.y)),bounds:d.jp?.a.bounds||d.bounds,start:performance.now(),restoreSelection:selected};
+ atlasAttach(s);
+ $('destGo').textContent=navigation?.selecting?'目的地に設定':'移動';$('destSelection').nextElementSibling.textContent=navigation?.selecting?'現在地からの経路を探索':'付近の道路に移動して車両を初期化';
+ destInput.disabled=false;destList.inert=false;
+ if(!destDialog.open)destDialog.showModal();
+ if(!resuming){destInput.focus();destInput.select();}
+ destRender();destReadAuto(s);destIndex(s);
+}
+function suspendDestReload(){
+ if(!destDialog.open)return null;
+ const saved={query:destInput.value,selected:destSession?.selected||destSession?.restoreSelection||null};
+ clearTimeout(destTimer);destSession=null;destInput.disabled=true;destList.inert=true;$('destGo').disabled=true;
+ return saved;
+}
+function resumeDestReload(saved){
+ if(!saved||!destDialog.open)return;
+ destInput.value=saved.query;startDestSearch(courses[mode],saved.selected,true);
+}
 destInput.oninput=()=>{
+ navigation?.resetSelectionReloadAttempts?.();
  clearTimeout(destTimer);$('destGo').disabled=true;destList.replaceChildren();
- if(destSession){destSession.selected=null;destSession.token=++atlasToken;destSession.lastQuery=null;destSession.extra=null;destSession.sig=null}
+ if(destSession){destSession.selected=null;destSession.restoreSelection=null;destSession.token=++atlasToken;destSession.lastQuery=null;destSession.extra=null;destSession.sig=null}
  $('destSelection').textContent='候補を選んでね';$('destSelection').title='';
  destTimer=setTimeout(destRender,100)
 };
@@ -9125,17 +9404,17 @@ function destCancelMove(){
  destBusy=false;destList.inert=false;destInput.disabled=false;$('destGo').disabled=true;$('destClose').textContent='閉じる';
 }
 $('destClose').onclick=()=>{destCancelMove();destDialog.close();};
-destDialog.oncancel=()=>{destCancelMove()};
+destDialog.oncancel=e=>{if(courseReloadJob){e.preventDefault();return;}destCancelMove()};
 destDialog.onclose=()=>{
  clearTimeout(destTimer);const now=performance.now();
  if(viewFlight&&destSession)viewFlight.start+=now-destSession.start;
  if(chaseTrack)chaseTrack.time=now;
  if(destSession?.atlas?.worker)destSession.atlas.worker.postMessage({query:{token:++atlasToken,from:destSession.from,text:'',terms:[]}});
- destSession=null;destList.replaceChildren();last=now;accumulator=0;clearControls();$('destOpen').blur()
+ destSession=null;destList.inert=false;destInput.disabled=false;destList.replaceChildren();last=now;accumulator=0;clearControls();$('destOpen').blur()
 };
 $('destGo').onclick=async()=>{
  const s=destSession,p=s?.selected,d=courses[mode];
- if(!p||destBusy)return;
+ if(!p||destBusy||courseReloadJob)return;
  if(navigation?.selecting){destDialog.close();void navigation.choosePoint({x:p.x,y:p.y});return;}
  if(d!==s.d||Math.hypot(car.v,car.u)>.3){$('destStatus').textContent='地図か車両の状態が変わったよ　検索を開き直してね';return}
  destBusy=true;destInput.disabled=$('destGo').disabled=true;$('destClose').textContent='移動を中止';
@@ -9161,7 +9440,7 @@ overviewCanvas.addEventListener('pointerup',endOverviewDrag);overviewCanvas.addE
 $('mapFollow').onclick=()=>{overviewFollow=!overviewFollow;$('mapFollow').textContent='自動追従 '+(overviewFollow?'ON':'OFF');$('mapFollow').setAttribute('aria-pressed',String(overviewFollow));$('mapFollow').blur();};
 $('mapFit').onclick=()=>{fitOverview();$('mapFit').blur();};$('mapCenter').onclick=()=>{let t=overviewTransform();if(t.o.zoom===1)t.o.zoom=Math.min(Math.max(1,t.w/(t.base*180)),Math.max(1,t.w/(t.base*80)));let p=t.d?.jp?jpGlobal(t.d.jp.o,car.x,car.y):car;t.o.cx=p.x;t.o.cy=p.y;miniBackground=null;$('mapCenter').blur();};
 let jumpSequence=0;
-const navigation=typeof createMTNavigation==='function'?createMTNavigation():null;
+var navigation=typeof createMTNavigation==='function'?createMTNavigation():null;
 if(navigation){
  const recordedStep=autoStep,recordedEnd=autoEnd,recordedTelemetry=autoTelemetry,recordedReset=autoReset;
  autoReset=()=>{navigation.resetNotice();if(autoSession?.navigation)navigation.end('リセット');recordedReset();};
@@ -9170,7 +9449,7 @@ if(navigation){
  autoTelemetry=()=>autoSession?.navigation?navigation.telemetry(autoSession):recordedTelemetry();
  $('autoStop').addEventListener('click',()=>{if(autoSession?.navigation)autoEnd('中止')},true);
  document.addEventListener('pointerdown',e=>{if(autoSession?.navigation&&e.target.closest?.('[data-key],[data-gear],#start,#parking,#pickVehicle'))autoEnd('手動操作へ')},true);
-}else $('navOpen').onclick=()=>say('navigation_v17.js を mt_simulator_datas/auto_simulate に配置してね',true,5);
+}else $('navOpen').onclick=()=>say('navigation_v19.js を mt_simulator_datas/auto_simulate に配置してね',true,5);
 
 async function jumpToRoad(x,y){
  if(courses[mode]?.jp)return jpMove(courses[mode],{x,y},true,overviewTransform().scale);
@@ -9248,14 +9527,14 @@ let mapLoading=false;
 const mapLoadSteps=['取得範囲','標高','水域','道路','建物','住所','道路網・交差点生成','付帯物・描画準備'];
 const loadYield=()=>new Promise(r=>setTimeout(r,40));
 const mapLoadDialog=$('mapLoadDialog');
-function mapLoadStepView(done,current=-1){for(let [i,el] of [...$('mapLoadStages').children].entries()){el.classList.toggle('done',i<done);el.classList.toggle('current',i===current);el.textContent=(i<done?'✓ ':i===current?'▶ ':'')+mapLoadSteps[i];}}
-function mapLoadOpen(files){mapLoading=true;stopReverseBeep(audio);clearControls();if(audio)audio.master.gain.setTargetAtTime(0,audio.ac.currentTime,.035);mapLoadDialog.dataset.state='loading';$('mapLoadTitle').textContent='地図データを読み込み中';$('mapLoadPhase').textContent='ファイル読み込み';$('mapLoadValue').textContent='0%';$('mapLoadBar').value=0;$('mapLoadDetails').textContent=files.length+'ファイル / 読み込み準備中';$('mapLoadFoot').textContent='OSM / 地形データをローカルで処理中　走行は一時停止している';$('mapLoadClose').hidden=true;$('mapLoadStages').replaceChildren(...mapLoadSteps.map(v=>{let el=document.createElement('div');el.className='mapLoadStage';el.textContent=v;return el;}));mapLoadDialog.showModal();mapLoadDialog.focus();}
+function mapLoadStepView(done,current=-1){if(courseReloadJob){courseReloadJob.message=(courseReloadJob.automatic?'自動で復旧中 / ':'現在地から復旧中 / ')+($('mapLoadDetails').textContent||'地図モデルを生成中');syncCourseReloadNotice();}for(let [i,el] of [...$('mapLoadStages').children].entries()){el.classList.toggle('done',i<done);el.classList.toggle('current',i===current);el.textContent=(i<done?'✓ ':i===current?'▶ ':'')+mapLoadSteps[i];}}
+function mapLoadOpen(files){mapLoading=true;stopReverseBeep(audio);clearControls();if(audio)audio.master.gain.setTargetAtTime(0,audio.ac.currentTime,.035);mapLoadDialog.dataset.state='loading';$('mapLoadTitle').textContent='地図データを読み込み中';$('mapLoadPhase').textContent='ファイル読み込み';$('mapLoadValue').textContent='0%';$('mapLoadBar').value=0;$('mapLoadDetails').textContent=files.length+'ファイル / 読み込み準備中';$('mapLoadFoot').textContent='OSM / 地形データをローカルで処理中　走行は一時停止している';$('mapLoadClose').hidden=true;$('mapLoadStages').replaceChildren(...mapLoadSteps.map(v=>{let el=document.createElement('div');el.className='mapLoadStage';el.textContent=v;return el;}));if(!courseReloadJob){mapLoadDialog.showModal();mapLoadDialog.focus();}}
 function mapLoadClose(){if(mapLoadDialog.open)mapLoadDialog.close();mapLoading=false;clearControls();$('importOSM').blur();}
 $('mapLoadClose').onclick=mapLoadClose;
 mapLoadDialog.addEventListener('cancel',e=>{e.preventDefault();if(mapLoadDialog.dataset.state==='error')mapLoadClose();});
 function mapLoadBytes(done,total,index,count,name,local,size,phase='読み込み'){let pct=total?Math.min(100,Math.floor(done/total*100)):0;$('mapLoadPhase').textContent='ファイル読み込み・解析';$('mapLoadValue').textContent=pct+'%';$('mapLoadBar').value=pct;$('mapLoadDetails').textContent=`${index} / ${count}　${name}　${phase} ${size?Math.min(100,Math.floor(local/size*100)):0}%　｜　合計 ${(done/1e6).toFixed(1)} / ${(total/1e6).toFixed(1)} MB`;}
 async function mapLoadStage(i,fn){$('mapLoadPhase').textContent='地図モデル生成';$('mapLoadValue').textContent=i+' / '+mapLoadSteps.length;$('mapLoadBar').value=i/mapLoadSteps.length*100;$('mapLoadDetails').textContent=mapLoadSteps[i]+'を処理中…（工程数による進捗）';mapLoadStepView(i,i);await loadYield();return fn();}
-async function mapLoadDone(){$('mapLoadPhase').textContent='地図モデル生成';$('mapLoadValue').textContent='完了';$('mapLoadBar').value=100;mapLoadStepView(mapLoadSteps.length);$('mapLoadTitle').textContent='読み込み完了';$('mapLoadDetails').textContent='走行マップの準備ができた';mapLoadDialog.dataset.state='done';await new Promise(r=>setTimeout(r,450));mapLoadClose();showDrive();}
+async function mapLoadDone(){$('mapLoadPhase').textContent='地図モデル生成';$('mapLoadValue').textContent='完了';$('mapLoadBar').value=100;mapLoadStepView(mapLoadSteps.length);$('mapLoadTitle').textContent='読み込み完了';$('mapLoadDetails').textContent='走行マップの準備ができた';mapLoadDialog.dataset.state='done';await new Promise(r=>setTimeout(r,450));mapLoadClose();if(!navigation?.selecting)showDrive();}
 function mapLoadError(error){mapLoadDialog.dataset.state='error';$('mapLoadTitle').textContent='読み込み失敗';$('mapLoadPhase').textContent='処理を中断';$('mapLoadValue').textContent='ERROR';$('mapLoadDetails').textContent=error.message||String(error);$('mapLoadFoot').textContent='エラー内容を確認してから閉じる';$('mapLoadClose').hidden=false;$('mapLoadClose').focus();}
 function readSmallMapFile(f,onProgress){return new Promise((resolve,reject)=>{let r=new FileReader();r.onprogress=e=>onProgress(e.loaded);r.onerror=()=>reject(r.error||Error('ファイルを読み込めない'));r.onabort=()=>reject(Error('読み込み中断'));r.onload=()=>{onProgress(f.size);resolve(r.result);};r.readAsText(f,'UTF-8');});}
 function importStatus(message,error=false){let el=$('importStatus');el.hidden=false;el.textContent=message;el.classList.toggle('warntext',error);}
@@ -9368,7 +9647,7 @@ async function openServerMap(name,reloadSource=null,directURL=null){
  let whole=null,invalid=false;
  async function get(start,end){
   if(start===end)return new ArrayBuffer(0);
-  const changed=()=>{if(reloadSource)reloadSource.reason='サーバー上の地図ファイルが更新されたため、新しいデータの取得が必要';return Error(name+'：ファイル更新を検出 / コースを再読込してね')};
+  const changed=()=>{if(reloadSource)requireCourseReload(reloadSource,'サーバーの地図データが更新された可能性がある','取得時のファイル識別情報またはサイズが変化した');return Error(name+'：ファイル更新を検出 / コースを再読込してね')};
   for(let attempt=0;attempt<3;attempt++){
    if(invalid)throw changed();
    try{
@@ -9627,10 +9906,10 @@ function jpWarm(d){
     if(run===a.serial){
      const c=courses.wideCustom;
      if(g?.dem&&c?.jp?.o===o&&c.jp.heights){c.jp.heights.set(u.key,g.dem);distantTerrainCache.delete(c)}
-     a.ready++;update()
+     a.ready++;if(a.ready>=a.active.size&&!a.problem)clearReloadFailures(a.reloadSource,'全国地域索引');update()
     }
    }catch(e){
-    if(run===a.serial){a.problem=true;a.warmRetry=performance.now()+15000;console.warn(e);update()}
+    if(run===a.serial){if(!a.problem)noteReloadFailure(a.reloadSource,'全国地域索引',e);a.problem=true;a.warmRetry=performance.now()+15000;console.warn(e);update()}
    }
    await new Promise(r=>setTimeout(r,12))
   }
@@ -9816,14 +10095,14 @@ function jpSwap(pair,resetCar=false,pose=null){
  courses[k]=d;courseDefs[k]=def;spawn[k]=d.start;
  miniBackground=renderCache=sceneStill=mirrorPosition=collisionBuildingCache=null;
  mirrorReady=false;lastAddressTick=chunkLastTick=-Infinity;
- if(resetCar)reset(k);
+ if(resetCar)reset(k,!!courseReloadJob?.session);
  else syncWideTools(k);
  if(pair.cache?.surface===surface)renderCache=pair.cache;
  if(old?.jp?.o!==d.jp.o||!d.jp.a.active.size)jpWarm(d);
  jpHUD(d)
 }
 async function jpImport(pack,serverName,resume=null){
- const a=pack.japan,target=resume?jpWorld(resume.lat,resume.lon):a.start,o=jpOrigin(target.x,target.y),job=a.job={kind:'import'};
+ const a=pack.japan,target=resume?jpWorld(resume.lat,resume.lon):a.start,o=resume?.origin||jpOrigin(target.x,target.y),job=a.job={kind:'import'};
  const report=msg=>{
   let step=msg.includes('描画')?7:msg.includes('交差点')?5:msg.includes('付帯物')?6:msg.includes('反映')?7:msg.includes('道路')?3:0;
   $('mapLoadPhase').textContent='全国コース  /  60 × 60 km';$('mapLoadValue').textContent=step+' / 8';
@@ -9836,7 +10115,7 @@ async function jpImport(pack,serverName,resume=null){
   a.image=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
   jpStartPainter(a);
   const pair=await jpBuild(a,o,target,job,()=>!a.closed,report);
-  const pose=resume?reloadPose(pair.d,resume,0,0):jpNearest(pair.d,0,0);
+  const pose=resume?reloadPose(pair.d,resume,pair.d.jp.x,pair.d.jp.y):jpNearest(pair.d,0,0);
   a.job=null;wideDownloads.delete('wideCustom');
   jpSwap(pair,true,pose);a.departure=pair;
   importStatus('全国コース / 出発地点の周辺から走行開始');
@@ -9905,10 +10184,11 @@ async function jpMove(d,target,jump=false,scale=1){
     transferRoadHeight(d,next,car,px,py,hit,match);
     car.x=px;car.y=py;resetAddress();
    }else transferRoadHeight(d,next,car);
-   a.phase='';a.retry=0;jpSwap(pair)
+   a.phase='';a.retry=0;clearReloadFailures(a.reloadSource,'全国道路');jpSwap(pair)
   }
  }catch(e){
   if(alive()){
+   if(!jump)noteReloadFailure(a.reloadSource,'全国道路',e);
    a.phase=(jump?'移動中止 / ':'読込を再試行 / ')+e.message.slice(0,80);
    a.retry=performance.now()+(jump?500:Math.max(Math.abs(car.x-d.jp.x),Math.abs(car.y-d.jp.y))>600?500:2000);jpHUD(d);say(a.phase,true,6);console.warn(e)
   }
@@ -10351,9 +10631,9 @@ if(pack.blobs&&typeof window!=='undefined'){
 for await(let line of chunkLines(source)){if(!line)continue;let [kind,v]=JSON.parse(line);if(kind==='b')elements.push(v);else if(kind==='w')tiles.push(v);else throw Error('不明な区画データ');}let data={elements},water=tiles.length?parseWaterMesh({waterMesh:{version:1,cell:256,center:d.center,bbox:d.bbox,tiles}},d):null;return {buildings:osmBuildings(data,d),addresses:osmAddresses(data,d),water};}
 function chunkStatus(d,detail=''){if(d!==courses[mode])return;syncCourseReloadNotice(d);if(d?.jp)return jpHUD(d,detail);let p=d?.chunkPack,el=$('chunkHud');el.hidden=!p;if(p)el.textContent=(detail?detail+' ｜ ':'')+(p.phase?p.phase+' ｜ ':'')+((p.file.remote?'サーバー':'ローカル')+(p.file.virtual?'・分割版':''))+'区画ストリーミング  /  展開 '+p.cache.size+' / '+p.totalChunks+' 区画';}
 async function refreshChunks(d,x,y,vx=0,vy=0){let p=d?.chunkPack;if(!p||p.loading)return;let required=chunkKeys(p,x,y,650),wanted=[...new Set([...required,...chunkKeys(p,x+vx*10,y+vy*10,650)])],sig=wanted.slice().sort().join(';');if(p.active&&p.signature===sig&&!p.error)return;p.loading=true;p.error='';chunkStatus(d,'先読み中');try{const missing=wanted.filter(k=>!p.cache.has(k));
-for(let i=0;i<missing.length;i+=3)await Promise.all(missing.slice(i,i+3).map(async k=>p.cache.set(k,await readChunk(p,k,d))));let bs=[],addresses=p.baseAddresses.slice(),grid=new Map(),count=0;for(let k of wanted){let q=p.cache.get(k);for(let b of q.buildings)bs.push(b);for(let a of q.addresses)addresses.push(a);if(q.water)for(let [key,t] of q.water.grid){if(!grid.has(key)){grid.set(key,t);count+=t.xy.length/6;}}}indexBuildings(d,bs);d.addresses=addresses;d.water=p.index.counts?.waterTiles?{grid,count,area:null,raw:null}:null;for(let k of [...p.cache.keys()])if(!wanted.includes(k))p.cache.delete(k);if(p.blobs)for(const key of p.blobs.keys())if(!wanted.includes(key))p.blobs.delete(key);p.signature=sig;p.active=new Set(wanted);miniBackground=null;if(d===courses[mode]){sceneStill=null;mirrorPosition=null;}lastAddressTick=-Infinity;chunkStatus(d);}catch(e){p.error=e.message;chunkStatus(d,'区画再試行・リセットで開始地点へ / '+e.message);throw e;}finally{p.loading=false;}}
+for(let i=0;i<missing.length;i+=3)await Promise.all(missing.slice(i,i+3).map(async k=>p.cache.set(k,await readChunk(p,k,d))));let bs=[],addresses=p.baseAddresses.slice(),grid=new Map(),count=0;for(let k of wanted){let q=p.cache.get(k);for(let b of q.buildings)bs.push(b);for(let a of q.addresses)addresses.push(a);if(q.water)for(let [key,t] of q.water.grid){if(!grid.has(key)){grid.set(key,t);count+=t.xy.length/6;}}}indexBuildings(d,bs);d.addresses=addresses;d.water=p.index.counts?.waterTiles?{grid,count,area:null,raw:null}:null;for(let k of [...p.cache.keys()])if(!wanted.includes(k))p.cache.delete(k);if(p.blobs)for(const key of p.blobs.keys())if(!wanted.includes(key))p.blobs.delete(key);p.signature=sig;p.active=new Set(wanted);clearReloadFailures(p.reloadSource,'周辺区画');miniBackground=null;if(d===courses[mode]){sceneStill=null;mirrorPosition=null;}lastAddressTick=-Infinity;chunkStatus(d);}catch(e){p.error=e.message;if(d===courses[mode])noteReloadFailure(p.reloadSource,'周辺区画',e);chunkStatus(d,'区画再試行・リセットで開始地点へ / '+e.message);throw e;}finally{p.loading=false;}}
 let chunkLastTick=-Infinity;
-function tickChunks(now){let d=courses[mode],p=d?.chunkPack;syncCourseReloadNotice(d);if(d?.jp)return jpTick(d,now);if(!p){chunkStatus(d);return true;}if(p.quick&&Math.max(Math.abs(car.x),Math.abs(car.y))>=1350){chunkStatus(d,p.failed?'全域取得失敗 / コースを再読み込み':'全域の準備待ち / 一時停止');return false}
+function tickChunks(now){let d=courses[mode],p=d?.chunkPack;if(!reloadTick(d,now))return false;if(d?.jp)return jpTick(d,now);if(!p){chunkStatus(d);return true;}if(p.quick&&Math.max(Math.abs(car.x),Math.abs(car.y))>=1350){chunkStatus(d,p.failed?'全域取得失敗 / コースを再読み込み':'全域の準備待ち / 一時停止');return false}
 let vx=Math.sin(car.a)*car.v+Math.cos(car.a)*car.u,vy=-Math.cos(car.a)*car.v+Math.sin(car.a)*car.u;
 if(p.tiles&&!trackWindow(d,p,now,vx,vy)){chunkStatus(d,'道路の準備待ち・リセットで開始地点へ');return false}
 if(now-chunkLastTick>200&&!p.loading&&!(p.retryAt>now)){chunkLastTick=now;refreshChunks(d,car.x,car.y,vx,vy).catch(()=>{p.retryAt=performance.now()+2500});}let safe=chunkKeys(p,car.x,car.y,160).every(k=>p.active?.has(k));if(!safe)chunkStatus(d,p.error?'再試行中・リセットで開始地点へ / '+p.error:'周辺を読込中・リセットで開始地点へ');return safe;}
@@ -10425,14 +10705,14 @@ async function moveWindow(d,i,j){
    for(const a of q.addresses)next.addresses.push(a)
   }
   indexBuildings(next,buildings);
-  p.baseAddresses=addresses;p.i=i;p.j=j;p.retry=0;
+  p.baseAddresses=addresses;p.i=i;p.j=j;p.retry=0;clearReloadFailures(p.reloadSource,'道路区画');
   if(overviewState?.data===d)overviewState.data=next;
   transferRoadHeight(d,next,car);
   courseDefs[k]=updated;courses[k]=next;
   miniBackground=renderCache=sceneStill=mirrorPosition=collisionBuildingCache=null;
   mirrorReady=false;lastAddressTick=-Infinity;
   syncWideTools(k);p.phase=tileLabel(p);chunkStatus(next)
- }catch(e){p.retry=performance.now()+3000;report('道路取得を再試行 / '+e.message.slice(0,55));console.warn(e)}
+ }catch(e){if(alive())noteReloadFailure(p.reloadSource,'道路区画',e);p.retry=performance.now()+3000;report('道路取得を再試行 / '+e.message.slice(0,55));console.warn(e)}
  finally{p.moving=false}
 }
 function trackWindow(d,p,now,vx,vy){
@@ -10645,7 +10925,7 @@ async function finishServerMap(initial,def,name){
    }
   }
   report('全域道路準備完了 / 周辺区画を随時取得')
- }catch(e){if(alive()){p.failed=true;if(p.reloadSource&&!p.reloadSource.reason)p.reloadSource.reason='全域道路データの先読み込みに失敗したため、再読み込みが必要';report('先読み失敗 / '+e.message+' / 再読込してね');console.warn(e)}}
+ }catch(e){if(alive()){p.failed=true;if(p.reloadSource&&!p.reloadSource.reason)requireCourseReload(p.reloadSource,reloadFailureTitle(e,'全域の先読み'),e.message);report('先読み失敗 / '+e.message+' / 再読込してね');console.warn(e)}}
 }
 
 async function readMapFiles(files,limit,background=null){if(!files.length)throw Error('JSONを選択して');for(let f of files)if(!Number.isSafeInteger(f.size)||f.size<=0)throw Error(f.name+'：サイズが不正');let infos=files.map(cumulativeFileInfo),same=infos.every(x=>x&&x.stem===infos[0]?.stem),ordered=[...files].sort((a,b)=>b.size-a.size);if(same)ordered.sort((a,b)=>cumulativeFileInfo(b).rank-cumulativeFileInfo(a).rank||b.size-a.size);
@@ -10659,13 +10939,66 @@ $('jpFiles').onchange=e=>{
  return importMapFiles(files)
 };
 $('osmFile').onchange=e=>{let files=Array.from(e.target.files);e.target.value='';return importMapFiles(files);};
-// A reload re-opens the original source, rather than restoring stale cached chunks.
+// Course reloads are a transaction: retain pose and driving session until the new map is installed.
+var courseReloadJob=null,courseReloadToast=null;
+ for(const type of ['keydown','click','pointerdown','wheel','pointermove']){
+  document.addEventListener(type,event=>{if(courseReloadJob){event.preventDefault();event.stopImmediatePropagation();}},{capture:true,passive:false});
+ }
+ 
 function activeReloadSource(d=courses[mode]){return d?.jp?.a?.reloadSource||d?.chunkPack?.reloadSource||null}
+function requireCourseReload(src,title,detail=''){
+ if(!src||src.reason)return;
+ src.reason=title;src.detail=String(detail||'').slice(0,220);src.autoAttempts=0;src.autoAfter=0;
+}
+function reloadFailureTitle(err,stage){
+ const m=String(err?.message||err||'');
+ if(/NotReadableError|NotFoundError/i.test(err?.name||'')||/file.*(?:not readable|not found)/i.test(m))return 'ローカルの地図ファイルを読み取れない';
+ if(/分割サイズ|サイズ不一致|Content-Range|HTTP 416|パーツが不完全|区画が不足|受信.*不完全/i.test(m))return '地図データの取得範囲・サイズが一致しない';
+ if(/HTTP 404|HTTP 410/i.test(m))return '地図ファイルを取得できない';
+ if(/HTTP 5\d\d|HTTP 429|fetch|network|タイムアウト|timeout|abort|通信|Failed to fetch/i.test(m)||/TimeoutError|AbortError/i.test(err?.name||''))return '地図の通信・取得が繰り返し失敗した';
+ if(/JSON|gzip|decompress|inflate|不正|不一致|不明な区画|decode|構文/i.test(m))return '地図データの解析・展開に失敗した';
+ if(/ワーカー|worker|モデル|memory|メモリ|allocation/i.test(m))return '道路・地形モデルの生成に失敗した';
+ return stage+'の処理を完了できない';
+}
+function noteReloadFailure(src,stage,err){
+ if(!src||src.reason||courseReloadJob)return;
+ const counts=src.failures||(src.failures=Object.create(null));
+ const n=counts[stage]=(counts[stage]||0)+1;
+ if(n>=3)requireCourseReload(src,reloadFailureTitle(err,stage),stage+'で'+n+'回連続失敗：'+String(err?.message||err));
+}
+function clearReloadFailures(src,stage){if(src?.failures)delete src.failures[stage];}
 function syncCourseReloadNotice(d=courses[mode]){
- const el=$('courseReloadNotice'),src=activeReloadSource(d),reason=src?.reason||'';
- if(el.hidden===!!reason)el.hidden=!reason;
- if(reason&&$('courseReloadReason').textContent!==reason)$('courseReloadReason').textContent=reason;
- const btn=$('courseReloadBtn');if(btn.disabled!==!!osmBusy)btn.disabled=!!osmBusy;
+ const el=$('courseReloadNotice'),src=activeReloadSource(d),job=courseReloadJob;
+ const toast=courseReloadToast&&performance.now()<courseReloadToast.until?courseReloadToast:null;
+ const attempts=Math.max(src?.autoAttempts||0,navigation?.selecting?navigation.selectionReloadAttempts||0:0);
+ const title=job?(job.automatic?'コースを自動再読み込み中':'コースを再読み込み中'):src?.reason?'コースの再読み込みが必要':toast?.title||'';
+ const reason=job?job.message:src?.reason?[src.reason,src.detail,src.lastReloadError?'再読み込み失敗：'+src.lastReloadError+(!src.openRemote?'（元のファイルを読み取れない場合は設定画面で選び直してね）':''):'',attempts>=2?'自動再試行を停止したためボタンで再試行できる':''].filter(Boolean).join(' / '):toast?.message||'';
+ const selecting=!!navigation?.selecting;
+ const modalText=job?title+' / '+reason:src?.reason?(attempts>=2?'再読み込み失敗 / ':'自動再読み込み待ち / ')+reason:'';
+ const panel=$('navReloadPanel'),navRetry=$('navReloadRetry'),destRetry=$('destReloadRetry');
+ panel.hidden=!selecting||!modalText;
+ if(selecting&&modalText&&$('navReloadText').textContent!==modalText)$('navReloadText').textContent=modalText;
+ navRetry.hidden=destRetry.hidden=!selecting||!!job||!src?.reason||attempts<2;
+ navRetry.disabled=destRetry.disabled=!!osmBusy||!!job;
+ if(selecting&&destDialog.open&&modalText&&$('destStatus').textContent!==modalText){$('destStatus').textContent=modalText;$('destStatus').title=modalText;}
+ el.hidden=!title;
+ if(!title)return;
+ const heading=$('courseReloadTitle'),body=$('courseReloadReason'),btn=$('courseReloadBtn');
+ if(heading.textContent!==title)heading.textContent=title;
+ if(body.textContent!==reason)body.textContent=reason;
+ btn.hidden=!!job||!src?.reason;btn.disabled=!!job||!!osmBusy;
+ if(!btn.hidden)btn.textContent=src.lastReloadError?'現在地から再試行':'現在地から再読み込み';
+}
+function reloadTick(d,now){
+ const src=activeReloadSource(d);
+ syncCourseReloadNotice(d);
+ if(!src?.reason)return true;
+ const selecting=!!navigation?.selecting,attempts=Math.max(src.autoAttempts||0,selecting?navigation.selectionReloadAttempts||0:0);
+ if((autoSession||selecting)&&!courseReloadJob&&!osmBusy&&!mapLoading&&attempts<2&&now>=(src.autoAfter||0)){
+  void performCourseReload(true);
+ }
+ // Avoid moving into invalid/unverified geometry while reloading or waiting for a retry.
+ return false;
 }
 function reloadPosition(d){
  const point=d.jp?jpGlobal(d.jp.o,car.x,car.y):null,p=point?null:simLatLon(d,car.x,car.y);const geo=point?jpGeo(point.x,point.y):[p.lat,p.lon];
@@ -10683,14 +11016,63 @@ function reloadPose(d,pos,x,y){
  if(!Number.isFinite(h))h=Number.isFinite(pos.h)?pos.h:0;
  return {x,y,a:pos.a,h};
 }
-$('courseReloadBtn').onclick=async()=>{
- const d=courses[mode],source=activeReloadSource(d);if(!source?.reason||osmBusy||mapLoading)return;
- $('courseReloadBtn').blur();
- const pos=reloadPosition(d);
- const ok=await importMapFiles(source.files.slice(),source.openRemote,source.serverName,pos);
- if(ok){say('現在地からコースを再読み込みした',false,5);}
- else syncCourseReloadNotice();
-};
+
+async function performCourseReload(automatic=false){
+ const d=courses[mode],src=activeReloadSource(d);
+ if(!src?.reason||courseReloadJob||osmBusy||mapLoading)return;
+ const pos=reloadPosition(d),session=autoSession,oldCar=car,oldSurface=surface,oldWeatherRoad=weatherRoadBefore;
+ const job=courseReloadJob={automatic,session,message:src.reason+' / 現在地から地図を取得中'};
+ // Recorded simulation coordinates must keep the existing national origin.
+ if(session&&!session.navigation&&d.jp)pos.origin={...d.jp.o};
+ let navSnapshot=null,selectionSnapshot=null;
+ if(navigation?.selecting)selectionSnapshot=navigation.suspendSelectionReload(d,automatic);
+ if(session?.navigation)navSnapshot=navigation?.suspendReload?.(d,session);
+ if(session)autoSession=null;
+ if(automatic)src.autoAttempts=(src.autoAttempts||0)+1;
+ syncCourseReloadNotice(d);
+ let ok=false,resumed=false,loadError='';
+ try{
+  ok=await importMapFiles(src.files.slice(),src.openRemote,src.serverName,pos);
+  if(!ok)throw Error($('mapLoadDetails').textContent||'地図データを取得できない');
+  // Reset creates fresh contact/physics caches. Keep durable vehicle and
+  // environmental state, but restart navigation at rest on the new road.
+  const fields=['dist','engineDamage','clutchTemp','overrev','clutchHot','running','ignitionOff','omega','trailerA'];
+  for(const k of fields)if(oldCar[k]!==undefined)car[k]=oldCar[k];
+  setSurface(oldSurface,true);weatherRoadBefore=oldWeatherRoad;
+  car.parking=true;car.brake=1;car.clutch=1;
+  if(!session){car.parking=oldCar.parking;car.gear=oldCar.gear;car.clutch=oldCar.clutch;car.brake=oldCar.parking?1:0;}
+  else if(session.navigation){
+   job.message='地図の再読み込み完了 / 元の目的地への経路を再探索中';syncCourseReloadNotice();mapLoading=true;
+   if(!navSnapshot)throw Error('自動運転の目的地を引き継げない');
+   resumed=await navigation.resumeReload(navSnapshot);
+  }else{
+   const next=courses[mode],sameProjection=!!d.jp===!!next.jp&&(d.jp?Math.abs(d.jp.o.x-next.jp.o.x)<.01&&Math.abs(d.jp.o.y-next.jp.o.y)<.01:d.center.every((v,i)=>Math.abs(v-next.center[i])<1e-9));
+   if(!sameProjection)throw Error('記録型自動運転の座標系が変わったため継続できない');
+   // Recorded controller remains alive; retain its elapsed time, inputs and
+   // dynamics, while using the freshly created map-contact state.
+   for(const k of ['v','u','yaw','ax','ay','wf','wr','gear','parking','clutch','brake','throttle','steer','slip','torque','stallTime'])if(oldCar[k]!==undefined)car[k]=oldCar[k];
+   session.car=car;autoSession=session;resumed=true;
+  }
+  courseReloadToast={title:automatic?'コースを自動再読み込みした':'コースを再読み込みした',message:session?(resumed?'現在地から自動運転を再開した':'地図の読み込み完了 / 経路を再設定できなかった'):'現在地と車両の向きを維持した',until:performance.now()+8000};
+ }catch(err){
+  loadError=String(err.message||err).slice(0,220);
+  if(!ok){
+   const active=activeReloadSource()||src;
+   if(!active.reason)requireCourseReload(active,src.reason,src.detail);
+   active.autoAttempts=src.autoAttempts||0;active.autoAfter=performance.now()+5000;active.lastReloadError=loadError;
+   if(session){session.car=car;autoSession=session;}
+  }else{
+   if(autoSession)autoEnd('再読み込み後の自動運転を再開できなかった');
+   else if(session&&!session.navigation){autoSession=session;autoEnd('記録型自動運転を再開できなかった');}
+   car.parking=true;car.brake=1;
+   courseReloadToast={title:'地図の再読み込み完了 / 自動運転停止',message:loadError,until:performance.now()+12000};
+  }
+ }finally{
+  mapLoadClose();courseReloadJob=null;clearControls();last=performance.now();accumulator=0;syncCourseReloadNotice();
+  if(selectionSnapshot)navigation.finishSelectionReload(selectionSnapshot,ok);
+ }
+}
+for(const id of ['courseReloadBtn','navReloadRetry','destReloadRetry'])$(id).onclick=()=>{$(id).blur();void performCourseReload(false);};
 
 async function importMapFiles(files,openRemote=null,serverName=null,resume=null){
  if(!files.length||osmBusy)return false;
@@ -10717,20 +11099,20 @@ async function importMapFiles(files,openRemote=null,serverName=null,resume=null)
   // Prepare the initial chunks before replacing the current course, so HTTP failures leave it intact.
   if(pack){pack.baseAddresses=candidate.addresses.slice();candidate.chunkPack=pack;$('mapLoadDetails').textContent='現在地周辺の区画を展開中…';await refreshChunks(candidate,candidate.start.x,candidate.start.y);}
   let meta=data.wideCoverage,job=null;if(meta&&Array.isArray(meta.bbox)&&meta.bbox.length===4&&meta.bbox.every((v,i)=>Number.isFinite(v)&&Math.abs(v-d.bbox[i])<1e-7)&&Array.isArray(meta.done)){let done=new Set(meta.done.filter(i=>Number.isInteger(i)&&i>=0&&i<16));candidate.coverage=done;job={done:new Set(done),elements:new Map(data.elements.map(e=>[e.type+'/'+e.id,e]))};}
-  atlasDrop();jpClose(courses[k]?.jp?.a);courseDefs[k]=d;courses[k]=candidate;spawn[k]=candidate.start;wideDownloads.delete(k);if(job)wideDownloads.set(k,job);miniBackground=null;renderCache=null;mirrorReady=false;reset(k);
+  atlasDrop();jpClose(courses[k]?.jp?.a);courseDefs[k]=d;courses[k]=candidate;spawn[k]=candidate.start;wideDownloads.delete(k);if(job)wideDownloads.set(k,job);miniBackground=null;renderCache=null;mirrorReady=false;reset(k,!!courseReloadJob?.session);
   if(serverName)await loadCourseForest(serverName);
   miniBackground=null;chunkStatus(courses[k]);syncWideTools(k);
   $('networkStatus').textContent=coverageText(courses[k])+(pack?' / MTMAP '+Object.keys(pack.index.chunks).length+' 区画':water?' / 水域 '+water.count.toLocaleString()+' 三角形':' / 水域データなし')+(elevation?' / 標高 '+elevation.raw.step+'m間隔':' / 標高なし');
   importStatus('読み込み完了 / '+files.length+'ファイル / '+areaLabel(d)+' / 道路 '+courses[k].segments.length.toLocaleString()+' 線分');
   if(serverName)serverCourseStatus(serverName+' / '+(files[0].remote?'区画ストリーミングで読み込み完了':'全体取得で読み込み完了'));
-  if(streaming){rememberDeparture(candidate,d,serverName);pack.phase='周辺準備完了';$('mapLoadDetails').textContent='周辺から走行開始';mapLoadClose();showDrive();if(pack.tiles){pack.phase=tileLabel(pack);chunkStatus(candidate);
+  if(streaming){rememberDeparture(candidate,d,serverName);pack.phase='周辺準備完了';$('mapLoadDetails').textContent='周辺から走行開始';mapLoadClose();if(!navigation?.selecting)showDrive();if(pack.tiles){pack.phase=tileLabel(pack);chunkStatus(candidate);
    const [off,len]=pack.index.roadPreview||[];
    if(off>=0&&len>0&&len<5000000&&off+len<=pack.file.size&&typeof createImageBitmap==='function')
     pack.file.slice(off,off+len).arrayBuffer().then(raw=>createImageBitmap(new Blob([raw],{type:'image/png'}))).then(img=>{pack.preview=img;miniBackground=null}).catch(console.warn);
    serverCourseStatus(serverName+' / 周辺チャンク方式')}else finishServerMap(candidate,d,serverName)}
   else await mapLoadDone();
   syncCourseReloadNotice();return true;
- }catch(err){if(serverName)serverCourseStatus('読み込み失敗：'+err.message,true);importStatus('読み込み失敗：'+err.message,true);if(mapLoadDialog.open)mapLoadError(err);else mapLoadClose();return false;}
+ }catch(err){if(serverName)serverCourseStatus('読み込み失敗：'+err.message,true);importStatus('読み込み失敗：'+err.message,true);if(courseReloadJob){$('mapLoadDetails').textContent=err.message||String(err);mapLoadClose();}else if(mapLoadDialog.open)mapLoadError(err);else mapLoadClose();return false;}
  finally{osmBusy=false;$('importOSM').disabled=false;$('importOSM').textContent='任意範囲読み込み';syncWideTools();syncCourseReloadNotice();}
 }
 // Geographic coordinates use the inverse of the same local projection as osmRoads.
@@ -10779,8 +11161,8 @@ function frame(now){
  requestAnimationFrame(frame);
  try{
   frameTask('atlas',now,atlasAutoStart);
-  if(navigation?.selecting){blockAudio(audio);navigation.frame(now);last=now;accumulator=0;lastUIFrame=lastMapFrame=lastWorldFrame=-Infinity;return;}
-  if(autoDialog.open||destDialog.open||book.open||mapLoading||garagePaused||settingsPaused){blockAudio(audio);last=now;accumulator=0;lastUIFrame=lastMapFrame=lastWorldFrame=-Infinity;return;}
+  if(navigation?.selecting){blockAudio(audio);if(!courseReloadJob&&!mapLoading&&reloadTick(courses[mode],now))navigation.frame(now);else syncCourseReloadNotice();last=now;accumulator=0;lastUIFrame=lastMapFrame=lastWorldFrame=-Infinity;return;}
+  if(autoDialog.open||destDialog.open||book.open||perfDialog.open||mapLoading||courseReloadJob||garagePaused||settingsPaused){blockAudio(audio);last=now;accumulator=0;lastUIFrame=lastMapFrame=lastWorldFrame=-Infinity;return;}
   const elapsed=Math.max(0,Math.min(.09,(now-last)/1000));last=now;
   const physicsOK=frameTask('physics',now,()=>{
    if(tickChunks(now))accumulator+=elapsed;else accumulator=0;
@@ -10793,6 +11175,7 @@ function frame(now){
   frameTask('audio',now,updateAudio);
   if(!ultra||viewFlight||now-lastWorldFrame>=(renderCostEMA>28?32:15)){
    const t=performance.now();if(frameTask('world',now,drawWorld,recoverWorld)){
+    if(smartMobile&&now>lastWorldFrame&&now-lastWorldFrame<450)frameInterval=.85*frameInterval+.15*(now-lastWorldFrame);
     renderRecovery=false;perfFrames++;renderCostEMA=renderCostEMA*.88+Math.min(250,performance.now()-t)*.12;
    }else if(now-lastRecoveryFrame>=125){drawRecoveryWorld();lastRecoveryFrame=now;}
    lastWorldFrame=now;
@@ -10802,7 +11185,7 @@ function frame(now){
    lastMapFrame=now;lastMapCourse=courses[mode];
   }
   frameTask('address',now,()=>updateAddress(now));
-  if(now-perfStart>=1000){$('perfHud').textContent=`${Math.round(perfFrames*1000/(now-perfStart))} FPS / ${renderRecovery?'復旧中':depthRenderer?'WebGL':'CPU'} / ${ultra?'超軽量':'標準'}`;perfStart=now;perfFrames=0;}
+  if(now-perfStart>=1000){$('perfHud').title='パフォーマンス設定 ・ '+qualityName()+(actualPixels&&viewMode!=='top'?' ・ 3D '+actualPixels:'');$('perfHud').textContent=`${Math.round(perfFrames*1000/(now-perfStart))} FPS / ${renderRecovery?'復旧中':depthRenderer?'WebGL':'CPU'}`;perfStart=now;perfFrames=0;}
  }catch(e){accumulator=0;last=now;frameTask('frame',now,()=>{throw e});}
 }
 function garageFormat(k,v){let unit=garageSpecs.find(a=>a[0]===k)[5];return (['cc','mass','frontWeight','maxSteerDeg'].includes(k)?v.toFixed(0):v.toFixed(2))+(unit?' '+unit:'');}
